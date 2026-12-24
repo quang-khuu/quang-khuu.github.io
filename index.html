@@ -140,13 +140,13 @@ header nav{gap:clamp(12px,1.95vw,32px)}
 <div class="demo"><h3>T-junction micromixer</h3><p>Two inlets meet at a T-junction. Follow the particles through the serpentine mixer into the reaction channel. Select Active to move the membrane.</p><div class="mixMode"><button aria-pressed="true">Passive</button><button aria-pressed="false">Active</button></div><p id="mixInfo">The membrane stays still. Follow the two colors as they spread along the channel.</p>
 
 <label>Inlet ratio · Blue / pink <output id="ratioOut">50 / 50</output><input id="ratio" type="range" min="5" max="95" value="50" step="5"></label></div>
-<div class="demo" hidden><h3>Solvent &amp; non-solvent</h3><p>Two non-solvent streams narrow the central solvent stream. As the liquids mix, PLGA nanoparticles form downstream. Adjust the solvent fraction to change the width of the central stream.</p><label>Solvent fraction <output id="sizeOut">40%</output><input id="size" type="range" min="10" max="80" value="40"></label></div>
+<div class="demo" hidden><h3>Nanofluidic emulsification</h3><p>Watch droplets emerge from parallel nanochannels into the water phase. The animation illustrates the transition from droplets to nanoparticles. Channel count and particle sizes are illustrative.</p><label>Illustrated nanochannels <output id="sizeOut">6</output><input id="size" type="range" min="2" max="8" value="6"></label></div>
 <div class="demo" hidden><h3>GPMVs in focus</h3><p>Compare giant plasma membrane vesicles of different sizes in brightfield and fluorescence. Move the focal plane and follow the same vesicle in both views.</p><label>Focal plane <output id="focusOut">50%</output><input id="focusDepth" type="range" min="0" max="100" value="50"></label></div>
 <label id="speedLabel"><span id="speedText">Flow speed</span> <output id="speedOut">1×</output><input id="labSpeed" type="range" min="1" max="20" value="10"></label></div></div></section>
 <section id="research"><h2>Selected research</h2>
 
 <details><summary><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M8 11h13a2.5 2.5 0 0 1 0 5H11a2.5 2.5 0 0 0 0 5h13"/><circle cx="8" cy="11" r="1.5"/><circle cx="24" cy="21" r="1.5"/></svg><div><strong>Microfluidic synthesis of zinc oxide nanoparticles</strong><small>International University, VNU-HCM · Vietnam</small></div><time>Jan 2024 – May 2025</time></summary><p>For my undergraduate thesis, I designed, simulated and fabricated a three-layer micromixer. A 20 µm PDMS membrane separates the upper fluidic channels from the actuation lines in the base. As a research assistant, I worked on incorporating zinc oxide nanoparticles into wound dressings and evaluating their antibacterial performance. I also led a student team and organized our experimental data.</p><a class="jump" href="#lab" data-demo="0">Try the T-junction micromixer</a></details><details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12" transform="rotate(40 16 16)"/><circle cx="16" cy="16" r="2"/><path d="M2 16h5m18 0h5"/></svg><div><strong>3D clinostat and fluidic control</strong><small>Konkuk University · Seoul, South Korea</small></div><time>Current research</time></summary><p>My graduate research brings together two interests in biomedical engineering. I study how a 3D clinostat rotates a sample about two axes and how to control fluid flow in an experimental setup.</p><a class="jump" href="#clinostat">Open Interactive Clinostat Lab</a></details>
-<details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="16" r="2"/><circle cx="14" cy="20" r="2"/><path d="M3 8l2-3m22 20 2-3"/></svg><div><strong>Nanofluidic devices for drug delivery</strong><small>Taipei Medical University · Taiwan</small></div><time>Sep – Dec 2024</time></summary><p>In Prof. Yu-Jui Fan’s group, I compared nanofluidic and conventional methods for producing drug-loaded PLGA nanoparticles. I used nanoparticle tracking analysis to evaluate particle quality and helped investigate drug encapsulation and stability.</p><a class="jump" href="#lab" data-demo="1">Explore solvent mixing</a></details>
+<details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="16" r="2"/><circle cx="14" cy="20" r="2"/><path d="M3 8l2-3m22 20 2-3"/></svg><div><strong>Nanofluidic devices for drug delivery</strong><small>Taipei Medical University · Taiwan</small></div><time>Sep – Dec 2024</time></summary><p>In Prof. Yu-Jui Fan’s group, I compared nanofluidic and conventional methods for producing drug-loaded PLGA nanoparticles. I used nanoparticle tracking analysis to evaluate particle quality and helped investigate drug encapsulation and stability.</p><a class="jump" href="#lab" data-demo="1">Explore nanofluidic emulsification</a></details>
 <details><summary><svg viewBox="0 0 32 32"><path d="M12 5l6-2 5 13-6 2zM6 28h20M8 22h14M11 11C1 15 6 28 15 28M18 18l1 2"/></svg><div><strong>Exosome imaging and hypoxic brain injury</strong><small>National Yang Ming Chiao Tung University · Taiwan</small></div><time>Jul – Sep 2023</time></summary><p>I studied the effects of exosomes in a zebrafish model of brain injury caused by oxygen deprivation. I used confocal microscopy to observe membrane vesicle formation and cellular uptake.</p><a class="jump" href="#lab" data-demo="2">Explore GPMV imaging</a></details></section>
 <section id="clinostat">
 <div class="titlebar"><h2>Interactive Clinostat Lab</h2><span class="kicker">Konkuk University · Concept model</span></div>
@@ -365,35 +365,48 @@ function crossView(){
 }
 
 function nano(){
- const r=+$('size').value/100,w=44*r,cyan='#54e6ff',gold='#ffbc69'
  g.save()
- function path(d,c,width){g.lineWidth=width;g.strokeStyle=c;g.stroke(new Path2D(d))}
- const channel='M20 210H620 M222 68V352'
- path(channel,'#a9deff80',96);path(channel,'#142044',92)
- path('M222 68V352','#195874',90);path('M177 210H620','#195874',90)
- let grad=g.createLinearGradient(180,0,560,0)
- grad.addColorStop(0,'#fa9851');grad.addColorStop(.35,'#c26bb1');grad.addColorStop(1,'#a780f600')
- g.fillStyle=grad;g.fill(new Path2D('M20 167H153 Q208 '+(210-w)+' 274 '+(210-w)+' Q430 '+(210-w)+' 614 165V255 Q430 '+(210+w)+' 274 '+(210+w)+' Q208 '+(210+w)+' 153 253H20Z'))
- for(let s of [-1,1]){
-  for(let i=0;i<46;i++){
-   let v=(i*83+Math.sin(i*39)*14+t*78)%513,offset=((Math.sin(i*71.79)*.5+.5)),y=44-offset*(41-w)
-   let x=222+(offset-.5)*72
-   if(v<85)dot(x,210+s*(141-v),2,cyan)
-   else if(v<138){let u=(v-85)/53;dot(x+(274-x)*u,210+s*(56+(y-56)*u),2,cyan)}
-   else if(v<482)dot(274+v-138,210+s*(y-w*(v-138)/350),2,cyan)
-  }
+ const n=+$('size').value
+ function rect(x,y,w,h,r,c){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill()}
+ function bead(x,y,r){
+ let l=g.createRadialGradient(x-r*.32,y-r*.35,0,x,y,r)
+ l.addColorStop(0,'#fff4c8');l.addColorStop(.38,'#ffbe60');l.addColorStop(1,'#f27b39')
+ dot(x,y,r,l)
  }
- for(let i=0;i<94;i++){
-  let x=22+(i*61+Math.sin(i*53)*17+90*t)%591,k=Math.max(0,Math.min(1,(x-150)/114)),p=Math.min(1,Math.max(0,(x-271)/190))
-  let y=210+(2*((Math.sin(i*71.79)*.5+.5))-1)*(36+(w-36)*k+(37-w)*p)
-  dot(x,y,1.9+p*2.6,p>.25?'#f6c3ff':'#ffdeac')
-  if(p>.25)dot(x-1,y-1,1.4,'white')
+ let water=g.createLinearGradient(0,168,0,366)
+ water.addColorStop(0,'#196182');water.addColorStop(1,'#0c2749')
+ rect(18,155,604,209,15,water)
+ rect(18,52,604,117,12,'#243655')
+ rect(36,59,568,27,9,'#dc722e')
+ rect(36,60,568,5,3,'#ffcb78')
+ rect(18,168,604,2,1,'#6ae7ff')
+ g.textAlign='center';label(320,34,'Oil phase','#ffca80')
+ for(let i=0;i<70;i++)dot(40+(i*73+t*32)%556,70+Math.sin(i*83)*8,1.7,'#ffebad')
+ for(let i=0;i<90;i++)dot(29+(i*137+t*8)%580,178+(i*71%174)+Math.sin(t+i)*3,1.6,'#81eeff55')
+ for(let i=0;i<n;i++){
+ let x=53+360*(i+.5)/n,u=(t*.71+i*.37)%1
+ rect(x-9,86,18,82,3,'#ffdfa5');rect(x-6,81,12,89,1,'#eb8437')
+ for(let k=0;k<4;k++)dot(x,84+((k+u)*21),2.3,'#ffdf93')
+ let r=4+u*10
+ rect(x-5+u*4,168,10-u*8,3+u*11,1,'#ffad56')
+ bead(x,170+u*10+r,r)
+ for(let k=0;k<5;k++){
+ let a=k+u,f=Math.min(1,Math.max(0,(a-.65)/2.5)),xx=x+Math.sin(i*4+a*1.4)*a*3.6,y=194+a*34
+ g.globalAlpha=Math.min(1,5-a)
+ if(f<1)bead(xx,y,14-10*f)
+ if(f>0){g.globalAlpha*=f;dot(xx,y,14-10*f,'#daadff');dot(xx-1,y-1,1.6,'white')}
+ g.globalAlpha=1
  }
- label(146,48,'Non-solvent ↓',cyan);label(146,390,'Non-solvent ↑',cyan)
- label(26,144,'Solvent →',gold);label(390,144,'Nanoparticles →','#f4c2ff')
- label(312,293,'Solvent exchange','#c2d4ff')
+ }
+ g.textAlign='left'
+ label(433,133,'Nanochannels','#fff')
+ label(433,211,'Water phase','#98eeff')
+ label(433,257,'Droplets','#ffc16f')
+ label(433,316,'Nanoparticles','#e4c4ff')
+ label(28,398,'Concept only · Not to scale','#b9ccec')
  g.restore()
 }
+
 function imagePlane(){
  const z=+$('focusDepth').value/100
  const ves=[[82,92,27,.35],[217,65,13,.88],[173,171,51,.5],[66,219,11,.15],[263,236,20,.66],[119,282,18,.78],[257,130,9,.48],[48,155,7,.56],[204,276,8,.31]]
@@ -434,7 +447,7 @@ let previousPause=false
 all('.jump').forEach(a=>a.onclick=e=>{let i=+a.dataset.demo;if(!i)return;e.preventDefault();previousPause=paused;paused=false;modal.append(box);setMode(i);modal.showModal();resize();sync()})
 $('closeDemo').onclick=()=>modal.close()
 modal.onclose=()=>{$('lab').append(box);setMode(0);explain();paused=previousPause;resize();sync()}
-for(let [key,id,fmt] of [['ratio','ratioOut',v=>v+' / '+(100-v)],['size','sizeOut',v=>v+'%'],['focusDepth','focusOut',v=>v+'%'],['labSpeed','speedOut',v=>v/10+'×']])$(key).oninput=()=>{ratio=$('ratio').value/100;$(id).value=fmt(+$(key).value);draw()}
+for(let [key,id,fmt] of [['ratio','ratioOut',v=>v+' / '+(100-v)],['size','sizeOut',v=>v],['focusDepth','focusOut',v=>v+'%'],['labSpeed','speedOut',v=>v/10+'×']])$(key).oninput=()=>{ratio=$('ratio').value/100;$(id).value=fmt(+$(key).value);draw()}
 })();
 </script><script>(()=>{
 const $=id=>document.getElementById(id),tau=Math.PI*2,cos=Math.cos,sin=Math.sin
