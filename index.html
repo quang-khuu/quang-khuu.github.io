@@ -7,21 +7,58 @@
 @media(max-width:850px){main,header,footer{width:90%}nav{gap:14px;font-size:14px}#about p{font-size:16px}.btn{padding:11px 14px}header .btn{padding:8px 11px}.row{grid-template-columns:30% 1fr}}
 @media(max-width:740px){header{height:70px;position:relative}button{display:flex;background:none;border:none;color:inherit;padding:9px 0 9px 18px}button svg{width:25px;height:25px}header .btn{margin-left:auto}nav{display:none;position:absolute;top:100%;width:100%;background:white;padding:18px;box-shadow:0 12px 24px #18356118;z-index:3}nav.open{display:grid}#about{display:block;padding:44px 0 0}h1{font-size:13.4vw}#about p{width:100%}figure{position:relative;width:100%;height:80vw;right:0}section:not(#about),footer{padding:35px 0}summary{gap:12px;display:grid;grid-template-columns:auto 1fr auto}summary svg{width:42px;height:42px;padding:7px}summary time{grid-column:2;margin:0}summary:after{grid-column:3;grid-row:1;width:30px;height:30px}details p{margin-left:0}.row{grid-template-columns:1fr;gap:6px}footer{align-items:start;flex-direction:column}.actions{gap:8px}.btn{font-size:14px;padding:11px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.logo img{width:82px;height:auto;display:block;mask-image:none}@media(max-width:740px){.logo img{width:70px}}</style><link rel="icon" href="QK-Fluidics.svg"></head><body>
+.logo img{width:82px;height:auto;display:block;mask-image:none}@media(max-width:740px){.logo img{width:70px}}</style><link rel="icon" href="QK-Fluidics.svg"><style>
+html{--b:#3846da;--ink:#101736;--line:#dfe3f2}
+body{overflow-x:clip;background:linear-gradient(116deg,#fff 12%,#f6faff 51%,#f6f1ff 90%) top center/100% 850px no-repeat;font-family:"Segoe UI",Arial,sans-serif}
+header{border:0;position:relative;z-index:5}header:after{content:"";position:absolute;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,#32c9eb88,#9384fa77,#ff87b988)}
+nav a{font-weight:550}nav a.active{color:#4336da}
+.logo img{width:86px}
+.btn{border-radius:50px;background:#ffffffcc;box-shadow:0 4px 12px #374fa008}
+header .btn{color:#403ed1;border-color:#6c66e5}
+.blue,.blue:hover{background:linear-gradient(110deg,#155adb,#6036e8);border-color:transparent;box-shadow:0 7px 20px #4437de36}
+.btn:hover{transform:translateY(-2px)}
+#about{min-height:clamp(520px,44vw,685px);isolation:isolate}
+#about>div{position:relative;z-index:1;pointer-events:none}
+#about>div a,#about>div p,#about>div h1,#about>div h3{pointer-events:auto}
+h1{white-space:nowrap;font-family:Arial,sans-serif;font-size:clamp(54px,7.55vw,109px)}
+h1 span{background:linear-gradient(105deg,#145fe8 0%,#7133e8 55%,#e53191);color:transparent;background-clip:text;-webkit-background-clip:text}
+h3{color:#26325e;font-weight:600;line-height:1.32;margin-top:14px}
+#about p{color:#475472;max-width:450px}
+figure{z-index:0;overflow:visible;right:calc(50% - 50vw);width:58vw;top:0;isolation:isolate;background:radial-gradient(ellipse 36% 41% at 47% 65%,#8fe7ff62,transparent),radial-gradient(ellipse 43% 50% at 79% 40%,#fdc6f47a,transparent)}
+figure:before{content:"";position:absolute;inset:0;background:radial-gradient(#7585c955 1px,transparent 1.1px) 0 0/19px 19px;mask-image:radial-gradient(ellipse at 70% 53%,black,transparent 69%)}
+canvas{width:100%;height:100%;display:block;position:relative;mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 10%,#000 93%,transparent);mask-composite:intersect}
+#motion{display:grid;place-items:center;border:1px solid #d2daf0;color:#3c4380;width:40px;height:40px;border-radius:50%;background:#ffffffd9;position:absolute;right:max(7vw,calc(50vw - 605px));bottom:24px;cursor:pointer;padding:0}
+#motion:hover{background:white;color:var(--b)}
+#motion svg{width:16px;stroke-width:3}
+main{position:relative}
+#research{border:0;position:relative}
+#research:before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:white;border-top:1px solid var(--line);z-index:-1}
+h2{display:flex;align-items:center;gap:16px}
+h2:before{content:"";width:9px;height:.82em;background:linear-gradient(#19cbea,#3550f2 50%,#e455bf);border-radius:8px}
+details:nth-of-type(2) summary svg{color:#007e91;background:#dcfafa}
+details:nth-of-type(3) summary svg{color:#7731cf;background:#f4eaff}
+details:nth-of-type(4) summary svg{color:#bf296f;background:#ffe8f4}
+summary:hover{background:linear-gradient(90deg,transparent,#f6f8ff,transparent)}
+details[open] summary:after{background:var(--b);color:white}
+.chip{margin:0 auto 15px;width:min(80%,470px);height:auto;overflow:hidden;display:flex;align-items:center}.chip img{width:100%;mask-image:none}
+footer{position:relative}footer:before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:linear-gradient(95deg,#d9faff,#eeeaff,#fff0f7);z-index:-1}
+@media(min-width:1600px){figure{width:calc(50vw + 115px)}}
+@media(max-width:740px){.logo img{width:70px}h1{font-size:13.4vw}figure{width:110%;height:min(78vw,410px);right:auto;margin:0 -5%}canvas{mask-image:linear-gradient(transparent,#000 11%,#000 91%,transparent);mask-composite:add}#about{padding-top:36px}#about p{margin:15px 0 22px}#motion{right:5%;bottom:10px;width:35px;height:35px}h2{gap:11px}h2:before{width:6px}nav.open{border-radius:0 0 16px 16px}body{background-size:100% 950px}.chip{height:auto}}
+</style></head><body>
 <header><a class="logo" href="#about" aria-label="Quang Khuu"><img src="QK-Fluidics.svg" alt="QK Fluidics"></a>
 <nav><a href="#about" class="active">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#education">Education</a></nav>
 <a class="btn" href="#contact"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
 <button aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></header>
 <main><section id="about"><div>
 <div class="place"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ho Chi Minh City, Vietnam</div>
-<h1>Quang Khuu<span>.</span></h1><h3>Biomedical Engineer &amp; Researcher</h3>
+<h1>Quang <span>Khuu.</span></h1><h3>Biomedical Engineer &amp; Researcher</h3>
 <p>At Konkuk University, I work on 3D clinostats and fluidic control. My earlier research focused on microfluidic devices for nanoparticle synthesis.</p>
 <div class="actions"><a href="Quang-Khuu-CV.docx" download class="btn blue"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Download CV</a>
 <a class="btn" href="https://www.linkedin.com/in/quangkhuu/"><svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><rect x="1" y="1" width="22" height="22" rx="3"/><path fill="white" d="M5 9h3v10H5zM10 9h3v1.4q1-1.7 3-1.7 3.5 0 3.5 4.3v6h-3v-5.5q0-2-1.6-2-1.9 0-1.9 2.2V19h-3z"/><circle cx="6.5" cy="6" r="1.7" fill="white"/></svg>LinkedIn</a></div></div>
-<figure><img src="chip.png" alt="Concept illustration of a transparent microfluidic chip with blue serpentine channels"></figure></section>
+<figure aria-label="Animated illustration of two particle streams mixing"><canvas aria-hidden="true"></canvas><button id="motion" aria-label="Pause animation"></button></figure></section>
 <section id="research"><h2>Selected research</h2>
 <details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12" transform="rotate(40 16 16)"/><circle cx="16" cy="16" r="2"/><path d="M2 16h5m18 0h5"/></svg><div><strong>3D clinostat and fluidic control</strong><small>Konkuk University · Seoul, South Korea</small></div><time>Current research</time></summary><p>My graduate research brings together two interests in biomedical engineering. I study how a 3D clinostat rotates a sample about two axes and how to control fluid flow in an experimental setup.</p></details>
-<details><summary><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M8 11h13a2.5 2.5 0 0 1 0 5H11a2.5 2.5 0 0 0 0 5h13"/><circle cx="8" cy="11" r="1.5"/><circle cx="24" cy="21" r="1.5"/></svg><div><strong>Microfluidic synthesis of zinc oxide nanoparticles</strong><small>International University, VNU-HCM · Vietnam</small></div><time>Jan 2024 – May 2025</time></summary><p>I designed, simulated and fabricated chips for my undergraduate thesis. As a research assistant, I worked on incorporating zinc oxide nanoparticles into wound dressings and evaluating their antibacterial performance. I also led a student team and organized our experimental data.</p></details>
+<details><summary><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M8 11h13a2.5 2.5 0 0 1 0 5H11a2.5 2.5 0 0 0 0 5h13"/><circle cx="8" cy="11" r="1.5"/><circle cx="24" cy="21" r="1.5"/></svg><div><strong>Microfluidic synthesis of zinc oxide nanoparticles</strong><small>International University, VNU-HCM · Vietnam</small></div><time>Jan 2024 – May 2025</time></summary><p>I designed, simulated and fabricated chips for my undergraduate thesis. As a research assistant, I worked on incorporating zinc oxide nanoparticles into wound dressings and evaluating their antibacterial performance. I also led a student team and organized our experimental data.</p><div class="chip"><img src="chip.png" alt="Concept illustration of a transparent microfluidic chip with blue serpentine channels"></div></details>
 <details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="16" r="2"/><circle cx="14" cy="20" r="2"/><path d="M3 8l2-3m22 20 2-3"/></svg><div><strong>Nanofluidic devices for drug delivery</strong><small>Taipei Medical University · Taiwan</small></div><time>Sep – Dec 2024</time></summary><p>In Prof. Yu-Jui Fan’s group, I compared nanofluidic and conventional methods for producing drug-loaded PLGA nanoparticles. I used nanoparticle tracking analysis to evaluate particle quality and helped investigate drug encapsulation and stability.</p></details>
 <details><summary><svg viewBox="0 0 32 32"><path d="M12 5l6-2 5 13-6 2zM6 28h20M8 22h14M11 11C1 15 6 28 15 28M18 18l1 2"/></svg><div><strong>Exosome imaging and hypoxic brain injury</strong><small>National Yang Ming Chiao Tung University · Taiwan</small></div><time>Jul – Sep 2023</time></summary><p>I studied the effects of exosomes in a zebrafish model of brain injury caused by oxygen deprivation. I used confocal microscopy to observe membrane vesicle formation and cellular uptake.</p></details></section>
 <section id="experience"><h2>Experience</h2>
@@ -47,6 +84,61 @@ document.addEventListener('click',e=>{if(!toggle.contains(e.target))showMenu(fal
 document.onkeydown=e=>{if(e.key==='Escape')showMenu(false)};
 function highlight(){for(const a of menu.children)a.classList.toggle('active',a.hash===(location.hash||'#about'))}
 window.onhashchange=highlight;highlight()
+</script><script>(()=>{
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),base=document.createElement('canvas'),g=base.getContext('2d'),btn=document.querySelector('#motion'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let W,H,S,dpr,tracks=[],beads=[],paused=reduce.matches,visible=true,raf,t=0,last=0,seed=19;
+const rnd=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2,gauss=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(tau*rnd());
+const palettes=[['#0049ec','#116aff','#03bcea','#00aacf','#2140da','#0083ff'],['#f12d90','#fc678f','#ab27dc','#6c32eb','#fa437a','#9034e9']];
+function dot(k,x,y,r){k.beginPath();k.arc(x,y,r,0,tau);k.fill()}
+function bubble(x,y,r,h){
+ const a=g.createRadialGradient(x-r*.27,y-r*.33,r*.07,x,y,r);
+ for(const [off,alpha] of [[0,.06],[.44,.12],[.75,.33],[.88,.75],[.95,.22],[1,.75]])a.addColorStop(off,'hsla('+h+',94%,57%,'+alpha+')');
+ g.fillStyle=a;dot(g,x,y,r);g.fillStyle='#ffffffeb';dot(g,x-.35*r,y-.44*r,r*.17);g.fillStyle='#fff9';dot(g,x+.34*r,y+.52*r,r*.12)
+}
+function build(){
+ seed=9;tracks=[];beads=[];
+ W=c.clientWidth;H=c.clientHeight;S=Math.min(W/850,H/540);dpr=Math.min(devicePixelRatio,2);
+ if(!W||!H)return;
+ for(const k of [ctx,g]){k.canvas.width=W*dpr;k.canvas.height=H*dpr;k.setTransform(dpr,0,0,dpr,0,0)}
+ const mobile=innerWidth<=740;
+ const paths=mobile?['M-80 475 C210 455 143 62 440 280 S655 60 950 83','M-80 80 C190 55 275 510 475 290 S745 460 960 322']:['M-20 530 C290 528 210 67 498 274 S700 45 962 88','M195 -80 C238 176 312 462 499 276 S722 490 970 295'];
+ g.globalAlpha=.32;
+ for(let i=0;i<640;i++){g.fillStyle=palettes[i%2][i%5];dot(g,W*(mobile?rnd():.24+.76*rnd()),H*rnd(),S*(.36+1.3*rnd()**4))}
+ for(let b=0;b<2;b++){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',paths[b]);
+ const len=path.getTotalLength(),points=[];
+ for(let j=0;j<=360;j++){let l=len*j/360,p=path.getPointAtLength(l),q=path.getPointAtLength(l+1),a=Math.atan2(q.y-p.y,q.x-p.x);
+ points.push([p.x*W/850,p.y*H/540,-Math.sin(a)*S,Math.cos(a)*S])}
+ for(let i=0;i<225;i++){
+ let v=gauss()*.53,phase=rnd()*tau,col=palettes[b][Math.floor(rnd()*6)],tr=[];
+ g.beginPath();
+ for(let j=0;j<=360;j++){
+ const [x,y,n,m]=points[j],u=j/360,rad=(46+19*Math.cos(15*u+b*3))*(.4+.6*Math.min(1,Math.abs(x/W-.58)*8)),a=(v+.41*Math.sin(u*17+phase)+.24*Math.sin(u*29+phase*.5))*rad;
+ let X=x+n*a,Y=y+m*a;tr.push([X,Y]);g.lineTo(X,Y)
+ }
+ g.strokeStyle=col;g.lineWidth=(.5+rnd()*1.15)*S;g.globalAlpha=.055+rnd()*.18;g.stroke();
+ g.fillStyle=col;
+ for(let z=0;z<42;z++){let [x,y]=tr[Math.floor(rnd()*360)],spread=gauss()*5;g.globalAlpha=.18+rnd()*.7;dot(g,x+spread*S,y+gauss()*spread*S,(.45+rnd()**4*1.9)*S)}
+ if(i%2===0)tracks.push({tr,col})
+ }}
+ for(let i=0;i<1450;i++){const k=tracks[i%tracks.length];beads.push({...k,u:rnd(),speed:(.045+rnd()*.084),r:(.75+rnd()**4*3)*S,white:i%6===0})}
+ g.globalAlpha=1;
+ const drops=[[.35,.22,13,197],[.47,.15,6,267],[.63,.28,19,331],[.74,.12,9,212],[.88,.53,12,183],[.55,.81,16,206],[.41,.72,7,319],[.79,.84,23,262],[.91,.76,5,312],[.29,.64,4,203]];
+ for(let [x,y,r,h] of drops)bubble(x*W,y*H,r*S,h);
+ draw()
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);
+ for(const p of beads){let u=((p.u+t*p.speed)%1)*359,j=Math.floor(u),f=u-j,[x,y]=p.tr[j],[a,b]=p.tr[j+1];ctx.fillStyle=p.white?'#ffffffdd':p.col;dot(ctx,x+(a-x)*f,y+(b-y)*f,p.r)}
+}
+function tick(now){if(now-last>=32){t+=Math.min(60,now-last)/1000;last=now;draw()}raf=requestAnimationFrame(tick)}
+function play(){cancelAnimationFrame(raf);btn.setAttribute('aria-label',paused?'Play animation':'Pause animation');btn.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(paused?'M6 4L19 12L6 20Z':'M8 5V19 M16 5V19')+'"/></svg>';if(!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
+btn.onclick=()=>{paused=!paused;play()};
+reduce.onchange=()=>{paused=reduce.matches;play()};
+document.addEventListener('visibilitychange',play);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;play()}).observe(c);
+new ResizeObserver(build).observe(c);play()
+})();
 </script></body></html>
 
 
