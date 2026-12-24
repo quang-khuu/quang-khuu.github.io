@@ -52,7 +52,7 @@ footer{position:relative}footer:before{content:"";position:absolute;inset:0 calc
 <main><section id="about"><div>
 <div class="place"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ho Chi Minh City, Vietnam</div>
 <h1>Quang <span>Khuu.</span></h1><h3>Biomedical Engineer &amp; Researcher</h3>
-<p>At Konkuk University, I work on 3D clinostats and fluidic control. My earlier research focused on microfluidic devices for nanoparticle synthesis.</p>
+<p>From synthesizing nanoparticles on a chip to simulating microgravity with a 3D clinostat, I build tools for biomedical research. My work brings together microfluidics, fluidic control, and biomedical instrumentation.</p>
 <div class="actions"><a href="Quang-Khuu-CV.docx" download class="btn blue"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Download CV</a>
 <a class="btn" href="https://www.linkedin.com/in/quangkhuu/"><svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><rect x="1" y="1" width="22" height="22" rx="3"/><path fill="white" d="M5 9h3v10H5zM10 9h3v1.4q1-1.7 3-1.7 3.5 0 3.5 4.3v6h-3v-5.5q0-2-1.6-2-1.9 0-1.9 2.2V19h-3z"/><circle cx="6.5" cy="6" r="1.7" fill="white"/></svg>LinkedIn</a></div></div>
 <figure aria-label="Animated illustration of two particle streams mixing"><canvas aria-hidden="true"></canvas><button id="motion" aria-label="Pause animation"></button></figure></section>
@@ -85,8 +85,8 @@ document.onkeydown=e=>{if(e.key==='Escape')showMenu(false)};
 function highlight(){for(const a of menu.children)a.classList.toggle('active',a.hash===(location.hash||'#about'))}
 window.onhashchange=highlight;highlight()
 </script><script>(()=>{
-const c=document.querySelector('canvas'),ctx=c.getContext('2d'),base=document.createElement('canvas'),g=base.getContext('2d'),btn=document.querySelector('#motion'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let W,H,S,dpr,tracks=[],beads=[],paused=reduce.matches,visible=true,raf,t=0,last=0,seed=19;
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),base=document.createElement('canvas'),g=base.getContext('2d'),btn=document.querySelector('#motion');
+let W,H,S,dpr,tracks=[],beads=[],paused=false,visible=true,raf,t=0,last=0,seed=19;
 const rnd=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2,gauss=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(tau*rnd());
 const palettes=[['#0049ec','#116aff','#03bcea','#00aacf','#2140da','#0083ff'],['#f12d90','#fc678f','#ab27dc','#6c32eb','#fa437a','#9034e9']];
 function dot(k,x,y,r){k.beginPath();k.arc(x,y,r,0,tau);k.fill()}
@@ -134,7 +134,7 @@ function draw(){
 function tick(now){if(now-last>=32){t+=Math.min(60,now-last)/1000;last=now;draw()}raf=requestAnimationFrame(tick)}
 function play(){cancelAnimationFrame(raf);btn.setAttribute('aria-label',paused?'Play animation':'Pause animation');btn.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(paused?'M6 4L19 12L6 20Z':'M8 5V19 M16 5V19')+'"/></svg>';if(!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
 btn.onclick=()=>{paused=!paused;play()};
-reduce.onchange=()=>{paused=reduce.matches;play()};
+
 document.addEventListener('visibilitychange',play);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;play()}).observe(c);
 new ResizeObserver(build).observe(c);play()
