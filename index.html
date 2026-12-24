@@ -44,39 +44,134 @@ details[open] summary:after{background:var(--b);color:white}
 footer{position:relative}footer:before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:linear-gradient(95deg,#d9faff,#eeeaff,#fff0f7);z-index:-1}
 @media(min-width:1600px){figure{width:calc(50vw + 115px)}}
 @media(max-width:740px){.logo img{width:70px}h1{font-size:13.4vw}figure{width:110%;height:min(78vw,410px);right:auto;margin:0 -5%}canvas{mask-image:linear-gradient(transparent,#000 11%,#000 91%,transparent);mask-composite:add}#about{padding-top:36px}#about p{margin:15px 0 22px}#motion{right:5%;bottom:10px;width:35px;height:35px}h2{gap:11px}h2:before{width:6px}nav.open{border-radius:0 0 16px 16px}body{background-size:100% 950px}.chip{height:auto}}
-</style></head><body>
+</style><style>html{--paper:#fff;--soft:#f3f6ff;--sub:#485878;--wash:#f6f5ff}body{background:linear-gradient(116deg,var(--paper),var(--soft),var(--wash)) top/100% 810px no-repeat,var(--paper)}
+html.night{color-scheme:dark;--b:#97cfff;--ink:#f4f6ff;--line:#293451;--paper:#080f20;--soft:#101c35;--sub:#b0c2df;--wash:#201638}
+.night :is(p,time,small,.place,h3,#about p){color:var(--sub)}
+.night .logo img{background:white;border-radius:10px;padding:3px}
+.night h1 span{background-image:linear-gradient(100deg,#58e2ff,#b990ff,#ff74c1)}
+.night figure{background:radial-gradient(ellipse,#3b2267a8,transparent 70%)}
+.night figure canvas{filter:saturate(1.35) brightness(1.35)}
+.night #research:before{background:var(--paper)}
+.night footer:before{background:linear-gradient(90deg,#0b253c,#251a46)}
+.night .blue,.night details[open] summary:after{background:linear-gradient(110deg,#1656dc,#6839dc);color:white}
+.night summary:hover,.night nav.open,.night header .btn:hover{background:var(--soft)}
+.night .btn:not(.blue),.night #motion{background:var(--soft);border-color:#445673;color:var(--ink)}
+.night summary svg{background:#142646;color:#9bcbff}
+.tools,.titlebar,.filters,.switches,.links,.shapes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{flex-wrap:nowrap}nav{gap:clamp(14px,2.4vw,36px)}.actions{gap:9px}.actions .btn{padding:11px 17px}
+button{font:inherit;cursor:pointer;color:inherit}#theme,.filters button,.switches button,.links button,.shapes button,#freeze{display:inline-flex;justify-content:center;align-items:center;background:var(--paper);border:1px solid var(--line);padding:8px 16px;border-radius:30px;font-size:14px;font-weight:600}
+#theme{width:42px;height:42px;padding:0}#theme:hover,button[aria-pressed]:hover{border-color:var(--b)}
+.titlebar{justify-content:space-between;margin-bottom:28px;gap:18px}.titlebar h2{margin:0}
+button[aria-pressed=true],button[aria-pressed=true]:hover{color:white;background:#4347d9;border-color:#4347d9}
+.labbox{border:1px solid var(--line);border-radius:25px;background:var(--paper);display:grid;grid-template-columns:57% 43%;overflow:hidden;box-shadow:0 16px 52px #283b8510}
+.display{position:relative;background:radial-gradient(ellipse at 50% 45%,#11294c,#060d22 83%);min-height:360px}
+#scene{position:absolute;inset:0;mask-image:none}
+#freeze{position:absolute;right:13px;bottom:12px;background:#0b1634aa;color:white;border-color:#ffffff56;padding:5px 16px}
+.panel{padding:clamp(22px,2.5vw,40px)}.kicker{color:var(--b);font-weight:650;font-size:14px;letter-spacing:.02em}
+.panel h3{color:var(--ink);font-weight:700;margin:8px 0}.panel p{font-size:16px}
+.shapes{gap:6px;margin:18px 0}.shapes button{padding:6px 10px;font-size:13px}
+label{margin-top:16px;display:block;font-weight:600;font-size:15px}output{float:right;color:var(--b);font-variant-numeric:tabular-nums}
+input[type=range]{display:block;accent-color:#6760ef;width:100%;margin:9px 0;cursor:pointer}
+[hidden]{display:none!important}.jump{display:inline-block;margin:0 0 24px 84px;font-weight:600;color:var(--b)}
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none;padding:0;margin:48px 0 60px;position:relative;--progress:0%}
+.journey:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#05cde1,#706aff,#f05ea9) 0 0/var(--progress) 100% no-repeat,var(--line);border-radius:12px}
+.journey li{position:relative;padding-top:24px}.journey li:before{content:"";position:absolute;top:-6px;left:1px;border-radius:50%;background:var(--paper);width:10px;height:10px;border:3px solid #6880ed;box-shadow:0 0 14px #5584ff91}
+.journey strong{font-size:18px;margin:6px 0}.journey b{color:var(--b)}
+.journey:after{content:"";position:absolute;left:var(--progress);top:2px;transform:translate(-50%,-50%);background:white;width:9px;height:9px;border-radius:50%;box-shadow:0 0 5px 4px #875afa,0 0 20px 7px #56cfff}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 20px;border-radius:20px;background:linear-gradient(120deg,var(--soft),var(--wash));border:1px solid var(--line);margin-bottom:10px}
+.metrics div{text-align:center;color:var(--sub)}.metrics strong{font-size:36px;letter-spacing:-.05em;color:var(--ink)}
+.filters{margin:28px 0 18px}article{padding:26px 0;border-top:1px solid var(--line)}
+article.featured{padding:26px;background:var(--soft);border-radius:18px;border:1px solid var(--line);margin-bottom:16px}
+article strong{margin:8px 0}article b{color:var(--ink)}.links{gap:20px;color:var(--b);font-weight:600;font-size:15px;margin-top:14px}.links button{padding:4px 12px;background:transparent;border-color:currentColor}
+.links a:hover,.jump:hover{text-decoration:underline}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace;background:var(--paper);padding:18px;border:1px solid var(--line);border-radius:12px;user-select:all}
+@media(min-width:741px) and (max-width:1050px){header,main,footer{width:94%}nav{gap:12px;font-size:14px}header .btn{padding:8px 12px}.logo img{width:66px}.actions .btn{font-size:14px;padding:10px}.labbox{grid-template-columns:50% 50%}.actions{max-width:440px}}
+@media(max-width:830px){.labbox{display:block}.display{min-height:0;height:clamp(250px,61vw,390px)}.journey{display:block;margin:36px 0 45px 8px}.journey li{padding:0 0 23px 25px}.journey li:before{left:-6px;top:6px}.journey:before{height:100%;width:4px;background-size:100% var(--progress)}.journey:after{left:2px;top:var(--progress)}.jump{margin-left:0}.metrics{grid-template-columns:repeat(2,1fr);gap:20px 6px;padding:20px 8px}.metrics div{font-size:14px}.panel{padding:20px}.switches{gap:6px}.switches button{padding:7px 10px;font-size:13px}.actions .btn{font-size:14px;padding:10px 13px}.tools{gap:6px}.tools button[aria-label=Menu]{padding-left:7px}.links{gap:12px}article.featured{padding:20px}.panel .kicker{font-size:13px}}
+@media(max-width:740px){.actions .btn:last-child{flex-basis:100%;background:transparent;border:none;box-shadow:none;justify-content:start;padding:5px 0}.actions .btn:first-child{color:white}#theme{width:38px;height:38px}.titlebar{margin-bottom:20px}}
+@media(prefers-reduced-motion:no-preference){@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.demo:not([hidden]),article:not([hidden]),details[open] p{animation:enter .35s ease-out}}
+</style><script>try{if(localStorage.qkTheme==="night")document.documentElement.classList.add("night")}catch{}</script><style>
+.shapes{margin:0;gap:8px}.shapes button{padding:8px 16px;font-size:14px}
+#projectDemo{padding:12px;max-width:min(1050px,94vw);border:1px solid var(--line);border-radius:24px;color:var(--ink);background:var(--paper)}
+#projectDemo::backdrop{background:#03091bc4;backdrop-filter:blur(5px)}
+#closeDemo{display:block;background:var(--soft);padding:8px 16px;margin:0 0 10px auto;border:1px solid var(--line);border-radius:22px}
+#projectDemo .labbox{box-shadow:none}
+.night #research:before{background:var(--paper)}
+html.night body{background:radial-gradient(ellipse 70% 600px at 80% 120px,#211942,transparent),var(--paper)}
+
+article.featured{background:linear-gradient(115deg,var(--soft),var(--wash))}
+#research details:first-of-type summary svg{background:#defafc;color:#027582}
+#research details:nth-of-type(2) summary svg{background:#e9edff;color:#4054c6}
+@media(max-width:740px){.shapes button{font-size:13px;padding:7px 10px}.shapes{gap:6px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions .btn:last-child{grid-column:1/-1;justify-content:center;border:1px solid var(--line);padding:7px 10px}.actions .btn{gap:6px;padding:11px 4px}.panel{padding:17px}.labbox{border-radius:19px}#freeze{padding:4px 11px;font-size:13px}#about h3{font-size:clamp(17px,5.2vw,22px)}}
+</style><style>
+.mixMode{display:flex;gap:5px;margin:17px 0 10px;background:var(--soft);border-radius:36px;padding:5px}
+.mixMode button{display:block;flex:1;background:transparent;border:1px solid transparent;font-size:15px;font-weight:600;border-radius:30px;padding:8px}
+.mixMode button[aria-pressed=true]{background:#3542d2;color:white}
+#mixInfo{font-size:14px;min-height:46px}
+.panel{padding:clamp(20px,2vw,32px)}.panel p{line-height:1.48}
+#lab .display{min-height:clamp(320px,31vw,480px)}
+@media(max-width:830px){#lab .display{height:clamp(268px,70vw,390px);min-height:0}.shapes{width:100%}.shapes button{flex:1;padding:7px 3px;white-space:nowrap}#projectDemo{padding:8px}#projectDemo .display{min-height:235px}}
+@media(max-width:400px){.shapes{gap:4px}.shapes button{font-size:12px}}
+</style><style>header .logo{flex:none}.panel .kicker{line-height:1.45}#lab .display{border-radius:0}.links button:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid #697afa;outline-offset:3px}#projectDemo .display{min-height:310px}@media(max-width:740px){#projectDemo .display{min-height:240px;height:64vw}.tools{position:static}header nav{z-index:10}#lab .display{min-height:266px}.actions .btn:last-child{background:var(--paper)}.panel input{min-height:24px}}@media(min-width:741px) and (max-width:820px){header nav{gap:9px;font-size:13px}.tools{gap:4px}header .btn svg{display:none}#theme{width:33px;height:33px}}</style></head><body>
 <header><a class="logo" href="#about" aria-label="Quang Khuu"><img src="QK-Fluidics.svg" alt="QK Fluidics"></a>
-<nav><a href="#about" class="active">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#education">Education</a></nav>
-<a class="btn" href="#contact"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
-<button aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></header>
+<nav><a href="#about" class="active">About</a><a href="#lab">Flow lab</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#education">Education</a></nav>
+<div class="tools"><button id="theme" aria-label="Switch to dark mode"></button><a class="btn" href="#contact"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
+<button aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header>
 <main><section id="about"><div>
 <div class="place"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ho Chi Minh City, Vietnam</div>
-<h1>Quang <span>Khuu.</span></h1><h3>Biomedical Engineer &amp; Researcher</h3>
-<p>From synthesizing nanoparticles on a chip to simulating microgravity with a 3D clinostat, I build tools for biomedical research. My work brings together microfluidics, fluidic control, and biomedical instrumentation.</p>
+<h1>Quang <span>Khuu.</span></h1><h3>Biomedical Engineer · Microfluidics</h3>
+<p>I design microfluidic chips to control how fluids meet, mix and form nanoparticles. At Konkuk University, I study fluidic control and use a 3D clinostat to simulate microgravity.</p>
 <div class="actions"><a href="Quang-Khuu-CV.docx" download class="btn blue"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Download CV</a>
-<a class="btn" href="https://www.linkedin.com/in/quangkhuu/"><svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><rect x="1" y="1" width="22" height="22" rx="3"/><path fill="white" d="M5 9h3v10H5zM10 9h3v1.4q1-1.7 3-1.7 3.5 0 3.5 4.3v6h-3v-5.5q0-2-1.6-2-1.9 0-1.9 2.2V19h-3z"/><circle cx="6.5" cy="6" r="1.7" fill="white"/></svg>LinkedIn</a></div></div>
+<a class="btn" href="https://scholar.google.com/citations?user=8AldI6wAAAAJ&hl=en"><svg viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z M5 12v5q7 6 14 0v-5M22 10v7"/></svg>Google Scholar</a><a class="btn" href="https://www.linkedin.com/in/quangkhuu/"><svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><rect x="1" y="1" width="22" height="22" rx="3"/><path fill="white" d="M5 9h3v10H5zM10 9h3v1.4q1-1.7 3-1.7 3.5 0 3.5 4.3v6h-3v-5.5q0-2-1.6-2-1.9 0-1.9 2.2V19h-3z"/><circle cx="6.5" cy="6" r="1.7" fill="white"/></svg>LinkedIn</a></div></div>
 <figure aria-label="Animated illustration of two particle streams mixing"><canvas aria-hidden="true"></canvas><button id="motion" aria-label="Pause animation"></button></figure></section>
+<section id="lab"><div class="titlebar"><h2>Microfluidics lab</h2><div class="shapes"><button aria-pressed="true">Top view</button><button aria-pressed="false">Three layers</button><button aria-pressed="false">Cross-section</button></div></div>
+<div class="labbox"><div class="display"><canvas id="scene" aria-label="Animated microfluidic channel"></canvas><button id="freeze">Pause</button></div>
+<div class="panel"><div class="kicker">Thesis concept · Qualitative illustration</div>
+<div class="demo"><h3>T-junction micromixer</h3><p>Two inlets meet at a T-junction. Follow the particles through the serpentine mixer into the reaction channel. Select Active to move the membrane.</p><div class="mixMode"><button aria-pressed="true">Passive</button><button aria-pressed="false">Active</button></div><p id="mixInfo">The membrane stays still. Follow the two colors as they spread along the channel.</p>
+
+<label>Inlet ratio · Blue / pink <output id="ratioOut">50 / 50</output><input id="ratio" type="range" min="5" max="95" value="50" step="5"></label></div>
+<div class="demo" hidden><h3>Two-axis clinostat</h3><p>A belt drives the central sample holder inside a rotating rectangular frame. Adjust the speed ratio to see the two perpendicular axes change the sample’s orientation.</p><label>Inner / outer speed <output id="spinOut">1.6×</output><input id="spin" type="range" min="0" max="30" value="16"></label></div>
+<div class="demo" hidden><h3>Brownian motion</h3><p>Follow the highlighted particle and its recent path. Increase the particle size to see the random steps get shorter at the same temperature and viscosity.</p><label>Relative diameter <output id="sizeOut">1×</output><input id="size" type="range" min="1" max="6" value="1"></label></div>
+<div class="demo" hidden><h3>Vesicles in focus</h3><p>Move through an illustrated fluorescent sample. Different vesicles come into focus at different depths. This is a synthetic view inspired by confocal microscopy.</p><label>Focal plane <output id="focusOut">50%</output><input id="focusDepth" type="range" min="0" max="100" value="50"></label></div>
+<label id="speedLabel"><span id="speedText">Flow speed</span> <output id="speedOut">1×</output><input id="labSpeed" type="range" min="1" max="20" value="10"></label></div></div></section>
 <section id="research"><h2>Selected research</h2>
-<details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12" transform="rotate(40 16 16)"/><circle cx="16" cy="16" r="2"/><path d="M2 16h5m18 0h5"/></svg><div><strong>3D clinostat and fluidic control</strong><small>Konkuk University · Seoul, South Korea</small></div><time>Current research</time></summary><p>My graduate research brings together two interests in biomedical engineering. I study how a 3D clinostat rotates a sample about two axes and how to control fluid flow in an experimental setup.</p></details>
-<details><summary><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M8 11h13a2.5 2.5 0 0 1 0 5H11a2.5 2.5 0 0 0 0 5h13"/><circle cx="8" cy="11" r="1.5"/><circle cx="24" cy="21" r="1.5"/></svg><div><strong>Microfluidic synthesis of zinc oxide nanoparticles</strong><small>International University, VNU-HCM · Vietnam</small></div><time>Jan 2024 – May 2025</time></summary><p>I designed, simulated and fabricated chips for my undergraduate thesis. As a research assistant, I worked on incorporating zinc oxide nanoparticles into wound dressings and evaluating their antibacterial performance. I also led a student team and organized our experimental data.</p><div class="chip"><img src="chip.png" alt="Concept illustration of a transparent microfluidic chip with blue serpentine channels"></div></details>
-<details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="16" r="2"/><circle cx="14" cy="20" r="2"/><path d="M3 8l2-3m22 20 2-3"/></svg><div><strong>Nanofluidic devices for drug delivery</strong><small>Taipei Medical University · Taiwan</small></div><time>Sep – Dec 2024</time></summary><p>In Prof. Yu-Jui Fan’s group, I compared nanofluidic and conventional methods for producing drug-loaded PLGA nanoparticles. I used nanoparticle tracking analysis to evaluate particle quality and helped investigate drug encapsulation and stability.</p></details>
-<details><summary><svg viewBox="0 0 32 32"><path d="M12 5l6-2 5 13-6 2zM6 28h20M8 22h14M11 11C1 15 6 28 15 28M18 18l1 2"/></svg><div><strong>Exosome imaging and hypoxic brain injury</strong><small>National Yang Ming Chiao Tung University · Taiwan</small></div><time>Jul – Sep 2023</time></summary><p>I studied the effects of exosomes in a zebrafish model of brain injury caused by oxygen deprivation. I used confocal microscopy to observe membrane vesicle formation and cellular uptake.</p></details></section>
-<section id="experience"><h2>Experience</h2>
+
+<details><summary><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M8 11h13a2.5 2.5 0 0 1 0 5H11a2.5 2.5 0 0 0 0 5h13"/><circle cx="8" cy="11" r="1.5"/><circle cx="24" cy="21" r="1.5"/></svg><div><strong>Microfluidic synthesis of zinc oxide nanoparticles</strong><small>International University, VNU-HCM · Vietnam</small></div><time>Jan 2024 – May 2025</time></summary><p>For my undergraduate thesis, I designed, simulated and fabricated a three-layer micromixer. A 20 µm PDMS membrane separates the upper fluidic channels from the actuation lines in the base. As a research assistant, I worked on incorporating zinc oxide nanoparticles into wound dressings and evaluating their antibacterial performance. I also led a student team and organized our experimental data.</p><a class="jump" href="#lab" data-demo="0">Try the T-junction micromixer</a></details><details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12" transform="rotate(40 16 16)"/><circle cx="16" cy="16" r="2"/><path d="M2 16h5m18 0h5"/></svg><div><strong>3D clinostat and fluidic control</strong><small>Konkuk University · Seoul, South Korea</small></div><time>Current research</time></summary><p>My graduate research brings together two interests in biomedical engineering. I study how a 3D clinostat rotates a sample about two axes and how to control fluid flow in an experimental setup.</p><a class="jump" href="#lab" data-demo="1">Explore two-axis rotation</a></details>
+<details><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="16" r="2"/><circle cx="14" cy="20" r="2"/><path d="M3 8l2-3m22 20 2-3"/></svg><div><strong>Nanofluidic devices for drug delivery</strong><small>Taipei Medical University · Taiwan</small></div><time>Sep – Dec 2024</time></summary><p>In Prof. Yu-Jui Fan’s group, I compared nanofluidic and conventional methods for producing drug-loaded PLGA nanoparticles. I used nanoparticle tracking analysis to evaluate particle quality and helped investigate drug encapsulation and stability.</p><a class="jump" href="#lab" data-demo="2">Explore Brownian motion</a></details>
+<details><summary><svg viewBox="0 0 32 32"><path d="M12 5l6-2 5 13-6 2zM6 28h20M8 22h14M11 11C1 15 6 28 15 28M18 18l1 2"/></svg><div><strong>Exosome imaging and hypoxic brain injury</strong><small>National Yang Ming Chiao Tung University · Taiwan</small></div><time>Jul – Sep 2023</time></summary><p>I studied the effects of exosomes in a zebrafish model of brain injury caused by oxygen deprivation. I used confocal microscopy to observe membrane vesicle formation and cellular uptake.</p><a class="jump" href="#lab" data-demo="3">Explore vesicle imaging</a></details></section>
+<section id="experience"><h2>Research journey</h2><ol class="journey"><li><b>2021–25</b><strong>International University</strong><small>Ho Chi Minh City, Vietnam</small></li><li><b>2023</b><strong>National Yang Ming Chiao Tung University</strong><small>Hsinchu, Taiwan</small></li><li><b>2024</b><strong>Taipei Medical University</strong><small>New Taipei City, Taiwan</small></li><li><b>2025–26</b><strong>V.T Technical Equipment</strong><small>Ho Chi Minh City, Vietnam</small></li><li><b>Present</b><strong>Konkuk University</strong><small>Seoul, South Korea</small></li></ol><h2>Experience</h2>
 <div class="row"><time>May 2025 – Jul 2026</time><div><strong>R&amp;D Test Engineer</strong><small>V.T Technical Equipment JSC</small><p>I assessed X-ray tube performance, measured heat exchanger efficiency and designed specialized tools for X-ray tube repair and installation in Fusion and AutoCAD.</p></div></div>
 <div class="row"><time>Sep 2021 – May 2025</time><div><strong>Research Student</strong><small>School of Biomedical Engineering, International University</small><p>My work ranged from low-cost CNC fabrication to simulating active micromixers in COMSOL Multiphysics and characterizing particles with dynamic light scattering and UV–Vis spectroscopy.</p></div></div>
 <div class="row"><time>Sep 2021 – Jan 2024</time><div><strong>Teaching Assistant</strong><small>Research 1A · Biomedical Instrumentation</small><p>I helped teach Arduino programming and medical instrumentation to more than 300 students and advised over 50 students on final projects.</p></div></div></section>
-<section id="publications"><h2>Publications</h2>
-<div class="row"><time>2024 · Conference</time><div><strong>Design and simulation of active micromixer by membrane-assisted actuation for ZnO nanoparticles synthesis</strong><p>10th International Conference on the Development of Biomedical Engineering in Vietnam</p></div></div>
-<div class="row"><time>2024 · Conference</time><div><strong>Mini Research about the Effect of Reaction Time, Precursors Composition and Concentration in ZnO Particle Formation</strong><p>10th International Conference on the Development of Biomedical Engineering in Vietnam</p></div></div>
-<div class="row"><time>2023 · Journal</time><div><strong>Intermediate effects of mindfulness practice on the brain activity of college students: An EEG study</strong><p>IBRO Neuroscience Reports, 14, 308–319</p><a href="https://www.sciencedirect.com/science/article/pii/S2667242123000209">Read on ScienceDirect</a></div></div>
-<div class="row"><time>2022 · Conference</time><div><strong>Design and fabricate microfluidics device for nanoparticle synthesis based on low-cost CNC milling machine</strong><p>Third Scientific Conference for Students</p></div></div></section>
-<section id="education"><h2>Education</h2>
+<section id="publications"><div class="titlebar"><h2>Publications</h2><a class="btn" href="https://scholar.google.com/citations?user=8AldI6wAAAAJ&hl=en"><svg viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z M5 12v5q7 6 14 0v-5M22 10v7"/></svg>Google Scholar profile</a></div><div class="metrics"><div><strong>3</strong>Articles on Scholar</div><div><strong>30</strong>Citations</div><div><strong>1</strong>h-index</div><div><strong>1</strong>i10-index</div></div><small>Google Scholar snapshot · 24 Dec 2026</small><div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Journal</button><button aria-pressed="false">Conference</button></div><article class="featured" data-kind="Conference"><div class="kicker">Featured · 2024 Conference</div><strong>Design and simulation of active micromixer by membrane-assisted actuation for ZnO nanoparticles synthesis</strong><p><b>Quang Khuu</b>, Anh-Khoa Ho, Thanh-Tri Nguyen, Thi-Hiep Nguyen, Thanh-Qua Nguyen</p><small>10th International Conference on the Development of Biomedical Engineering in Vietnam</small><div class="links"><a href="https://scholar.google.com/scholar?q=%22Design%20and%20simulation%20of%20active%20micromixer%20by%20membrane-assisted%20actuation%20for%20ZnO%20nanoparticles%20synthesis%22">Scholar search</a><button class="cite" aria-expanded="false">BibTeX</button></div><pre hidden>@inproceedings{Khuu2024Mixer,
+  title = {{Design and simulation of active micromixer by membrane-assisted actuation for ZnO nanoparticles synthesis}},
+  author = {Quang Khuu and Anh-Khoa Ho and Thanh-Tri Nguyen and Thi-Hiep Nguyen and Thanh-Qua Nguyen},
+  booktitle = {10th International Conference on the Development of Biomedical Engineering in Vietnam},
+  year = {2024}
+}</pre></article><article data-kind="Journal"><div class="kicker">2023 · Journal · 30 citations</div><strong>Intermediate effects of mindfulness practice on the brain activity of college students: An EEG study</strong><p>Hiep Do, Huy Hoang, Nghia Nguyen, Anh An, Huy Chau, <b>Quang Khuu</b>, Luan Tran, Thao Le, Anh Le, Kien Nguyen, Toi Vo, Huong Ha</p><small>IBRO Neuroscience Reports, 14, 308–319</small><div class="links"><a href="https://doi.org/10.1016/j.ibneur.2023.03.003">DOI</a><a href="https://www.sciencedirect.com/science/article/pii/S2667242123000209">ScienceDirect</a><a href="https://scholar.google.com/scholar?q=%22Intermediate%20effects%20of%20mindfulness%20practice%20on%20the%20brain%20activity%20of%20college%20students%3A%20An%20EEG%20study%22">Scholar search</a><button class="cite" aria-expanded="false">BibTeX</button></div><pre hidden>@article{Do2023EEG,
+  title = {{Intermediate effects of mindfulness practice on the brain activity of college students: An EEG study}},
+  author = {Hiep Do and Huy Hoang and Nghia Nguyen and Anh An and Huy Chau and Quang Khuu and Luan Tran and Thao Le and Anh Le and Kien Nguyen and Toi Vo and Huong Ha},
+  journal = {IBRO Neuroscience Reports},
+  year = {2023},
+  volume = {14},
+  pages = {308--319},
+  doi = {10.1016/j.ibneur.2023.03.003}
+}</pre></article><article data-kind="Conference"><div class="kicker">2024 · Conference · Proceedings published in 2025</div><strong>Mini Research about the Effect of Reaction Time, Precursors Composition and Concentration in ZnO Particle Formation</strong><p><b>Quang Khuu</b>, Anh-Khoa Ho, Thanh-Tri Nguyen, Thi-Hiep Nguyen, Thanh-Qua Nguyen</p><small>10th International Conference on the Development of Biomedical Engineering in Vietnam</small><div class="links"><a href="https://doi.org/10.1007/978-3-031-90194-2_61">DOI</a><a href="https://scholar.google.com/scholar?q=%22Mini%20Research%20about%20the%20Effect%20of%20Reaction%20Time%2C%20Precursors%20Composition%20and%20Concentration%20in%20ZnO%20Particle%20Formation%22">Scholar search</a><button class="cite" aria-expanded="false">BibTeX</button></div><pre hidden>@inproceedings{Khuu2024ZnO,
+  title = {{Mini Research about the Effect of Reaction Time, Precursors Composition and Concentration in ZnO Particle Formation}},
+  author = {Quang Khuu and Anh-Khoa Ho and Thanh-Tri Nguyen and Thi-Hiep Nguyen and Thanh-Qua Nguyen},
+  booktitle = {10th International Conference on the Development of Biomedical Engineering in Vietnam},
+  year = {2025},
+  doi = {10.1007/978-3-031-90194-2_61}
+}</pre></article><article data-kind="Conference"><div class="kicker">2022 · Conference</div><strong>Design and fabricate microfluidics device for nanoparticle synthesis based on low-cost CNC milling machine</strong><p><b>Q. Khuu</b>, K. Ho, C. Nguyen, Q. Nguyen</p><small>Third Scientific Conference for Students</small><div class="links"><a href="https://scholar.google.com/scholar?q=%22Design%20and%20fabricate%20microfluidics%20device%20for%20nanoparticle%20synthesis%20based%20on%20low-cost%20CNC%20milling%20machine%22">Scholar search</a><button class="cite" aria-expanded="false">BibTeX</button></div><pre hidden>@inproceedings{Khuu2022CNC,
+  title = {{Design and fabricate microfluidics device for nanoparticle synthesis based on low-cost CNC milling machine}},
+  author = {Q. Khuu and K. Ho and C. Nguyen and Q. Nguyen},
+  booktitle = {Third Scientific Conference for Students},
+  year = {2022}
+}</pre></article></section><section id="education"><h2>Education</h2>
 <div class="row"><div>Seoul, South Korea</div><div><strong>Konkuk University</strong><p>Master of Engineering program in Mechanical, Robotics and Automotive Engineering</p><small>Research focus · 3D clinostat and fluidic control</small></div></div>
 <div class="row"><div>Ho Chi Minh City, Vietnam</div><div><strong>International University, VNU-HCM</strong><p>Bachelor of Engineering in Biomedical Engineering · November 2024</p><small>GPA 3.54/4.00 · Second-Class Honours (Upper Division)</small><small>Research focus · Microfluidic device design and fabrication for zinc oxide nanoparticle synthesis</small></div></div>
-<div class="row"><div>Selected awards</div><div>Third prize, One Health Contest (2024)<br>Third prize, International University Student Conference (2022)<br>Poster Award, BrainConnect (2021)</div></div></section></main>
-<footer id="contact"><h2>Get in touch</h2><a href="mailto:khuudoanducquang@gmail.com">khuudoanducquang@gmail.com</a><a href="https://www.linkedin.com/in/quangkhuu/">LinkedIn</a></footer>
+<div class="row"><div>Selected awards</div><div>Third prize, One Health Contest (2024)<br>Third prize, International University Student Conference (2022)<br>Poster Award, BrainConnect (2021)</div></div></section></main><dialog id="projectDemo" aria-label="Project illustration"><button id="closeDemo">Close</button></dialog>
+<footer id="contact"><h2>Get in touch</h2><a href="mailto:khuudoanducquang@gmail.com">khuudoanducquang@gmail.com</a><a href="https://www.linkedin.com/in/quangkhuu/">LinkedIn</a><a href="https://scholar.google.com/citations?user=8AldI6wAAAAJ&hl=en">Google Scholar</a></footer>
 <script>
-const menu=document.querySelector('nav'),toggle=document.querySelector('button');
+const menu=document.querySelector('nav'),toggle=document.querySelector('header [aria-label=Menu]');
 function showMenu(on){menu.classList.toggle('open',on);toggle.setAttribute('aria-expanded',String(on))}
 toggle.onclick=()=>showMenu(!menu.classList.contains('open'));
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))showMenu(false)});
@@ -137,6 +232,196 @@ btn.onclick=()=>{paused=!paused;play()};
 document.addEventListener('visibilitychange',play);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;play()}).observe(c);
 new ResizeObserver(build).observe(c);play()
+})();
+</script><script>(()=>{
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement;
+function theme(){const dark=root.classList.contains('night');$('theme').setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' mode');$('theme').innerHTML='<svg viewBox="0 0 24 24">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>':'<path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>')+'</svg>'}
+theme();$('theme').onclick=()=>{root.classList.toggle('night');theme();try{localStorage.qkTheme=root.classList.contains('night')?'night':'day'}catch{}}
+function group(s,fn){const buttons=all(s+' button');buttons.forEach((a,i)=>a.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===a));fn(i,a.textContent)})}
+group('.filters',(i,n)=>all('article').forEach(a=>a.hidden=!!i&&a.dataset.kind!==n))
+all('.cite').forEach(b=>b.onclick=()=>{let p=b.parentNode.nextElementSibling;p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);b.textContent=p.hidden?'BibTeX':'Hide BibTeX'})
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const metrics=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;metrics.disconnect();if(reduced)return;all('.metrics strong').forEach(n=>{let value=+n.textContent,start=performance.now();function run(now){let f=Math.min(1,(now-start)/850);n.textContent=Math.round(value*(1-(1-f)**3));if(f<1)requestAnimationFrame(run)}requestAnimationFrame(run)})});metrics.observe(document.querySelector('.metrics'))
+const journey=document.querySelector('.journey');function progress(){let r=journey.getBoundingClientRect();journey.style.setProperty('--progress',(reduced?100:Math.min(100,Math.max(0,100*(innerHeight*.89-r.top)/(r.height+innerHeight*.21))))+'%')}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress()
+const c=$('scene'),g=c.getContext('2d'),tau=2*Math.PI,blue='#44e5ff',pink='#ff6db4',white='#eef7ff',violet='#ad92ff'
+let mode=0,shape=0,t=0,inner=0,ratio=.5,paused=false,on=false,raf,last=0,paths=[],W,H,d
+function line(points,color,width){g.beginPath();points.forEach(([x,y])=>g.lineTo(x,y));g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function dot(x,y,r,color){g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=color;g.fill()}
+function label(x,y,text,color=white){g.fillStyle=color;g.font='600 19px Segoe UI,Arial';g.fillText(text,x,y)}
+function glow(x,y,r,color){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,color.slice(0,7)+'00');dot(x,y,r,a)}
+let active=false
+const serp='M64 108H510 A34 34 0 0 1 510 176H146 A34 34 0 0 0 146 244H510 A34 34 0 0 1 510 312H148Q118 312 118 342V363H52'
+function chipTracks(){
+ paths=['M64 40V108','M64 174V108',serp].map(s=>{
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',s);let L=p.getTotalLength(),points=[]
+ for(let i=0;i<=2400;i++){let u=L*i/2400,b=p.getPointAtLength(u),a=p.getPointAtLength(u-.1),q=p.getPointAtLength(u+.1),ang=Math.atan2(q.y-a.y,q.x-a.x);points.push([b.x,b.y,-Math.sin(ang),Math.cos(ang)])}
+ return {L,points,path:new Path2D(s)}
+ })
+}
+chipTracks()
+const strips=[225,333,441]
+function actuator(i){return active?(.5+.5*Math.sin(t*4.5-i*tau/3)):0}
+function overlay(){
+ strips.forEach((x,i)=>{
+ const amp=actuator(i)
+ g.fillStyle='rgba(255,175,66,'+(.06+.17*amp)+')'
+ g.fillRect(x-21,58,42,281)
+ for(let side of [-1,1])line([[x+21*side,58],[x+21*side,339]],'rgba(255,189,92,'+(.34+.55*amp)+')',1.7)
+ dot(x,58,8,active?'#ffd285':'#697590')
+ if(active){glow(x,58,23,'#ffad4688');dot(x,60+277*((t*.75+i/3)%1),5,'#ffd380')}
+ for(let y of [108,176,244,312]){
+ g.fillStyle='rgba(252,168,51,'+amp*.39+')';g.fillRect(x-20,y-15,40,30)
+ if(active)for(let side of [1,-1])line([[x-19,y+side*15],[x,y+side*(15-8*amp)],[x+19,y+side*15]],'#ffe2a3',1.6)
+ }
+ })
+}
+function track(j,paint){
+ let {L,path,points}=paths[j],col=[blue,pink,violet][j]
+ g.lineCap='round';g.lineJoin='round'
+ if(!paint){for(let [w,color] of [[41,'#7ed5ff40'],[36,'#071934'],[31,col+'36']]){g.strokeStyle=color;g.lineWidth=w;g.stroke(path)}return}
+ let v=+$('labSpeed').value/10
+ for(let i=0;i<L*1.05;i++){
+ let lane=(i*.6180339)%1,rate=(1-.41*(2*lane-1)**2)*(j===0?ratio*2:j===1?(1-ratio)*2:1)
+ let u=(i*.17183+t*140*rate/L)%1,[x,y,n,m]=points[Math.floor(u*2400)],off=(lane-.5)*27
+ if(j===2){
+ let spread=Math.min(1,Math.max(0,(u*L-115)/L)),z=active?Math.min(1,spread*4):0
+ let swirl=Math.sin(i*5.14+t*1.4+u*32)*Math.min(5,Math.sqrt(u*L/v)*.12)
+ off=(1-z)*off+z*13*Math.sin(i*33+u*34+t*1.8)+swirl*(1-z)
+ for(let k=0;k<3;k++)if(Math.abs(x-strips[k])<21)off*=1-.52*actuator(k)*(1-Math.abs(x-strips[k])/21)
+ if(Math.abs(off)>14)off=Math.sign(off)*(28-Math.abs(off))
+ }
+ dot(x+n*off,y+m*off,i%7===0?2.3:1.5,j===2?(lane<ratio?blue:pink):col)
+ }
+ let [x,y]=points[j===2?2400:0];glow(x,y,32,col+'8a');dot(x,y,18,col);dot(x,y,13,'#142033');dot(x,y,7,col)
+}
+function mixView(){
+ g.save();g.translate(10,0)
+ if(shape===1){layers();g.restore();return}
+ for(let j=0;j<3;j++)track(j,false)
+ for(let j=0;j<3;j++)track(j,true)
+ overlay();label(92,44,Math.round(100*ratio)+'%',blue);label(24,219,Math.round(100*(1-ratio))+'%',pink);label(151,372,'Reaction channel',violet);line([[120,364],[142,364]],violet,2)
+ label(175,28,active?'Actuation on':'Actuation off','#ffc272')
+ g.restore()
+}
+function flow(){if(shape===2)return crossView();mixView()}
+
+function layers(){
+ const captions=['Microfluidic layer','PDMS membrane · 20 µm','Base · Actuation lines']
+ for(let j=2;j>=0;j--){
+ const y=48+124*j
+ g.save();g.translate(56,y);g.transform(.76,-.022,.29,.234,-22,-1)
+ g.beginPath();g.roundRect(-5,0,620,405,30);g.fillStyle=['#0b3b5e','#303965','#403146'][j];g.fill()
+ g.strokeStyle=[blue,'#bb99ff','#ffc566'][j];g.lineWidth=4;g.stroke()
+ if(j===2)overlay()
+ if(j===0){for(let i=0;i<3;i++)track(i,false);for(let i=0;i<3;i++)track(i,true)}
+ if(j===1)for(let k=0;k<3;k++)for(let Y of [108,176,244,312]){
+ const x=strips[k];glow(x,Y,30,'#d39fffb0');dot(x,Y,9+12*actuator(k),'#ccaafa')}
+ g.restore();label(16,y-14,captions[j],[blue,'#d7afff','#ffc566'][j])
+ }
+}
+function crossView(){
+ label(18,38,'Mixing channel',blue)
+ g.fillStyle='#133654';g.fillRect(24,70,570,156)
+ const surface=x=>226-strips.reduce((sum,X,i)=>sum+actuator(i)*51*Math.exp(-Math.pow((x-X)/28,2)),0)
+ for(let k=0;k<3;k++){
+ const x=strips[k],a=actuator(k)
+ g.fillStyle='#fbb659';g.globalAlpha=.12+.52*a;g.fillRect(x-27,231,54,70);g.globalAlpha=1
+ line([[x-27,231],[x-27,301],[x+27,301],[x+27,231]],'#fbbc72',3)
+ }
+ for(let i=0;i<780;i++){
+ let x=26+(((Math.sin(i*726.37)*17893)%1+1)*566+t*74)%566,u=(i*.61803399)%1,f=active?Math.min(1,Math.max(0,(x-155)/300)):0
+ let y=75+(surface(x)-84)*(u*(1-f)+(.5+.47*Math.sin(t*1.8+i*33+x*.043))*f)
+ dot(x,y,2.3,u<ratio?blue:pink)
+ }
+ line([[24,69],[594,69]],white,3)
+ line(Array.from({length:286},(_,i)=>[24+2*i,surface(24+2*i)]),'#d1a4ff',7)
+ label(18,264,'PDMS',violet);label(18,289,'20 µm',violet)
+ label(174,339,'Base · Actuation lines','#ffcd77');label(18,391,'Schematic · Not to scale','#b6cbe4')
+}
+
+function clinostat(){
+ const faces=[],a=t*.55,b=inner,cos=Math.cos,sin=Math.sin
+ function pr([x,y,z],frame){
+ if(frame===2)[x,z]=[x*cos(b)+z*sin(b),z*cos(b)-x*sin(b)]
+ if(frame)[y,z]=[y*cos(a)-z*sin(a),z*cos(a)+y*sin(a)]
+ ;[x,z]=[x*.966-z*.259,x*.259+z*.966]
+ ;[y,z]=[y*.82-z*.572,y*.572+z*.82]
+ let q=890/(890-z)
+ return [316+x*q,197+y*q,z]
+ }
+ function face(pts,k,col,alpha=1){
+ let u=pts.map(p=>pr(p,k))
+ faces.push([u.reduce((n,p)=>n+p[2],0)/u.length,u,col,alpha])
+ }
+ const pearl=['#d5e3ee','#879eb7','#fcfeff'],metal=['#6281a4','#304867','#97b4d0'],belt=['#202b42','#050e1d','#344461'],teal=['#0c9286','#00605f','#30daca']
+ function box(x,y,z,w,l,h,k,pal,alpha=1){
+ let p=Array.from({length:8},(_,i)=>[x+(i&1?w:-w)/2,y+(i&2?l:-l)/2,z+(i&4?h:-h)/2])
+ ;[[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]].forEach((ids,i)=>face(ids.map(j=>p[j]),k,pal[[1,2,1,1,0,0][i]],alpha))
+ }
+ function wheel(x,y,z,r,len,k,pal,axis=1){
+ let p=(i,s)=>{let q=tau*i/18;return axis?[x+r*cos(q),y+len*s/2,z+r*sin(q)]:[x+len*s/2,y+r*cos(q),z+r*sin(q)]}
+ for(let i=0;i<18;i++)face([p(i,-1),p(i+1,-1),p(i+1,1),p(i,1)],k,pal[i<4?2:i<10?0:1])
+ for(let s of [-1,1])face(Array.from({length:18},(_,i)=>p(i,s)),k,pal[0])
+ }
+ for(let s of [-1,1]){
+ box(s*201,0,-174,13,346,15,0,metal)
+ box(0,s*165,-174,407,13,15,0,metal)
+ box(s*201,0,-83,13,33,184,0,belt)
+ wheel(s*184,0,0,12,58,0,metal,0)
+ box(s*151,0,0,14,296,27,1,pearl)
+ box(0,s*145,0,300,13,29,1,pearl)
+ wheel(0,s*115,0,8,52,1,metal)
+ wheel(s*109,-114,0,16,10,1,pearl)
+ wheel(s*109,-60,0,4,100,1,metal)
+ wheel(s*109,0,0,19,39,1,s<0?metal:belt)
+ box(s*127,0,-10,34,40,16,1,pearl)
+ box(0,-113,15*s,221,9,4,1,belt)
+ }
+ wheel(0,-114,0,17,14,1,metal)
+ box(0,0,0,166,176,8,2,pearl)
+ box(0,0,16,74,87,25,2,['#70d6ed','#2897ce','#9fecfc'],.75)
+ box(0,0,32,74,87,6,2,pearl,.55)
+ box(0,-13,40,99,23,11,2,pearl)
+ for(let s of [-1,1])box(s*46,-13,22,9,24,38,2,pearl)
+ wheel(0,-56,18,13,24,2,teal)
+ for(let [,points,col,alpha] of faces.sort((l,r)=>l[0]-r[0])){
+ g.globalAlpha=alpha;g.beginPath();for(let [x,y] of points)g.lineTo(x,y);g.closePath();g.fillStyle=col;g.fill();g.strokeStyle='#23375455';g.lineWidth=.65;g.stroke()
+ }
+ g.globalAlpha=1;label(16,28,'Two-axis rotation',blue)
+}
+
+const particles=Array.from({length:110},(_,i)=>[i?25+Math.random()*590:320,i?30+Math.random()*330:200,Math.random(),Math.random()*tau]),trail=[]
+function brown(dt){
+ const s=+$('size').value;particles.forEach((p,i)=>{if(dt)for(let k of [0,1]){p[k]+=Math.sqrt(dt*900/s)*(Math.random()+Math.random()+Math.random()-1.5)*2;let hi=k?365:619;if(p[k]<20)p[k]=40-p[k];if(p[k]>hi)p[k]=2*hi-p[k]}
+ const [x,y]=p,col=i?blue:pink;
+ if(!i){if(dt)trail.push([x,y]);if(trail.length>135)trail.shift();line(trail,pink+'a0',2.5)}
+ glow(x,y,14+s,col+'99');dot(x,y,(i?2:4)+s,col)
+ })
+}
+function imagePlane(){
+ let z=$('focusDepth').value/100;
+ for(let [x,y,h,q] of particles){
+ let f=Math.abs(h-z),r=5+4*Math.cos(q)+f*32,X=x+3*Math.sin(t+q),Y=y+2*Math.cos(t+q),col=q>3?pink:'#44ffcc'
+ g.globalAlpha=.09+.91*Math.exp(-f*10);glow(X,Y,r*2.8,col+'bc');g.beginPath();g.arc(X,Y,r,0,tau);g.strokeStyle=col;g.lineWidth=1.7+f*8;g.stroke()
+ }g.globalAlpha=1
+}
+function draw(dt=0){if(!W||!H)return;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);let f=Math.min(W/640,H/420);g.translate((W-640*f)/2,(H-420*f)/2);g.scale(f,f);for(let x=20;x<640;x+=24)for(let y=20;y<420;y+=24)dot(x,y,.9,'#778ab544');[flow,clinostat,brown,imagePlane][mode](dt)}
+function resize(){W=c.clientWidth;H=c.clientHeight;d=Math.min(2,devicePixelRatio);c.width=W*d;c.height=H*d;draw()}
+new ResizeObserver(resize).observe(c)
+function next(now){if(now-last>=32){let dt=Math.min(.07,(now-last)/1000)*$('labSpeed').value/10;last=now;t+=dt;inner+=dt*.63*$('spin').value/10;draw(dt)}raf=requestAnimationFrame(next)}
+function sync(){cancelAnimationFrame(raf);$('freeze').textContent=paused?'Play':'Pause';if(on&&!paused&&!document.hidden)raf=requestAnimationFrame(next)}
+$('freeze').onclick=()=>{paused=!paused;sync()};new IntersectionObserver(([e])=>{on=e.isIntersecting;sync()}).observe(c);document.addEventListener('visibilitychange',sync)
+function setMode(i){mode=i;document.querySelector('.panel .kicker').textContent=i?'Concept illustration · Not experimental data':'Thesis concept · Qualitative illustration';all('.demo').forEach((a,j)=>a.hidden=i!==j);c.setAttribute('aria-label',all('.demo h3')[i].textContent);$('speedText').textContent=i?'Playback speed':'Flow speed';draw()}
+function explain(){ $('mixInfo').textContent=(shape===1?'Top to bottom: microfluidic channels, a 20 µm PDMS membrane and the actuation base. ':shape===2?'The membrane separates the fluid from the base. ':'')+(active?'Actuation lines deflect the membrane, disturbing the streams above it.':'The membrane stays still. Colors spread gradually along the flow path.');c.setAttribute('aria-label',all('.shapes button')[shape].textContent+' of a '+(active?'membrane-actuated':'passive')+' micromixer')}
+group('.shapes',i=>{shape=i;explain();draw()})
+group('.mixMode',i=>{active=i===1;explain();draw()});explain()
+const modal=$('projectDemo'),box=document.querySelector('.labbox')
+let previousPause=false
+all('.jump').forEach(a=>a.onclick=e=>{let i=+a.dataset.demo;if(!i)return;e.preventDefault();previousPause=paused;paused=false;modal.append(box);setMode(i);modal.showModal();resize();sync()})
+$('closeDemo').onclick=()=>modal.close()
+modal.onclose=()=>{$('lab').append(box);setMode(0);explain();paused=previousPause;resize();sync()}
+for(let [key,id,fmt] of [['ratio','ratioOut',v=>v+' / '+(100-v)],['spin','spinOut',v=>v/10+'×'],['size','sizeOut',v=>v+'×'],['focusDepth','focusOut',v=>v+'%'],['labSpeed','speedOut',v=>v/10+'×']])$(key).oninput=()=>{ratio=$('ratio').value/100;$(id).value=fmt(+$(key).value);draw()}
 })();
 </script></body></html>
 
