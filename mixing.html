@@ -27,13 +27,15 @@ main,.head{max-width:1450px;margin:auto;padding:0 4%}.head,.row,.tabs,.top{displ
 .playbar button,.playbar select{padding:5px 9px;font-size:13px}.playbar button{min-width:74px}
 #timer{margin-left:auto;font:13px Consolas,monospace;color:#9ee8ff}
 @media(max-width:600px){.tag{font-size:0}.tag:after{content:'PERSONAL';font-size:10px}.playbar{padding:8px}#timer{font-size:11px}}
-</style>
+ #progress{display:block;width:100%;height:6px;accent-color:#5deddd}#arrival{font:12px Consolas,monospace;color:#a5f3e9;padding:9px 16px 0}#trend{width:100%;height:150px;display:block}#history{margin-top:12px;border-bottom:1px solid #e7ebf1}#history b{font-size:13px}.stats b{overflow-wrap:anywhere}@media(min-width:1000px){.layout>div{position:static}#map{height:clamp(300px,38vh,500px)}} </style>
 <header><div class="head"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjQgMTAyIiB3aWR0aD0iODIwIiBoZWlnaHQ9IjUxMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJRSyBGbHVpZGljcyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZmxvdyIgeDI9IjEiIHkyPSIuMyI+PHN0b3Agc3RvcC1jb2xvcj0iIzExNGVmMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOWY5YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCAyKSBza2V3WCgtMTEpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwZDI4NTciIHN0cm9rZS13aWR0aD0iMTAiPgo8cmVjdCB4PSIzIiB5PSIxMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjU3IiByeD0iMjEiLz4KPHBhdGggZD0iTTg2IDEyVjY4TTg2IDQxSDk4UTEwNCA0MSAxMDkgNDdMMTMwIDY4Ii8+CjwvZz4KPHBhdGggZD0iTTM0IDE5QzMxIDI3IDIyIDMzIDIyIDQyYTEyIDEyIDAgMCAwIDI0IDBjMC05LTktMTUtMTItMjNaIiBmaWxsPSJ1cmwoI2Zsb3cpIi8+CjxwYXRoIGQ9Ik0yNyA0MnEwIDUgNSA2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuOCIvPgo8cGF0aCBkPSJNNDkgNTQgNjggNzNNODYgNDFIOThRMTA0IDQxIDEwOSAzNUwxMzAgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNmbG93KSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CjxnIGZpbGw9IndoaXRlIiBzdHJva2Utd2lkdGg9IjUiPjxjaXJjbGUgY3g9IjY4IiBjeT0iNzMiIHI9IjYiIHN0cm9rZT0iIzExNGVmMCIvPjxjaXJjbGUgY3g9IjEzMCIgY3k9IjEyIiByPSI3IiBzdHJva2U9IiMwMDlmOWEiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSI2OCIgcj0iNyIgc3Ryb2tlPSIjMGQyODU3Ii8+PC9nPgo8L2c+PHBhdGggZD0iTTQgOTRDNDkgNjkgMTAyIDEwOSAxNTcgNzlDMTA4IDExNyA1MSA4MCA0IDk0WiIgZmlsbD0idXJsKCNmbG93KSIvPjwvc3ZnPg0K" alt="QK Fluidics"><b>Mixing Studio</b><span class="tag">QK FLUIDICS &nbsp; / &nbsp; PERSONAL PROJECT</span></div></header>
 <main>
-<div class="top"><div><h1>Microfluidic mixing</h1><p>Steady 2D model · Local computation · No file uploads</p></div><div class="tabs"><button id="pass" class="active">Passive mixing</button><button id="sol">Solvent / non-solvent</button></div></div>
+<div class="top"><div><h1>Microfluidic mixing</h1><p>2D flow & transport · Local computation · No file uploads</p></div><div class="tabs"><button id="pass" class="active">Passive mixing</button><button id="sol">Solvent / non-solvent</button></div></div>
 <div class="layout">
 <aside class="card">
-<div class="pad"><h2><span>01</span>Channel geometry</h2>
+
+<div class="pad"><div class="row" style="margin:0"><label>Study<select id="study"><option value="transient">Transient</option><option value="steady">Steady state</option></select></label><label id="durationLabel">Duration<select id="duration"><option value="1">1 × V/Q</option><option value="2.5" selected>2.5 × V/Q</option><option value="5">5 × V/Q</option><option value="10">10 × V/Q</option></select></label></div>
+<button class="primary" id="restart">Run from start</button></div><div class="pad"><h2><span>01</span>Channel geometry</h2>
 <div class="row"><label class="upload" tabindex="0" role="button" for="file">↑ Open STL</label><input type="file" id="file" accept=".stl"><button id="demo">Use example</button></div>
 <div id="name"></div><small id="dim"></small>
 <div id="meshOpt" hidden><div class="row"><label>STL unit<select id="unit"><option value="1000">mm</option><option value="1">µm</option><option value="1000000">m</option></select></label><label>Plane<select id="plane"><option value="2">XY</option><option value="1">XZ</option><option value="0">YZ</option></select></label><label>Slice %<input id="level" type="number" min="1" max="99" value="50"></label></div></div>
@@ -46,7 +48,7 @@ main,.head{max-width:1450px;margin:auto;padding:0 4%}.head,.row,.tabs,.top{displ
 <small id="tips">Choose a port, then click a terminal in the map. Cover the entire end pad with the circle.</small></div>
 <div class="pad"><h2><span>03</span>Outlet analysis</h2>
 <label style="margin-top:8px">Track on map &amp; profile<select id="track" aria-label="Outlet material"></select></label>
-<small style="margin-top:8px">Expected outlet · Flow balance</small><div id="mixture"></div>
+<small style="margin-top:8px">Long-time outlet · Flow balance</small><div id="mixture"></div>
 </div><div class="pad"><h2><span>04</span>Transport properties</h2>
 <label id="customRow" hidden>Custom component<input id="customName" type="text" maxlength="32" placeholder="My tracer"></label>
 <b id="ref"></b><small id="refD"></small><a id="sourceD" target="_blank" rel="noopener">Diffusion data ↗</a>
@@ -56,23 +58,23 @@ main,.head{max-width:1450px;margin:auto;padding:0 4%}.head,.row,.tabs,.top{displ
 </aside>
 <div>
 <div class="card"><div class="view"><div class="bar"><strong id="layer">Flow field</strong><select aria-label="Field" id="field"><option value="c">Concentration</option><option value="speed">Speed</option><option value="p">Pressure</option><option value="geom">Geometry</option></select><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
-<div class="playbar"><button id="pause">Ⅱ Pause</button><select id="rate" aria-label="Flow playback speed"><option value="0">Hide dots</option><option value="0.25">0.25×</option><option value="1">1× real time</option><option value="5" selected>5×</option><option value="20">20×</option><option value="50">50×</option></select><span id="timer"></span></div><div class="scene"><canvas id="map" aria-label="Channel map. Click to set a port, drag to pan."></canvas><canvas id="motion" aria-hidden="true"></canvas></div>
-<div class="foot"><span id="low">0%</span><div class="ramp"></div><span id="high">100%</span><span id="probe"></span></div><div id="portHelp"></div></div>
+<div class="playbar"><button id="pause">Ⅱ Pause</button><select id="rate" aria-label="Flow playback speed"><option value="0.25">0.25×</option><option value="1">1×</option><option value="5" selected>5×</option><option value="20">20×</option><option value="50">50×</option></select><label style="display:flex;gap:5px;color:white;align-items:center"><input id="dots" type="checkbox" checked style="width:auto;margin:0">Dots</label><span id="timer"></span></div><div class="scene"><canvas id="map" aria-label="Channel map. Click to set a port, drag to pan."></canvas><canvas id="motion" aria-hidden="true"></canvas></div>
+<div id="progressLine" hidden><progress id="progress" max="1" value="0"></progress><div id="arrival"></div></div><div class="foot"><span id="low">0%</span><div class="ramp"></div><span id="high">100%</span><span id="probe"></span></div><div id="portHelp"></div></div>
 <div id="status" role="status"></div></div>
 <div class="stats" id="stats"></div>
 <div class="card pad"><div class="compact"><h2>Outlet profile</h2><button class="right" id="csv" disabled>Export CSV ↓</button><button id="png" disabled>Map PNG ↓</button></div>
-<canvas id="chart"></canvas><small id="report"></small></div>
+<div id="history" hidden><div class="compact"><b style="color:#315aed">Mixing index</b><b style="color:#09877d">Feed at outlet</b><small>vs. simulated time</small></div><canvas id="trend"></canvas></div><canvas id="chart"></canvas><small id="report"></small></div>
 </div></div>
 <details class="card"><summary>How to use this model · Assumptions &amp; checks</summary>
-<p><b>Moving dots.</b> White markers follow steady flow pathlines reconstructed from the solved face fluxes. Playback changes only the clock. Dots are visual tracers without Brownian motion or particle interactions. Colors show the selected steady field. The concentration is not a transient simulation. Marker density is illustrative.</p><p><b>Materials.</b> In passive mode, each inlet is a dilute aqueous stock of one solute (mM), or plain water. Pick an outlet solute to solve its transport. Other independent solutes contribute zero to that field. In solvent mode choose one organic solvent and water, specifying the solvent volume percentage in each feed. Water is the complementary fraction. No volume contraction, cross-diffusion or reactions. Feed averages follow the flow balance. The map and mixing index come from the transport calculation.</p>
+<p><b>Moving dots.</b> White markers follow steady flow pathlines reconstructed from the solved face fluxes. Playback changes only the clock. Dots are visual tracers without Brownian motion or particle interactions. Transient starts with the channel filled with water. The velocity is steady. Feed markers enter progressively. The selected concentration and a separate feed tracer advance in time using the same diffusion coefficient. Dark regions show the initial water, with brightness increasing as the feed replaces it. This is displacement of a liquid, not filling a dry channel. Playback speed is a target, limited by compute time. V/Q is one nominal residence time.</p><p><b>Startup mixing.</b> Until 1% of the outlet flux is new feed, the index is undefined. Then it is 100 × max(0, 1 − RMS(c − feed mean) / inlet SD), flow weighted at the outlet. This includes both concentration bias and spatial variation. At steady state the bias vanishes. The teal trace measures feed arrival, not mixing. CSV includes sampled times, concentrations, mixing index and volume-normalized conservation error. The final frame need not be steady. Marker density is illustrative.</p><p><b>Materials.</b> In passive mode, each inlet is a dilute aqueous stock of one solute (mM), or plain water. Pick an outlet solute to solve its transport. Other independent solutes contribute zero to that field. In solvent mode choose one organic solvent and water, specifying the solvent volume percentage in each feed. Water is the complementary fraction. No volume contraction, cross-diffusion or reactions. Feed averages follow the flow balance. The map and mixing index come from the transport calculation.</p>
 <p>Reference diffusion coefficients apply at 25 °C in dilute water. These are initial estimates for screening. Replace them with measured values for your conditions. A D override applies to the selected solute in this session. Changing mode resets feed assignments. Custom represents one user-defined species. CSV field fractions are normalized to the reported map full scale. The reported fields have no physical meaning for immiscible systems.</p><p><b>Geometry.</b> Import a closed STL of the fluid volume, not the chip material. Select units, slice plane and depth. The default depth is the full normal extent. Override it for a uniform shallow channel. Only one connected planar slice is solved. Overpasses, variable depths and 3D recirculation are not resolved.</p>
 <p><b>Ports.</b> Place circles over terminal pads. Each circle removes the covered area and uses the adjacent cells as the port. Detected pads are approximate. The bottom pad defaults to outlet. Verify the positions before running. Inspect the colored rim and use a large enough radius to cover the pad without touching another channel. One zero-gauge outlet, uniform inlet flux per rim cell, impermeable walls. Drag to pan. Zoom with + or −. Recheck ports after remeshing.</p>
-<p><b>Physics.</b> Newtonian, incompressible, low-inertia flow with uniform gap h. Depth-averaged velocity u = −h²∇p / (12μ). A cell-centered finite-volume solver balances face flows and solves steady advection–diffusion with exponentially fitted fluxes, fixed inlet scalar flux and convective outflow. Each solve tracks a single miscible scalar. It does not simulate immiscible droplets, chemical reactions, precipitation or particle size.</p>
-<p><b>Reading results.</b> Mixing index = 100 × (1 − σout / σin), using flow-weighted standard deviations of inlet and outlet fractions. A uniform outlet gives 100%. Flow is prescribed. Residence time is simulated volume divided by total flow, excluding port disks. Pressure is relative to the outlet. The profile follows outlet rim cells ordered along the longer axis. Speed is a cell-center estimate and less accurate near ports.</p>
+<p><b>Physics.</b> Newtonian, incompressible, low-inertia flow with uniform gap h. Depth-averaged velocity u = −h²∇p / (12μ). A cell-centered finite-volume solver balances face flows and solves advection–diffusion (explicit forward Euler with a positivity-limited time step in transient mode) with exponentially fitted fluxes, fixed inlet scalar flux and convective outflow. Each solve tracks a single miscible scalar. It does not simulate immiscible droplets, chemical reactions, precipitation or particle size.</p>
+<p><b>Steady results.</b> Mixing index = 100 × (1 − σout / σin), using flow-weighted standard deviations of inlet and outlet fractions. A uniform outlet gives 100%. Flow is prescribed. Residence time is simulated volume divided by total flow, excluding port disks. Pressure is relative to the outlet. The profile follows outlet rim cells ordered along the longer axis. Speed is a cell-center estimate and less accurate near ports.</p>
 <p><b>Screening only.</b> Compare at least two grids. High cell Péclet numbers can give artificial mixing. Pressure estimates are especially uncertain where depth approaches channel width. A small mass residual does not prove accuracy. Example properties are illustrative.</p>
 <p>Reading · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6187341/" target="_blank" rel="noopener">Micromixer performance and numerical diffusion</a> · <a href="https://elveflow.com/microfluidic-calculator/" target="_blank" rel="noopener">Elveflow microfluidic calculator</a></p></details>
 </main>
-<script id="worker" type="text/plain">function solve({mask,w,h,dx,depth,mu,D,ports}){
+<script id="worker" type="text/plain">function solve({mask,w,h,dx,depth,mu,D,ports,transient=false,initial=0}){
  const N=w*h,vec=()=>new Float64Array(N),dirs=[-1,-w,1,w],cells=[],diag=vec(),p=vec(),b=vec(),out=vec(),cin=vec(),inflow=vec()
  const check=(ok,msg)=>{if(!ok)throw Error(msg)}
  const exit=ports.find(a=>a.out),ins=ports.filter(a=>!a.out)
@@ -125,6 +127,54 @@ main,.head{max-width:1450px;margin:auto;padding:0 4%}.head,.row,.tabs,.top{displ
  den[i]+=out[i]*p[i];speed[i]=Math.hypot(vx,vy)*flow/(2*step*H)*1000
  peak=Math.max(peak,p[i]*scale)
  }
+ if(transient){
+ // Conservative explicit finite volumes. Normalize time by Vcell / Q.
+ const tcell=step*step*H/flow,T=tcell*cells.length,idx=Int32Array.from(cells)
+ let max=0
+ for(let i of idx)max=Math.max(max,den[i])
+ const dt=Math.min(.86*tcell/max,T/400),factor=dt/tcell
+ check(Number.isFinite(dt)&&dt>0,'Invalid time step.')
+ const count=idx.length,lookup=new Int32Array(N)
+ idx.forEach((i,k)=>lookup[i]=k+1)
+ const adj=new Int32Array(count*4),a=new Float64Array(count*4),keep=new Float64Array(count),src=new Float64Array(count),feed=new Float64Array(count)
+ let c0=new Float64Array(count+1),c1=c0.slice(),f0=c0.slice(),f1=c0.slice()
+ idx.forEach((i,k)=>{
+ for(let j=0;j<4;j++){adj[4*k+j]=lookup[i+dirs[j]];a[4*k+j]=factor*coeff[4*i+j]}
+ keep[k]=1-factor*den[i];src[k]=factor*cin[i];feed[k]=factor*inflow[i]
+ })
+ const rim=exit.ids.map(i=>[lookup[i],out[i]*p[i]])
+ const qout=rim.reduce((s,r)=>s+r[1],0)
+ for(let i of idx)p[i]*=scale
+ let n=0,totalOut=0,totalFeedOut=0
+ function advance(steps){
+ for(let k=0;k<steps;k++){
+ for(let j=0;j<rim.length;j++){let [i,q]=rim[j];totalOut+=q*c0[i];totalFeedOut+=q*f0[i]}
+ for(let u=0;u<count;u++){
+ let j=u*4,i=u+1
+ c1[i]=src[u]+keep[u]*c0[i]+a[j]*c0[adj[j]]+a[j+1]*c0[adj[j+1]]+a[j+2]*c0[adj[j+2]]+a[j+3]*c0[adj[j+3]]
+ f1[i]=feed[u]+keep[u]*f0[i]+a[j]*f0[adj[j]]+a[j+1]*f0[adj[j+1]]+a[j+2]*f0[adj[j+2]]+a[j+3]*f0[adj[j+3]]
+ }
+ let tmp=c0;c0=c1;c1=tmp;tmp=f0;f0=f1;f1=tmp;n++
+ }
+ let sum=0,filled=0,arrival=0,outC=0,error2=0
+ const values=new Float32Array(count*2)
+ for(let k=1;k<=count;k++){
+ sum+=c0[k];filled+=f0[k];values[2*k-2]=c0[k]+initial*(1-f0[k]);values[2*k-1]=f0[k]
+ }
+ let err=Math.max(Math.abs(qout-1),Math.abs(sum/factor+totalOut-n*mean)/Math.max(1,n),Math.abs(filled/factor+totalFeedOut-n)/Math.max(1,n))
+ check(err<1e-4,'Transient conservation error. Refine mesh or verify ports.')
+ const profile=rim.map(([i,q],j)=>{
+ let r=c0[i]+initial*(1-f0[i])
+ arrival+=q*f0[i];outC+=q*r;error2+=q*(r-mean)**2
+ return [j,r,q*Q]
+ })
+ let sd=Math.sqrt(profile.reduce((s,[,v,q])=>s+q/Q*(v-outC/qout)**2,0)/qout)
+ // Target-normalized RMS includes bias during startup, unlike pure spatial SD.
+ let mi=arrival/qout<.01?null:100*Math.max(0,1-Math.sqrt(error2/(qout*variance)))
+ return {values,mi,profile,sd,err,arrival:arrival/qout,ts:n*dt,steps:n}
+ }
+ return {base:{p,speed,idx,dt,time:T,Q,peak,pe,mean,it,count},advance}
+}
  const order=cells.slice().sort((i,j)=>p[j]-p[i])
  let delta=1,sweep=0
  for(;sweep<3500&&delta>1e-9;sweep++){
@@ -143,7 +193,17 @@ main,.head{max-width:1450px;margin:auto;padding:0 4%}.head,.row,.tabs,.top{displ
  for(const i of cells)p[i]*=scale
  return {c,p,speed,profile,Q,mean,sd,mi:100*(1-sd/Math.sqrt(variance)),time:cells.length*step*step*H/flow,peak,pe,err,it,sweep,count:cells.length}
 }
-if(typeof self!=='undefined')self.onmessage=e=>{try{self.postMessage(solve(e.data))}catch(err){self.postMessage({error:err.message})}}</script>
+
+let simulation
+if(typeof self!=='undefined')self.onmessage=e=>{
+ try{
+ if(e.data.steps){let frame=simulation.advance(e.data.steps);self.postMessage(frame,[frame.values.buffer]);return}
+ let a=solve(e.data)
+ if(!a.advance){self.postMessage(a);return}
+ simulation=a
+ self.postMessage({...a.base,first:a.advance(0)})
+ }catch(err){self.postMessage({error:err.message})}
+}</script>
 <script>function readSTL(buf){
  const view=new DataView(buf),n=buf.byteLength>=84?view.getUint32(80,true):0
  let a
@@ -249,13 +309,13 @@ const sourceURL=URL.createObjectURL(new Blob([$('worker').textContent],{type:'te
 function status(t,w=false){$('status').textContent=t;$('status').className=w?'warn':''}
 function stats(){
  let a=result
- $('stats').innerHTML=[['Mixing index',a?.mi,'%'],[titleOf(target())+' at outlet',a&&maxLevel()*a.profile.reduce((s,r)=>s+r[1]*r[2],0)/a.Q,units()],['Residence time',a?.time,'s'],['Peak pressure',a?.peak,'Pa']].map(([s,x,u])=>'<div><small>'+s+'</small><b>'+(a?fmt(x):'—')+' <i>'+u+'</i></b></div>').join('')
+ $('stats').innerHTML=[['Mixing index',a?.mi,'%'],[titleOf(target())+' at outlet',a&&maxLevel()*a.profile.reduce((s,r)=>s+r[1]*r[2],0)/a.Q,units()],['Residence time',a?.time,'s'],['Peak pressure',a?.peak,'Pa']].map(([s,x,u])=>'<div><small>'+s+'</small><b>'+(a&&x!=null?fmt(x):'—')+' <i>'+u+'</i></b></div>').join('')
  $('csv').disabled=$('png').disabled=!a
  $('report').textContent=a?'Total flow '+fmt(a.Q)+' µL/min · Outlet SD '+display(a.sd)+' · '+a.count.toLocaleString()+' cells · Max cell Pe '+fmt(a.pe)+' · Balance error '+a.err.toExponential(2)+' of total flow':'Run the solver to see the outlet concentration profile.'
  chart()
 }
 function reset(msg='Inputs changed. Run again to update results.'){
- job?.terminate();job=null;result=domain=null;clearFlow();$('run').textContent='Run simulation →';status(msg);stats();texture()
+ stopTime();job?.terminate();job=null;result=domain=null;clearFlow();$('run').textContent='Run simulation →';status(msg);stats();texture()
 }
 function setup(c){
  let d=Math.min(2,devicePixelRatio),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d
@@ -283,7 +343,7 @@ function texture(){
  for(let i=0;i<mask.length;i++)if(mask[i]){
  let t=arr?Math.max(0,Math.min(4,4*arr[i]/(upper||1))):0,j=Math.min(3,Math.floor(t))
  for(let b=0;b<3;b++)im.data[4*i+b]=arr?colors[j][b]+(colors[j+1][b]-colors[j][b])*(t-j):[74,163,205][b]
- im.data[4*i+3]=255
+ im.data[4*i+3]=result?.fresh&&f==="c"?35+220*Math.min(1,Math.max(0,result.fresh[i])):255
  }
  k.putImageData(im,0,0)
  $('low').textContent=arr?'0':'Channel';$('high').textContent=arr?(f==='c'?display(1):fmt(upper)+(f==='p'?' Pa':' mm/s')):''
@@ -434,9 +494,21 @@ function run(){
  ids.sort(extent(xx)>extent(yy)?(a,b)=>xx(a)-xx(b):(a,b)=>yy(a)-yy(b))
  let w=job=new Worker(sourceURL);$('run').textContent='Cancel simulation';status('Solving flow and concentration…')
  function done(){w.terminate();job=null;$('run').textContent='Run simulation →'}
- w.onerror=()=>{done();status('Worker failed. Reload or reduce resolution.',true)}
+ w.onerror=()=>{done();reset();status('Worker failed. Reload or reduce resolution.',true)}
  w.onmessage=e=>{
+ if(ticking===w){stepsPending=false;if(!playing){held=e.data;return}receiveTime(e.data);return}
  if(w!==job)return
+ if(e.data.first){
+ let {first,...base}=e.data
+ ticking=w;job=null;stepsPending=false;clockTarget=0
+ $('run').textContent='Run simulation →'
+ domain=data;result={...base,c:new Float32Array(data.mask.length),fresh:new Float32Array(data.mask.length),end:Math.ceil(base.time*val('duration')/base.dt)*base.dt}
+ seed();playing=true;$('field').value='c';receiveTime(first);syncFlow()
+ let caution=base.pe>2?' High cell Pe · Check finer grids for artificial mixing.':''
+ if(mode&&ports.some(a=>a.amount>10)&&edits[keyD()]===undefined)caution+=' Dilute D for concentrated feed.'
+ status('Transient · Initial water shown dim · '+fmt(result.end)+' s duration.'+caution,!!caution)
+ return
+ }
  done()
  if(e.data.error)return status(e.data.error,true)
  domain=data;result=e.data;seed();playing=true;syncFlow();$('field').value='c';texture();stats()
@@ -446,15 +518,16 @@ function run(){
  if(val('depth')>.3*ids.length*grid.dx)warnings.push('Check depth vs. channel width.')
  status('Solved · '+result.it+' flow iterations · '+result.sweep+' transport sweeps. '+warnings.join(' '),!!warnings.length)
  }
- w.postMessage({...data,depth:val('depth'),mu:val('mu'),D:val('D')})
- if(innerWidth<761)cv.scrollIntoView({block:'start'})
+ w.postMessage({...data,transient:transient(),initial:mode&&target()==='water'?1:0,depth:val('depth'),mu:val('mu'),D:val('D')})
+ if(innerWidth<761||cv.getBoundingClientRect().bottom<110)cv.parentElement.previousElementSibling.scrollIntoView({block:'start'})
  }catch(e){status(e.message,true)}
 }
 $('run').onclick=run
 function save(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('csv').onclick=()=>{
  let {profile,Q,mi,sd,peak,time,pe,err}=result
- let rows=[...materialRows(),['mode','flow_uL_min','mixing_percent','outlet_sd','peak_Pa','residence_s','max_cell_Pe','balance_error','depth_um','grid_um','D_m2_s','mu_mPa_s','port_radius_um'],[mode?'solvent':'tracer',Q,mi,sd,peak,time,pe,err,val('depth'),grid.dx,val('D')*1e-10,val('mu'),val('radius')],[],['port','x_from_left_um','y_from_top_um','flow_uL_min','fraction'],...ports.map((a,i)=>['I'+(i+1),a.x-grid.dx,a.y-grid.dx,a.q,a.c]),['OUT',outlet.x-grid.dx,outlet.y-grid.dx,Q,profile.reduce((s,r)=>s+r[1]*r[2],0)/Q],[],['sample','fraction','flow_uL_min'],...profile.map((a,i)=>[i+1,a[1],a[2]]),[],['x_from_left_um','y_from_top_um','fraction','pressure_Pa','speed_mm_s']]
+ let rows=[['study','time_s','time_step_s'],[transient()?'transient':'steady',result.ts??'',result.dt??''],[],...materialRows(),['mode','flow_uL_min','mixing_percent','outlet_sd','peak_Pa','residence_s','max_cell_Pe','balance_error','depth_um','grid_um','D_m2_s','mu_mPa_s','port_radius_um'],[mode?'solvent':'tracer',Q,mi,sd,peak,time,pe,err,val('depth'),grid.dx,val('D')*1e-10,val('mu'),val('radius')],[],['port','x_from_left_um','y_from_top_um','flow_uL_min','fraction'],...ports.map((a,i)=>['I'+(i+1),a.x-grid.dx,a.y-grid.dx,a.q,a.c]),['OUT',outlet.x-grid.dx,outlet.y-grid.dx,Q,profile.reduce((s,r)=>s+r[1]*r[2],0)/Q],[],['sample','fraction','flow_uL_min'],...profile.map((a,i)=>[i+1,a[1],a[2]]),[],['x_from_left_um','y_from_top_um','fraction','pressure_Pa','speed_mm_s']]
+ if(series.length)rows.splice(rows.length-1,0,['time_s','mixing_percent','feed_arrival_percent','outlet_mean','outlet_sd_physical','balance_error'],...series,[])
  let chunks=[rows.map(r=>r.join(',')).join('\n')+'\n']
  for(let i=0;i<domain.mask.length;i++)if(domain.mask[i])chunks.push([(i%grid.w-.5)*grid.dx,(Math.floor(i/grid.w)-.5)*grid.dx,result.c[i],result.p[i],result.speed[i]].join(',')+'\n')
  save(new Blob([chunks.join('')],{type:'text/csv'}),'QK-mixing.csv')
@@ -640,14 +713,14 @@ function paintFlow(){
  if(layer.width!==cv.width||layer.height!==cv.height){layer.width=cv.width;layer.height=cv.height}
  if(!W||!H)return
  pen.setTransform(cv.width/W,0,0,cv.height/H,0,0);pen.clearRect(0,0,W,H)
- if(!result||!transform||!beads.length){$('timer').textContent=result?'No complete paths':'Waiting for flow';return}
+ if(!result||!transform){$('timer').textContent=result?'No complete paths':'Waiting for flow';return}
  let {s,x,y}=transform,rate=val('rate')
- $('timer').textContent=fmt(result.Q)+' µL/min · '+elapsed.toFixed(1)+' s'
- if(!rate)return
+ $('timer').textContent=fmt(result.Q)+' µL/min · '+fmt(elapsed)+' s'
+ if(!rate||!$('dots').checked)return
  pen.lineCap='round'
  const size=Math.min(2.3,Math.max(1,s*1.25))
  for(let {path,phase} of beads){
- let t=(phase+elapsed)%path.t,[bx,by]=positionAt(path,t),[ax,ay]=positionAt(path,Math.max(0,t-Math.min(.055*rate,.008*path.t)))
+ let t=(phase+elapsed)%path.t;if(result.fresh&&t>elapsed)continue;let [bx,by]=positionAt(path,t),[ax,ay]=positionAt(path,Math.max(0,t-Math.min(.055*rate,.008*path.t)))
  let X=x+bx*s,Y=y+by*s
  if(X<0||Y<0||X>W||Y>H)continue
  pen.beginPath();pen.moveTo(x+ax*s,y+ay*s);pen.lineTo(X,Y);pen.strokeStyle='#10284950';pen.lineWidth=size*1.9;pen.stroke()
@@ -657,22 +730,73 @@ function paintFlow(){
 }
 function animateFlow(now){
  if(!lastFrame)lastFrame=now
- if(now-lastFrame>=25){elapsed+=(now-lastFrame)*val('rate')/1000;lastFrame=now;paintFlow()}
+ if(now-lastFrame>=25){let inc=(now-lastFrame)*val('rate')/1000;lastFrame=now;if(result?.fresh){clockTarget=Math.min(result.end,elapsed+Math.max(result.dt,result.time/25),clockTarget+inc);requestTime()}else{elapsed+=inc;paintFlow()}}
  frame=requestAnimationFrame(animateFlow)
 }
 function syncFlow(){
  cancelAnimationFrame(frame);lastFrame=0
- $('pause').textContent=playing?'Ⅱ Pause':'▶ Play'
- $('pause').disabled=!beads.length||!val('rate')
+ $('pause').textContent=finished?'Replay':playing?'Ⅱ Pause':'▶ Play'
+ $('pause').disabled=!result||(!result.fresh&&!beads.length)
  paintFlow()
- if(playing&&onScreen&&!document.hidden&&beads.length&&val('rate'))frame=requestAnimationFrame(animateFlow)
+ if(playing&&(onScreen||result?.fresh)&&!document.hidden&&(result?.fresh||beads.length)&&val('rate'))frame=requestAnimationFrame(animateFlow)
 }
 function clearFlow(){paths=[];beads=[];elapsed=0;syncFlow()}
-$('pause').onclick=()=>{playing=!playing;syncFlow()}
+$('pause').onclick=()=>{if(finished){run();return}playing=!playing;if(playing&&held){let packet=held;held=null;receiveTime(packet)}syncFlow()}
 $('rate').onchange=syncFlow
 new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;syncFlow()}).observe(cv)
 document.addEventListener('visibilitychange',syncFlow)
 
 
+let held=null,ticking=null,stepsPending=false,clockTarget=0,series=[],finished=false,lastPlot=-1
+function transient(){return $('study').value==='transient'}
+function stopTime(){
+ held=null;ticking?.terminate();ticking=null;stepsPending=false;series=[];finished=false;lastPlot=-1;clockTarget=0
+ $('history').hidden=true;$('progress').value=0;$('arrival').textContent='';$('progressLine').hidden=true
+}
+function plotHistory(){
+ if(!series.length)return
+ const [k,W,H]=setup($('trend')),end=result.end
+ const x=t=>42+(W-61)*t/end,y=m=>H-26-(H-43)*m/100
+ k.fillStyle='#58708c';k.font='12px Segoe UI'
+ for(let m of [0,50,100]){k.fillText(m+'%',2,y(m)+3);k.fillStyle='#e5ecf7';k.fillRect(42,y(m),W-60,1);k.fillStyle='#58708c'}
+ for(let i=0;i<=4;i++){k.textAlign=i===4?'right':i?'center':'left';k.fillText(fmt(end*i/4)+' s',x(end*i/4),H-6)}
+ for(let j of [2,1]){
+ k.strokeStyle=j===2?'#09877d':'#315aed';k.lineWidth=2.5;k.beginPath()
+ for(let r of series)if(r[j]!==null)k.lineTo(x(r[0]),y(r[j]))
+ k.stroke()
+ }
+}
+function receiveTime(packet){
+ const r=result
+ if(packet.error){reset();status(packet.error,true);return}
+ if(!r?.idx)return
+ const {values,...update}=packet
+ Object.assign(r,update)
+ for(let k=0;k<r.idx.length;k++){let i=r.idx[k];r.c[i]=values[2*k];r.fresh[i]=values[2*k+1]}
+ elapsed=r.ts
+ series.push([elapsed,r.mi,100*r.arrival,r.profile.reduce((s,a)=>s+a[1]*a[2],0)/r.Q*maxLevel(),r.sd*maxLevel(),r.err])
+ $('history').hidden=false;$('progressLine').hidden=false
+ $('progress').value=elapsed/r.end
+ $('arrival').textContent=(r.mi===null?'Waiting for feed at outlet':'Feed at outlet '+fmt(100*r.arrival)+'%')+' · Δt '+fmt(r.dt)+' s · '+r.steps.toLocaleString()+' steps'
+ if(elapsed>=r.end-r.dt*.1){
+ finished=true;playing=false;held=null;ticking?.terminate();ticking=null;syncFlow()
+ $('arrival').textContent='Complete · '+$('arrival').textContent
+ }
+ texture();stats();plotHistory()
+}
+function requestTime(){
+ if(!ticking||stepsPending||!playing||!result?.dt||finished)return
+ let need=Math.floor((clockTarget-elapsed)/result.dt)
+ if(need<1)return
+ let limit=Math.max(1,Math.floor(3400000/result.count))
+ let batch=Math.min(need,limit,Math.round((result.end-elapsed)/result.dt))
+ if(batch<1)return
+ stepsPending=true;ticking.postMessage({steps:batch})
+}
+$('study').onchange=()=>{reset('Study changed. Press Run to start.');$('durationLabel').hidden=!transient()}
+$('duration').onchange=()=>reset('Duration changed. Run to restart.')
+$('dots').onchange=paintFlow
+$('restart').onclick=()=>{if(job)reset();run()}
+new ResizeObserver(plotHistory).observe($('trend').parentElement)
 change(0)
 </script></html>
