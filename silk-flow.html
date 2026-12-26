@@ -930,7 +930,7 @@ $('silkIndex').previousElementSibling.textContent='Mixing index · tracer estima
 $('silkFraction').previousElementSibling.textContent='Outlet · Silk / Oil'
 let tracerJob,paused,requestNext
 const resetOriginal=silkReset
-function clearTracer(){ $('lbAlt').textContent='Experimental LBM preview';$('silkRun').disabled=false;$('sfProgress').previousElementSibling.textContent='Transient tracer estimate · 5 V/Q';
+function clearTracer(){resetCSV(); $('lbAlt').textContent='Experimental LBM preview';$('silkRun').disabled=false;$('sfProgress').previousElementSibling.textContent='Transient tracer estimate · 5 V/Q';
  tracerJob?.terminate();tracerJob=null;paused=false
  $('sfProgress').value=0;$('sfStatus').textContent='Ready'
 }
@@ -949,7 +949,7 @@ function tracerRun(){
  const g=slice(mesh,val('plane'),val('level')/100,val('unit'),512)
  const pp=pads.slice().sort((a,b)=>a.y-b.y).map((p,i)=>({...p,x:p.x-grid.dx+g.dx,y:p.y-grid.dx+g.dx,r:p.r*1.17,c:+(i===si),q:(i===si?qs:qo)/60,out:i===2}))
  const d=boundaries(g,pp),worker=tracerJob=new Worker(sourceURL)
- let base,end,busy=true,steps=0
+ beginCSV('Shallow');let base,end,busy=true,steps=0
  $('silkRun').textContent='Pause';$('sfStatus').textContent='Solving flow…'
  requestNext=()=>{if(!paused&&!busy&&worker===tracerJob){busy=true;worker.postMessage({steps:Math.min(end-steps,Math.ceil(end/240))})}}
  worker.onerror=e=>fail(e.message)
@@ -959,7 +959,7 @@ function tracerRun(){
  if(f.first){base=f;end=Math.ceil(5*f.time/f.dt);f=f.first}
  busy=false;steps=f.steps
  let a=f.profile.reduce((s,[,v,q])=>s+v*q,0)/base.Q,b=Math.max(0,f.arrival-a),both=a>.01*base.mean&&b>.01*(1-base.mean)
- silkClock=f.ts
+ recordCSV(steps,f.ts,100*steps/end,a,b,both?f.mi:null);silkClock=f.ts
  $('sfProgress').value=100*steps/end
  $('sfStatus').textContent=(paused?'Paused · ':'')+Math.floor(100*steps/end)+'% · '+f.ts.toFixed(2)+' s simulated · '+(both?'Both feeds at outlet':steps===end?'Extend run to see both feeds':'Waiting for '+(b>.01*(1-base.mean)?'silk':'feed'))
  $('silkFraction').textContent=[a,b].map(x=>(100*x).toFixed(2)+'%').join(' / ')
@@ -1064,7 +1064,7 @@ $('lbAlt').onclick=()=>{
  label.textContent='LBM · no-slip flow + flux correction · passive markers · 5 V/Q'
  $('lbAlt').textContent='LBM · Pause';$('silkRun').disabled=true
  $('sfStatus').textContent='Starting LBM…'
- let queue=[],timer
+ beginCSV('LBM');let queue=[],timer
  function stop(msg){worker.terminate();tracerJob=null;$('lbAlt').textContent='Experimental LBM preview';$('silkRun').disabled=false;if(msg)$('sfStatus').textContent=msg}
  worker.onerror=e=>stop(e.message)
  worker.onmessage=e=>{if(tracerJob===worker)queue.push(e.data)}
@@ -1075,7 +1075,7 @@ $('lbAlt').onclick=()=>{
  $('sfProgress').value=f.pct
  $('sfStatus').textContent=prefix+'LBM · solving velocity field'
  if(f.phase){
- silkClock=5*f.t/f.end
+ if(samplesCSV.length===1)recordCSV(0,0,40,0,0,null);silkClock=5*f.t/f.end;recordCSV(f.t,silkClock,f.pct,f.a,f.b,f.mi)
  $('sfStatus').textContent=prefix+silkClock.toFixed(2)+' V/Q · '+(f.mi!=null?'Both feeds at outlet':f.a>.01*pp[si].q/(qs+qo)?'Waiting for oil':f.b>.01*pp[1-si].q/(qs+qo)?'Waiting for silk':'Waiting for both feeds')
  $('silkFraction').textContent=[f.a,f.b].map(x=>(100*x).toFixed(2)+'%').join(' / ')
  $('silkIndex').textContent=f.mi==null?'Waiting':f.mi.toFixed(2)+'%'
@@ -1093,4 +1093,44 @@ $('lbAlt').onclick=()=>{
  }catch(e){$('sfStatus').textContent=e.message}
 }
 const launchLB=$('lbAlt').onclick
+
+$('silkTrend').insertAdjacentHTML('afterend',`
+<section style="margin:16px 0;border:1px solid #d8e4ef;border-radius:14px;padding:14px;min-width:0">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0 auto 0 0">Outlet results</h2><button id="dataCSV" class="primary" disabled>Export results CSV ↓</button><button id="configCSV" disabled>Settings CSV ↓</button></div>
+<p id="rowCount"></p>
+<div style="overflow:auto;max-height:270px;margin:10px 0" tabindex="0"><table style="width:100%;font:13px/2 system-ui;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;border-spacing:0" id="flowTable"><thead style="position:sticky;top:0;background:#eaf3fb;color:#16395a"><tr></tr></thead><tbody></tbody></table></div>
+<small>Newest first · CSV in chronological order. Blank index until both markers exceed 1% of their respective inlet shares. V/Q is one nominal residence time.</small>
+<details><summary>How the index is calculated</summary>Target m = Qsilk / (Qsilk + Qoil). Index = 100 × max(0, 1 − √(mean squared deviation from m / (m × (1 − m)))). LBM averages outlet cells equally. Shallow flow uses flux weights. Numerical diffusion can raise the estimate.</details>
+</section>`)
+const dataBody=$('flowTable').tBodies[0]
+let samplesCSV=[],settingsCSV=[],runModel=''
+function resetCSV(){
+ samplesCSV=[];settingsCSV=[];dataBody.replaceChildren()
+ $('dataCSV').disabled=$('configCSV').disabled=true
+ $('rowCount').textContent='Start a run to collect samples.'
+}
+function beginCSV(model){
+ resetCSV();runModel=model
+ const lb=model==='LBM'
+ $('flowTable').tHead.rows[0].innerHTML=['Step',lb?'Time (V/Q)':'Time (s)','Progress %','Silk %','Oil %','Initial %','Index %'].map(x=>'<th style="padding:4px 8px">'+x+'</th>').join('')
+ samplesCSV=[['step',lb?'time_over_V_Q':'time_s','progress_pct','silk_out_pct','oil_out_pct','initial_fluid_pct','mixing_index_est_pct','both_detected','model']]
+ settingsCSV=[['parameter','value'],['model',model],['geometry',filename],['axis',val('plane')],['slice_percent',val('level')],['unit_um',val('unit')],['grid_long_side',512],['duration_V_Q',5],['flow_units','uL/h'],['viscosity_units','mPa s'],['density_units','kg/m3'],['silk_inlet',$('silkInlet').selectedOptions[0].text],['oil',$('oilType').value],['interface_forces','not modeled'],...(lb?[['LBM_steps',6000],['lattice_flow',.001],['flow_scaling','ratio only']]:[['D_m2_s',1e-12]]),...Array.from($('silkPanel').querySelectorAll('input[type=number]'),x=>[x.id,x.value])]
+ $('rowCount').textContent=model+' · Preparing…'
+}
+function recordCSV(step,time,pct,a,b,mi){
+ const row=[step,time,pct,100*a,100*b,100*Math.max(0,1-a-b),mi??'']
+ samplesCSV.push([...row,Number(mi!=null),runModel])
+ const tr=dataBody.insertRow(0)
+ tr.style.background=samplesCSV.length%2?'#f4f9fc':'white'
+ row.forEach((v,i)=>{const td=tr.insertCell();td.style.padding='2px 8px';td.textContent=v===''?'—':i?v.toFixed(i===1?4:2):v})
+ $('rowCount').textContent=runModel+' · '+(samplesCSV.length-1)+' samples · '+(pct>=100?'Complete':'Partial run')
+ $('dataCSV').disabled=$('configCSV').disabled=false
+}
+function exportRows(rows,kind){
+ const quote=x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"'
+ save(new Blob(['\ufeff',rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'QK-'+runModel+'-'+kind+'.csv')
+}
+$('dataCSV').onclick=()=>exportRows(samplesCSV,'outlet')
+$('configCSV').onclick=()=>exportRows(settingsCSV,'settings')
+resetCSV()
 </script></html>
