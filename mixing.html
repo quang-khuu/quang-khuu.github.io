@@ -494,7 +494,7 @@ function run(){
  if(job){reset('Simulation cancelled.');return}
  try{
  if(!grid)throw Error('Load a valid geometry first.')
- for(let el of document.querySelectorAll('input[type=number]'))if(!el.value||!el.checkValidity()){el.reportValidity();throw Error('Check the numeric inputs.')}
+ for(let el of document.querySelectorAll('input[type=number]'))if(!el.closest('#silkPanel')&&(!el.value||!el.checkValidity())){el.reportValidity();throw Error('Check the numeric inputs.')}
  if(ports.length<2||!outlet)throw Error('Place at least two inlets and one outlet.')
  if(!species().length)throw Error('Select at least one component other than water.')
  if(mode&&species().length>1)throw Error('Use one miscible solvent plus water.')
