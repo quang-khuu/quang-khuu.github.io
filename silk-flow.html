@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixing Studio · QK Fluidics</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjQgMTAyIiB3aWR0aD0iODIwIiBoZWlnaHQ9IjUxMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJRSyBGbHVpZGljcyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZmxvdyIgeDI9IjEiIHkyPSIuMyI+PHN0b3Agc3RvcC1jb2xvcj0iIzExNGVmMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOWY5YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCAyKSBza2V3WCgtMTEpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwZDI4NTciIHN0cm9rZS13aWR0aD0iMTAiPgo8cmVjdCB4PSIzIiB5PSIxMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjU3IiByeD0iMjEiLz4KPHBhdGggZD0iTTg2IDEyVjY4TTg2IDQxSDk4UTEwNCA0MSAxMDkgNDdMMTMwIDY4Ii8+CjwvZz4KPHBhdGggZD0iTTM0IDE5QzMxIDI3IDIyIDMzIDIyIDQyYTEyIDEyIDAgMCAwIDI0IDBjMC05LTktMTUtMTItMjNaIiBmaWxsPSJ1cmwoI2Zsb3cpIi8+CjxwYXRoIGQ9Ik0yNyA0MnEwIDUgNSA2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuOCIvPgo8cGF0aCBkPSJNNDkgNTQgNjggNzNNODYgNDFIOThRMTA0IDQxIDEwOSAzNUwxMzAgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNmbG93KSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CjxnIGZpbGw9IndoaXRlIiBzdHJva2Utd2lkdGg9IjUiPjxjaXJjbGUgY3g9IjY4IiBjeT0iNzMiIHI9IjYiIHN0cm9rZT0iIzExNGVmMCIvPjxjaXJjbGUgY3g9IjEzMCIgY3k9IjEyIiByPSI3IiBzdHJva2U9IiMwMDlmOWEiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSI2OCIgcj0iNyIgc3Ryb2tlPSIjMGQyODU3Ii8+PC9nPgo8L2c+PHBhdGggZD0iTTQgOTRDNDkgNjkgMTAyIDEwOSAxNTcgNzlDMTA4IDExNyA1MSA4MCA0IDk0WiIgZmlsbD0idXJsKCNmbG93KSIvPjwvc3ZnPg0K">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#142944;font:14px/1.5 "Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid #dbe3ef}
+main,.head{max-width:1450px;margin:auto;padding:0 4%}.head,.row,.tabs,.top{display:flex;align-items:center;gap:10px}.head{height:76px}.head img{height:45px;max-width:36%;object-fit:contain}.head b{font-size:17px;padding-left:16px;border-left:1px solid #d5e1ef}
+.top{margin:24px 0 18px;justify-content:space-between;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,35px);letter-spacing:-1.3px}p,small,label,.sub{color:#556883}small{display:block;font-size:12px}button,select,input,.upload{font:inherit;border:1px solid #d4deec;background:white;padding:9px 11px;border-radius:9px;color:#193459;min-width:0}button,.upload{cursor:pointer;font-weight:600}button:hover,.upload:hover{border-color:#2769de}button:disabled{opacity:.48;cursor:default}
+.tabs{padding:4px;background:#e2eaf4;border-radius:12px;gap:3px}.tabs button{background:transparent;border:0;color:#536683}.tabs .active{background:white;color:#164ec1;box-shadow:0 2px 4px #182e531c}
+.layout{display:grid;grid-template-columns:332px minmax(0,1fr);gap:18px;align-items:start}.card{background:white;border:1px solid #dce5ef;box-shadow:0 3px 8px #1b365108;border-radius:17px;overflow:hidden}.pad{padding:17px 19px}.pad+.pad{border-top:1px solid #e5ebf2}h2{font-size:16px;letter-spacing:-.25px}h2 span{font:600 12px Consolas,monospace;color:#225fd5;margin-right:9px}.row>*{flex:1}.row{margin-top:10px}label{display:block;font-size:12px;font-weight:600}label input,label select{font-size:14px;font-weight:400;display:block;width:100%;margin-top:4px;padding:7px}input:invalid{border-color:#d35740}.upload{text-align:center;color:#1456c5;font-size:14px}#file{display:none}#name{overflow-wrap:anywhere;margin:8px 0;color:#204978;font-weight:600}.primary{color:white;background:#165ade;border-color:transparent;padding:12px;width:100%;margin-top:14px}.primary:hover{background:#1049bf}
+.port{display:grid;grid-template-columns:1.2fr 1fr .85fr 30px;gap:5px;margin:6px 0;align-items:center}.port>*{padding:6px 3px;width:100%;text-align:center}.port button:first-child{background:#edf5fe;color:#134eac}.port .chosen:first-child,#add.chosen,#exit.chosen{background:#155dde;color:white}.port.topline{font-size:11px;color:#546985;font-weight:600;margin:0}.port input{font-size:13px}#tips{margin:9px 0 0}
+.view{background:#081b34;color:#e0eeff;position:relative}.bar,.foot{display:flex;align-items:center;gap:8px;padding:14px 17px;flex-wrap:wrap}.bar{border-bottom:1px solid #203451}.bar strong{margin-right:auto}.view button,.view select{color:#def2ff;background:#132e4d;border-color:#325170;padding:6px 10px}.view button:hover{background:#284a71}
+#map{display:block;width:100%;height:clamp(330px,37vw,534px);cursor:crosshair;background:radial-gradient(#bacfeb23 1px,transparent 1px) center / 19px 19px;touch-action:none}.foot{font:12px Consolas,monospace;color:#c9d7e9}.ramp{height:9px;width:110px;border-radius:9px;background:linear-gradient(90deg,#17d7f5,#427aff,#9550d6,#f56890,#ffb348)}#probe{margin-left:auto}
+#status{padding:11px 16px;background:#e8f3ff;color:#22568d;font-size:13px}#status.warn{background:#fff3db;color:#8b4907}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dfe7f2;border:1px solid #dfe7f2;border-radius:15px;overflow:hidden;margin:15px 0}.stats>div{padding:15px;background:white}.stats b{font-size:clamp(19px,1.9vw,28px);letter-spacing:-.8px;display:block}.stats div:first-child b{color:#165ad1}.stats small{font-weight:600}.stats i{font:12px "Segoe UI";color:#50627d}
+#chart{width:100%;height:156px;display:block}#report{margin-top:8px;overflow-wrap:anywhere}details{margin:17px 0 36px;padding:18px;color:#465c78}summary{cursor:pointer;font-weight:650;color:#153859}details p{margin:10px 0}a{color:#145aca}#legend{font-size:12px;color:#a3c3eb}.right{margin-left:auto}.compact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#portHelp{font-size:13px;padding:0 17px 14px;color:#b8d8ff}
+@media(max-width:990px){.layout{grid-template-columns:292px minmax(0,1fr)}.pad{padding:13px}.stats{grid-template-columns:1fr 1fr}.head,main{padding:0 2%}}
+@media(max-width:760px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}.head,main{padding:0 4%}.head b{font-size:14px;padding-left:8px}.head img{height:34px}.head{height:62px}.top{margin:14px 0}.tabs,.tabs button{flex:auto}.bar{padding:10px;gap:5px}.bar strong{width:100%}.foot{padding:10px}.pad{padding:15px}.stats>div{padding:12px}#map{height:380px}.port input,label input{font-size:16px}.port{grid-template-columns:1fr 1fr 1fr 32px}}
+
+.feed{border:1px solid #dce5ef;border-radius:11px;background:#f7faff;padding:7px;margin:5px 0 10px}.feed select,#track{width:100%;padding:7px}.feed .port{margin:0 0 6px}.feed small{font-size:11px;margin-top:3px}.feed input:disabled{background:#e8edf4;color:#667991}
+#mixture div{display:flex;justify-content:space-between;gap:6px;overflow-wrap:anywhere}#mixture span{white-space:nowrap}#mixture{color:#154c75;background:#eaf7fb;border-radius:8px;padding:9px;margin-top:6px;font-size:13px}
+#ref{display:block;color:#194a99;margin-top:10px}#sourceD,#restoreD,#restoreMu{font-size:12px}#restoreD,#restoreMu{padding:4px 7px;margin:5px 0}#track{font-size:14px}
+@media(min-width:1000px){.layout>div{position:sticky;top:12px}#map{height:clamp(300px,40vh,490px)}}
+
+.tag{margin-left:auto;font:600 11px Consolas,monospace;color:#32608c;letter-spacing:1.4px}
+.scene{position:relative}#motion{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.playbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:#0d2542;border-bottom:1px solid #21405e}
+.playbar button,.playbar select{padding:5px 9px;font-size:13px}.playbar button{min-width:74px}
+#timer{margin-left:auto;font:13px Consolas,monospace;color:#9ee8ff}
+@media(max-width:600px){.tag{font-size:0}.tag:after{content:'PERSONAL';font-size:10px}.playbar{padding:8px}#timer{font-size:11px}}
+ #progress{display:block;width:100%;height:6px;accent-color:#5deddd}#arrival{font:12px Consolas,monospace;color:#a5f3e9;padding:9px 16px 0}#trend{width:100%;height:150px;display:block}#history{margin-top:12px;border-bottom:1px solid #e7ebf1}#history b{font-size:13px}.stats b{overflow-wrap:anywhere}@media(min-width:1000px){.layout>div{position:static}#map{height:clamp(300px,38vh,500px)}} </style>
+<style>.summaryBox{margin-top:12px;padding:14px 16px;border:1px solid #cfe0f2;border-radius:12px;background:#f5faff;color:#18385c}.summaryBox b{color:#145ac4}.silkControls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.silkControls .primary{width:auto;margin:0}.silkControls>div{padding:7px 12px;border:1px solid #dce5ef;border-radius:10px;background:#f8fbff}.silkControls strong{display:block;color:#1559c9;font-size:20px}#silkViz{display:block;width:100%;height:clamp(250px,34vw,440px);border-radius:13px;background:#081b34}#silkTrend{display:block;width:100%;height:150px;margin-top:10px}.silk-only #silkPanel{max-width:1080px;margin:0 auto 30px}body.silk-only .layout,body.silk-only .stats,body.silk-only main>div.card.pad,body.silk-only main>details{display:none}@media(max-width:650px){.silkControls .primary{flex:1}.silkControls>div{flex:1}#silkViz{height:280px}}</style>
+<header><div class="head"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjQgMTAyIiB3aWR0aD0iODIwIiBoZWlnaHQ9IjUxMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJRSyBGbHVpZGljcyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZmxvdyIgeDI9IjEiIHkyPSIuMyI+PHN0b3Agc3RvcC1jb2xvcj0iIzExNGVmMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOWY5YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCAyKSBza2V3WCgtMTEpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwZDI4NTciIHN0cm9rZS13aWR0aD0iMTAiPgo8cmVjdCB4PSIzIiB5PSIxMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjU3IiByeD0iMjEiLz4KPHBhdGggZD0iTTg2IDEyVjY4TTg2IDQxSDk4UTEwNCA0MSAxMDkgNDdMMTMwIDY4Ii8+CjwvZz4KPHBhdGggZD0iTTM0IDE5QzMxIDI3IDIyIDMzIDIyIDQyYTEyIDEyIDAgMCAwIDI0IDBjMC05LTktMTUtMTItMjNaIiBmaWxsPSJ1cmwoI2Zsb3cpIi8+CjxwYXRoIGQ9Ik0yNyA0MnEwIDUgNSA2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuOCIvPgo8cGF0aCBkPSJNNDkgNTQgNjggNzNNODYgNDFIOThRMTA0IDQxIDEwOSAzNUwxMzAgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNmbG93KSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CjxnIGZpbGw9IndoaXRlIiBzdHJva2Utd2lkdGg9IjUiPjxjaXJjbGUgY3g9IjY4IiBjeT0iNzMiIHI9IjYiIHN0cm9rZT0iIzExNGVmMCIvPjxjaXJjbGUgY3g9IjEzMCIgY3k9IjEyIiByPSI3IiBzdHJva2U9IiMwMDlmOWEiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSI2OCIgcj0iNyIgc3Ryb2tlPSIjMGQyODU3Ii8+PC9nPgo8L2c+PHBhdGggZD0iTTQgOTRDNDkgNjkgMTAyIDEwOSAxNTcgNzlDMTA4IDExNyA1MSA4MCA0IDk0WiIgZmlsbD0idXJsKCNmbG93KSIvPjwvc3ZnPg0K" alt="QK Fluidics"><b>Mixing Studio</b><span class="tag">QK FLUIDICS &nbsp; / &nbsp; PERSONAL PROJECT</span></div></header>
+<main>
+<div class="top"><div><h1>Microfluidic mixing</h1><p>2D flow & transport · Local computation · No file uploads</p></div><div class="tabs"><button id="pass" class="active">Passive mixing</button><button id="sol">Solvent / non-solvent</button><button id="silkTab">Silk emulsion</button></div></div>
+<section id="silkPanel" class="card" hidden>
+<div class="pad"><h2><span>SF</span>Silk flow-focusing · visual screening</h2><p style="margin-top:6px">Set the dispersed silk phase, continuous oil phase, and pump flows, then run an estimated transient flow visualization.</p></div>
+<div class="pad"><h2>Dispersed phase · silk fibroin</h2>
+<div class="row"><label>Silk concentration · % w/v<input id="sfConc" type="number" min="0.1" max="100" step="any" value="3"></label><label>LiBr preparation concentration · M<input id="sfLiBr" type="number" min="0" max="15" step="any" value="9.3"></label><label>LiBr stock density · kg/m³<input id="sfLiBrRho" type="number" min="1" max="3000" step="any" value="1570"></label></div>
+<div class="row"><label>Flow temperature · °C<input id="sfTemp" type="number" min="0" max="100" step="any" value="25"></label><span></span><span></span></div>
+<div class="row"><label>Viscosity min · mPa·s<input id="sfMuMin" type="number" min="0.01" max="10000" step="any" value="2"></label><label>Viscosity max · mPa·s<input id="sfMuMax" type="number" min="0.01" max="10000" step="any" value="30"></label><label>Measured density · kg/m³<input id="sfRho" type="number" min="1" max="3000" step="any" placeholder="enter measured value"></label></div>
+<small>LiBr is a preparation value. After dialysis, the inlet is the aqueous silk solution; use the measured properties of that final feed. Viscosity range is the paper’s range for 3% silk at 4–37 °C, not a validated curve for every concentration or temperature. The 1570 kg/m³ value is a 54 wt% LiBr product reference, not a measured value for an exact 9.3 M stock.</small></div>
+<div class="pad"><h2>Continuous phase · oil + surfactant</h2>
+<div class="row"><label>Oil profile<select id="oilType"><option value="mineral">Heavy mineral oil · paper</option><option value="olive">Olive oil · personal variant</option><option value="custom">Custom oil</option></select></label><label>Span 80 · %<input id="oilSpan" type="number" min="0" max="30" step="any" value="6"></label><label>Oil density · kg/m³<input id="oilRho" type="number" min="1" max="3000" step="any" value="872"></label></div>
+<div class="row"><label>Measured viscosity · mPa·s<input id="oilMu" type="number" min="0.01" max="10000" step="any" placeholder="enter measured value"></label><label>Silk flow · µL/h<input id="sfFlow" type="number" min="0.01" max="10000000" step="any" value="100"></label><label>Oil flow · µL/h<input id="oilFlow" type="number" min="0.01" max="10000000" step="any" value="500"></label></div>
+<div class="row"><label>Channel width · µm<input id="sfWidth" type="number" min="1" max="1000000" step="any" value="500"></label><label>Channel depth · µm<input id="sfDepth" type="number" min="1" max="1000000" step="any" value="100"></label><span></span></div>
+<div id="silkSummary" class="summaryBox"></div><small>Paper starting point: heavy mineral oil + 6% Span-80 and Q<sub>silk</sub>/Q<sub>oil</sub> = 0.2 (100/500 µL·h⁻¹). Olive oil + 3% Span-80 is a user-selected comparison, not established as equivalent. Oil reference: a generic heavy USP grade at 20 °C; confirm the actual grade’s datasheet.</small>
+</div><div class="pad"><h2>Transient flow visualization</h2><p style="margin-top:6px">Load an STL slice, then run the 2D Lattice-Boltzmann velocity solve with no-slip walls. Silk phase transport and the outlet index remain estimates.</p><div class="silkControls"><button id="silkLoadStl" type="button">Open STL</button><span id="silkGeometryText">No STL loaded · schematic view</span></div><div class="row"><label>Silk inlet<select id="silkInlet"><option value="0">Top inlet</option><option value="1">Middle inlet</option></select></label><span></span><span></span></div><div class="silkControls"><button class="primary" id="silkAssume" type="button">Use assumed properties</button><button class="primary" id="silkRun" type="button">Run visualization</button><button id="silkReset" type="button">Reset</button><div><small>Outlet dispersion index · estimate</small><strong id="silkIndex">—</strong></div><div><small>Estimated silk fraction</small><strong id="silkFraction">—</strong></div></div><div class="row"><label>Interfacial tension · mN/m<input id="sfSigma" type="number" min="0.01" max="200" step="any" value="10"></label><label>Wall contact angle · °<input id="sfTheta" type="number" min="0" max="180" step="any" value="90"></label><span></span></div><small id="silkAssumptionNote">No-slip walls are applied by bounce-back. The solver computes a single effective-fluid velocity field; σ and contact angle are placeholders because interface forces are not solved.</small><canvas id="silkViz" aria-label="Transient silk and oil flow screening view"></canvas><canvas id="silkTrend" aria-label="Estimated outlet dispersion index over time"></canvas><small>The phase marker is passively advected; droplet breakup, wetting, and interfacial forces are not solved.</small></div>
+<div class="pad"><h2>What this screen can and cannot say</h2><p id="silkNote" style="margin-top:7px"></p><div class="row"><button id="backToSolver">Open miscible-flow solver</button></div></div>
+</section>
+<div class="layout">
+<aside class="card">
+
+<div class="pad"><div class="row" style="margin:0"><label>Study<select id="study"><option value="transient">Transient</option><option value="steady">Steady state</option></select></label><label id="durationLabel">Duration<select id="duration"><option value="1">1 × V/Q</option><option value="2.5" selected>2.5 × V/Q</option><option value="5">5 × V/Q</option><option value="10">10 × V/Q</option></select></label></div>
+<button class="primary" id="restart">Run from start</button></div><div class="pad"><h2><span>01</span>Channel geometry</h2>
+<div class="row"><label class="upload" tabindex="0" role="button" for="file">↑ Open STL</label><input type="file" id="file" accept=".stl"><button id="demo">Use example</button></div>
+<div id="name"></div><small id="dim"></small>
+<div id="meshOpt" hidden><div class="row"><label>STL unit<select id="unit"><option value="1000">mm</option><option value="1">µm</option><option value="1000000">m</option></select></label><label>Plane<select id="plane"><option value="2">XY</option><option value="1">XZ</option><option value="0">YZ</option></select></label><label>Slice %<input id="level" type="number" min="1" max="99" value="50"></label></div></div>
+<div class="row"><label>Depth · µm<input id="depth" type="number" value="60" min="0.01" max="1000000" step="any"></label><label>Grid · long side<select id="res"><option>256</option><option selected>512</option><option>1024</option><option>1536</option></select></label></div>
+</div>
+<div class="pad"><h2><span>02</span>Boundary conditions</h2>
+<button style="margin:9px 0;color:#155ac4" id="detect" hidden></button><div class="port topline"><span>Place</span><span>µL/min</span><span id="comp">Tracer %</span><span></span></div><div id="ports"></div>
+<div class="row"><button id="add">+ Inlet</button><button id="exit">Place outlet</button></div>
+<div class="row"><label>Port radius · µm<input type="number" id="radius" min=".01" max="1000000" step="any" value="500"></label><button id="clear">Clear ports</button></div>
+<small id="tips">Choose a port, then click a terminal in the map. Cover the entire end pad with the circle.</small></div>
+<div class="pad"><h2><span>03</span>Outlet analysis</h2>
+<label style="margin-top:8px">Track on map &amp; profile<select id="track" aria-label="Outlet material"></select></label>
+<small style="margin-top:8px">Long-time outlet · Flow balance</small><div id="mixture"></div>
+</div><div class="pad"><h2><span>04</span>Transport properties</h2>
+<label id="customRow" hidden>Custom component<input id="customName" type="text" maxlength="32" placeholder="My tracer"></label>
+<b id="ref"></b><small id="refD"></small><a id="sourceD" target="_blank" rel="noopener">Diffusion data ↗</a>
+
+<div class="row"><label>Diffusivity<br>10⁻¹⁰ m²/s<input id="D" type="number" min=".001" max="10000" value="5" step="any"></label><label>Viscosity<br>mPa·s<input id="mu" type="number" min=".001" max="10000" value="0.8903" step="any"></label></div>
+<div class="compact"><button id="restoreD">Reset D</button><button id="restoreMu">Use water viscosity</button></div><small>One effective viscosity for the whole chip. <a href="https://srd.nist.gov/jpcrdreprint/1.555581.pdf#page=3" target="_blank" rel="noopener">Water at 25 °C ↗</a></small><button class="primary" id="run">Run simulation →</button><small id="modeInfo" style="margin-top:9px"></small></div>
+</aside>
+<div>
+<div class="card"><div class="view"><div class="bar"><strong id="layer">Flow field</strong><select aria-label="Field" id="field"><option value="c">Concentration</option><option value="speed">Speed</option><option value="p">Pressure</option><option value="geom">Geometry</option></select><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+<div class="playbar"><button id="pause">Ⅱ Pause</button><select id="rate" aria-label="Flow playback speed"><option value="0.25">0.25×</option><option value="1">1×</option><option value="5" selected>5×</option><option value="20">20×</option><option value="50">50×</option></select><label style="display:flex;gap:5px;color:white;align-items:center"><input id="dots" type="checkbox" checked style="width:auto;margin:0">Dots</label><span id="timer"></span></div><div class="scene"><canvas id="map" aria-label="Channel map. Click to set a port, drag to pan."></canvas><canvas id="motion" aria-hidden="true"></canvas></div>
+<div id="progressLine" hidden><progress id="progress" max="1" value="0"></progress><div id="arrival"></div></div><div class="foot"><span id="low">0%</span><div class="ramp"></div><span id="high">100%</span><span id="probe"></span></div><div id="portHelp"></div></div>
+<div id="status" role="status"></div></div>
+<div class="stats" id="stats"></div>
+<div class="card pad"><div class="compact"><h2>Outlet profile</h2><button class="right" id="csv" disabled>Export CSV ↓</button><button id="png" disabled>Map PNG ↓</button></div>
+<div id="history" hidden><div class="compact"><b style="color:#315aed">Mixing index</b><b style="color:#09877d">Feed at outlet</b><small>vs. simulated time</small></div><canvas id="trend"></canvas></div><canvas id="chart"></canvas><small id="report"></small></div>
+</div></div>
+<details class="card"><summary>How to use this model · Assumptions &amp; checks</summary>
+<p><b>Moving dots.</b> White markers follow steady flow pathlines reconstructed from the solved face fluxes. Playback changes only the clock. Dots are visual tracers without Brownian motion or particle interactions. Transient starts with the channel filled with water. The velocity is steady. Feed markers enter progressively. The selected concentration and a separate feed tracer advance in time using the same diffusion coefficient. Dark regions show the initial water, with brightness increasing as the feed replaces it. This is displacement of a liquid, not filling a dry channel. Playback speed is a target, limited by compute time. V/Q is one nominal residence time.</p><p><b>Startup mixing.</b> Until 1% of the outlet flux is new feed, the index is undefined. Then it is 100 × max(0, 1 − RMS(c − feed mean) / inlet SD), flow weighted at the outlet. This includes both concentration bias and spatial variation. At steady state the bias vanishes. The teal trace measures feed arrival, not mixing. CSV includes sampled times, concentrations, mixing index and volume-normalized conservation error. The final frame need not be steady. Marker density is illustrative.</p><p><b>Materials.</b> In passive mode, each inlet is a dilute aqueous stock of one solute (mM), or plain water. Pick an outlet solute to solve its transport. Other independent solutes contribute zero to that field. In solvent mode choose one organic solvent and water, specifying the solvent volume percentage in each feed. Water is the complementary fraction. No volume contraction, cross-diffusion or reactions. Feed averages follow the flow balance. The map and mixing index come from the transport calculation.</p>
+<p>Reference diffusion coefficients apply at 25 °C in dilute water. These are initial estimates for screening. Replace them with measured values for your conditions. A D override applies to the selected solute in this session. Changing mode resets feed assignments. Custom represents one user-defined species. CSV field fractions are normalized to the reported map full scale. The reported fields have no physical meaning for immiscible systems.</p><p><b>Geometry.</b> Import a closed STL of the fluid volume, not the chip material. Select units, slice plane and depth. The default depth is the full normal extent. Override it for a uniform shallow channel. Only one connected planar slice is solved. Overpasses, variable depths and 3D recirculation are not resolved.</p>
+<p><b>Ports.</b> Place circles over terminal pads. Each circle removes the covered area and uses the adjacent cells as the port. Detected pads are approximate. The bottom pad defaults to outlet. Verify the positions before running. Inspect the colored rim and use a large enough radius to cover the pad without touching another channel. One zero-gauge outlet, uniform inlet flux per rim cell, impermeable walls. Drag to pan. Zoom with + or −. Recheck ports after remeshing.</p>
+<p><b>Physics.</b> Newtonian, incompressible, low-inertia flow with uniform gap h. Depth-averaged velocity u = −h²∇p / (12μ). A cell-centered finite-volume solver balances face flows and solves advection–diffusion (explicit forward Euler with a positivity-limited time step in transient mode) with exponentially fitted fluxes, fixed inlet scalar flux and convective outflow. Each solve tracks a single miscible scalar. It does not simulate immiscible droplets, chemical reactions, precipitation or particle size.</p>
+<p><b>Steady results.</b> Mixing index = 100 × (1 − σout / σin), using flow-weighted standard deviations of inlet and outlet fractions. A uniform outlet gives 100%. Flow is prescribed. Residence time is simulated volume divided by total flow, excluding port disks. Pressure is relative to the outlet. The profile follows outlet rim cells ordered along the longer axis. Speed is a cell-center estimate and less accurate near ports.</p>
+<p><b>Screening only.</b> Compare at least two grids. High cell Péclet numbers can give artificial mixing. Pressure estimates are especially uncertain where depth approaches channel width. A small mass residual does not prove accuracy. Example properties are illustrative.</p>
+<p>Reading · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6187341/" target="_blank" rel="noopener">Micromixer performance and numerical diffusion</a> · <a href="https://elveflow.com/microfluidic-calculator/" target="_blank" rel="noopener">Elveflow microfluidic calculator</a></p></details>
+</main>
+<script id="worker" type="text/plain">function solve({mask,w,h,dx,depth,mu,D,ports,transient=false,initial=0}){
+ const N=w*h,vec=()=>new Float64Array(N),dirs=[-1,-w,1,w],cells=[],diag=vec(),p=vec(),b=vec(),out=vec(),cin=vec(),inflow=vec()
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+ const exit=ports.find(a=>a.out),ins=ports.filter(a=>!a.out)
+ check(exit&&ins.length>=2,'Assign at least two inlets and one outlet.')
+ const Q=ins.reduce((s,a)=>s+a.q,0),mean=ins.reduce((s,a)=>s+a.q*a.c,0)/Q
+ const variance=ins.reduce((s,a)=>s+a.q*(a.c-mean)**2,0)/Q
+ check(variance>1e-12,'Use at least two different inlet fractions.')
+ for(const a of ports){
+ check(a.ids.length>=3,'Each port needs at least 3 cells. Increase resolution or widen the port.')
+ for(const i of a.ids){
+ check(mask[i]&&!out[i]&&!inflow[i],'Overlapping or invalid ports. Select separate edges.')
+ if(a.out)out[i]=2
+ else {inflow[i]=a.q/Q/a.ids.length;b[i]=inflow[i];cin[i]=a.c*inflow[i]}
+ }}
+ const seen=new Uint8Array(N),queue=[exit.ids[0]];seen[queue[0]]=1
+ for(let k=0;k<queue.length;k++)for(const d of dirs){let i=queue[k]+d;if(mask[i]&&!seen[i]){seen[i]=1;queue.push(i)}}
+ for(let i=0;i<N;i++)if(mask[i]){
+ check(seen[i],'Disconnected slice. Check the plane, increase resolution or use one connected fluid volume.')
+ cells.push(i);diag[i]=mask[i-1]+mask[i+1]+mask[i-w]+mask[i+w]+out[i]
+ }
+ // Incomplete Cholesky preconditioner on the five-point grid, zero pressure at the exit face.
+ const L=vec(),r=b.slice(),z=vec(),v=vec(),Av=vec()
+ for(const i of cells)L[i]=1/(diag[i]-L[i-1]-L[i-w])
+ let prev=1,res=1,it=0
+ for(;it<2500&&res>1e-10;it++){
+ let rz=0,vAv=0
+ for(const i of cells)z[i]=(r[i]+z[i-1]+z[i-w])*L[i]
+ for(let k=cells.length-1;k>=0;k--){let i=cells[k];z[i]+=L[i]*(z[i+1]+z[i+w]);rz+=r[i]*z[i]}
+ for(const i of cells)v[i]=z[i]+rz/prev*v[i]
+ for(const i of cells){Av[i]=diag[i]*v[i]-v[i-1]-v[i+1]-v[i-w]-v[i+w];vAv+=v[i]*Av[i]}
+ const alpha=rz/vAv;res=0
+ for(const i of cells){p[i]+=alpha*v[i];r[i]-=alpha*Av[i];res+=r[i]*r[i]}
+ res=Math.sqrt(res);prev=rz
+ }
+ check(res<=1e-10,'Flow did not converge. Check ports and grid.')
+ // Face flux is normalized by total feed. Exponential fitting for advection and diffusion.
+ const flow=Q*1e-9/60, H=depth*1e-6,step=dx*1e-6,diff=D*1e-10*H/flow,scale=12*mu*.001*flow/H**3
+ const c=vec(),speed=vec(),coeff=new Float64Array(N*4),den=vec()
+ let peak=0,pe=0
+ for(const i of cells){
+ let vx=0,vy=0
+ for(let j=0;j<4;j++){
+ const next=i+dirs[j]
+ if(!mask[next])continue
+ let f=p[i]-p[next],x=Math.abs(f)/diff,k=x>50?0:x<1e-7?diff:Math.abs(f)/Math.expm1(x)
+ coeff[i*4+j]=k+Math.max(0,-f);den[i]+=k+Math.max(0,f)
+ pe=Math.max(pe,x)
+ if(j%2)vy+=(j-1)*f;else vx+=(j-1)*f
+ }
+ den[i]+=out[i]*p[i];speed[i]=Math.hypot(vx,vy)*flow/(2*step*H)*1000
+ peak=Math.max(peak,p[i]*scale)
+ }
+ if(transient){
+ // Conservative explicit finite volumes. Normalize time by Vcell / Q.
+ const tcell=step*step*H/flow,T=tcell*cells.length,idx=Int32Array.from(cells)
+ let max=0
+ for(let i of idx)max=Math.max(max,den[i])
+ const dt=Math.min(.86*tcell/max,T/400),factor=dt/tcell
+ check(Number.isFinite(dt)&&dt>0,'Invalid time step.')
+ const count=idx.length,lookup=new Int32Array(N)
+ idx.forEach((i,k)=>lookup[i]=k+1)
+ const adj=new Int32Array(count*4),a=new Float64Array(count*4),keep=new Float64Array(count),src=new Float64Array(count),feed=new Float64Array(count)
+ let c0=new Float64Array(count+1),c1=c0.slice(),f0=c0.slice(),f1=c0.slice()
+ idx.forEach((i,k)=>{
+ for(let j=0;j<4;j++){adj[4*k+j]=lookup[i+dirs[j]];a[4*k+j]=factor*coeff[4*i+j]}
+ keep[k]=1-factor*den[i];src[k]=factor*cin[i];feed[k]=factor*inflow[i]
+ })
+ const rim=exit.ids.map(i=>[lookup[i],out[i]*p[i]])
+ const qout=rim.reduce((s,r)=>s+r[1],0)
+ for(let i of idx)p[i]*=scale
+ let n=0,totalOut=0,totalFeedOut=0
+ function advance(steps){
+ for(let k=0;k<steps;k++){
+ for(let j=0;j<rim.length;j++){let [i,q]=rim[j];totalOut+=q*c0[i];totalFeedOut+=q*f0[i]}
+ for(let u=0;u<count;u++){
+ let j=u*4,i=u+1
+ c1[i]=src[u]+keep[u]*c0[i]+a[j]*c0[adj[j]]+a[j+1]*c0[adj[j+1]]+a[j+2]*c0[adj[j+2]]+a[j+3]*c0[adj[j+3]]
+ f1[i]=feed[u]+keep[u]*f0[i]+a[j]*f0[adj[j]]+a[j+1]*f0[adj[j+1]]+a[j+2]*f0[adj[j+2]]+a[j+3]*f0[adj[j+3]]
+ }
+ let tmp=c0;c0=c1;c1=tmp;tmp=f0;f0=f1;f1=tmp;n++
+ }
+ let sum=0,filled=0,arrival=0,outC=0,error2=0
+ const values=new Float32Array(count*2)
+ for(let k=1;k<=count;k++){
+ sum+=c0[k];filled+=f0[k];values[2*k-2]=c0[k]+initial*(1-f0[k]);values[2*k-1]=f0[k]
+ }
+ let err=Math.max(Math.abs(qout-1),Math.abs(sum/factor+totalOut-n*mean)/Math.max(1,n),Math.abs(filled/factor+totalFeedOut-n)/Math.max(1,n))
+ check(err<1e-4,'Transient conservation error. Refine mesh or verify ports.')
+ const profile=rim.map(([i,q],j)=>{
+ let r=c0[i]+initial*(1-f0[i])
+ arrival+=q*f0[i];outC+=q*r;error2+=q*(r-mean)**2
+ return [j,r,q*Q]
+ })
+ let sd=Math.sqrt(profile.reduce((s,[,v,q])=>s+q/Q*(v-outC/qout)**2,0)/qout)
+ // Target-normalized RMS includes bias during startup, unlike pure spatial SD.
+ let mi=arrival/qout<.01?null:100*Math.max(0,1-Math.sqrt(error2/(qout*variance)))
+ return {values,mi,profile,sd,err,arrival:arrival/qout,ts:n*dt,steps:n}
+ }
+ return {base:{p,speed,idx,dt,time:T,Q,peak,pe,mean,it,count},advance}
+}
+ const order=cells.slice().sort((i,j)=>p[j]-p[i])
+ let delta=1,sweep=0
+ for(;sweep<3500&&delta>1e-9;sweep++){
+ delta=0
+ for(let k=0;k<order.length;k++){
+ const i=order[k],j=4*i
+ let y=(cin[i]+coeff[j]*c[i-1]+coeff[j+1]*c[i-w]+coeff[j+2]*c[i+1]+coeff[j+3]*c[i+w])/den[i]
+ delta=Math.max(delta,Math.abs(c[i]-y));c[i]=y
+ }}
+ check(delta<=1e-9,'Transport did not converge. Try a coarser mesh or check for stagnant regions.')
+ let mout=0,qout=0
+ const profile=exit.ids.map((i,k)=>{let q=out[i]*p[i];mout+=q*c[i];qout+=q;return [(k+.5)*dx,c[i],q*Q]})
+ const sd=Math.sqrt(profile.reduce((sum,[,y,q])=>sum+q/Q*(y-mout/qout)**2,0)/qout)
+ const err=Math.max(Math.abs(qout-1),Math.abs(mout-mean))
+ check(err<1e-4,'Mass balance error exceeds tolerance. Refine the mesh or change geometry.')
+ for(const i of cells)p[i]*=scale
+ return {c,p,speed,profile,Q,mean,sd,mi:100*(1-sd/Math.sqrt(variance)),time:cells.length*step*step*H/flow,peak,pe,err,it,sweep,count:cells.length}
+}
+
+let simulation
+if(typeof self!=='undefined')self.onmessage=e=>{
+ try{
+ if(e.data.steps){let frame=simulation.advance(e.data.steps);self.postMessage(frame,[frame.values.buffer]);return}
+ let a=solve(e.data)
+ if(!a.advance){self.postMessage(a);return}
+ simulation=a
+ self.postMessage({...a.base,first:a.advance(0)})
+ }catch(err){self.postMessage({error:err.message})}
+}</script>
+<script>function readSTL(buf){
+ const view=new DataView(buf),n=buf.byteLength>=84?view.getUint32(80,true):0
+ let a
+ if(n&&84+50*n===buf.byteLength){
+ a=new Float64Array(9*n)
+ for(let i=0;i<n;i++)for(let j=0;j<9;j++)a[9*i+j]=view.getFloat32(96+50*i+4*j,true)
+ }else{
+ const text=new TextDecoder().decode(buf)
+ a=Float64Array.from(Array.from(text.matchAll(/\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/gi),m=>m.slice(1).map(Number)).flat())
+ }
+ if(!a.length||a.length%9||!a.every(Number.isFinite))throw Error('Invalid STL. Use a closed binary or ASCII fluid volume.')
+ const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)
+ a.forEach((x,i)=>{let j=i%3;lo[j]=Math.min(lo[j],x);hi[j]=Math.max(hi[j],x)})
+ const span=hi.map((x,i)=>x-lo[i])
+ if(Math.min(...span)<=0)throw Error('The model must have nonzero thickness.')
+ return {a,lo,span}
+}
+function slice(mesh,axis,level,unit,res){
+ const {a,lo,span}=mesh, [X,Y]=[[1,2],[0,2],[0,1]][axis],z=lo[axis]+level*span[axis]
+ const size=Math.max(span[X],span[Y])/res,w=Math.ceil(span[X]/size)+2,h=Math.ceil(span[Y]/size)+2
+ const rows=Array.from({length:h},()=>[]),mask=new Uint8Array(w*h)
+ for(let i=0;i<a.length;i+=9){
+ let hits=[]
+ for(let j=0;j<9;j+=3){
+ let u=i+j,v=i+(j+3)%9
+ if((a[u+axis]>z)===(a[v+axis]>z))continue
+ let f=(z-a[u+axis])/(a[v+axis]-a[u+axis])
+ let get=k=>(a[u+k]+f*(a[v+k]-a[u+k])-lo[k])/size
+ hits.push([1+get(X),1+span[Y]/size-get(Y)])
+ }
+ if(hits.length!==2)continue
+ let [[x,y],[x2,y2]]=hits
+ for(let k=Math.ceil(Math.min(y,y2)-.5);k<Math.max(y,y2)-.5;k++)rows[k].push(x+(k+.5-y)*(x2-x)/(y2-y))
+ }
+ rows.forEach((r,y)=>{
+ if(r.length%2)throw Error('Open contour. Use a watertight fluid volume or another slice.')
+ r.sort((a,b)=>a-b)
+ for(let k=0;k<r.length;k+=2)mask.fill(1,y*w+Math.ceil(r[k]-.5),y*w+Math.ceil(r[k+1]-.5))
+ })
+ if(!mask.includes(1))throw Error('Empty slice. Check the plane and resolution.')
+ return {w,h,mask,dx:size*unit}
+}
+function example(mode,res){
+ const w=res+2,h=Math.round(.6*res)+2,dx=10000/res,mask=new Uint8Array(w*h)
+ const paths=mode?[[0,30,100,30],[26,3,26,57]]:[[0,5,16,5],[0,21,16,21],[16,5,16,21],[16,13,87,13],[87,13,87,34],[13,34,87,34],[13,34,13,53],[13,53,100,53]]
+ for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){
+ let x=(i-.5)*100/res,y=(j-.5)*100/res
+ if(paths.some(([a,b,c,d])=>Math.hypot(x-Math.max(a,Math.min(c,x)),y-Math.max(b,Math.min(d,y)))<=4))mask[j*w+i]=1
+ }
+ return {mask,w,h,dx}
+}
+function boundaries(grid,ports){
+ let {w,h,dx}=grid,mask=grid.mask.slice(),tag=new Uint8Array(mask.length)
+ const pp=ports.map((a,j)=>{
+ const x=a.x/dx,y=a.y/dx,r=a.r/dx
+ let count=0
+ for(let v=Math.max(1,Math.floor(y-r));v<Math.min(h-1,y+r);v++)for(let u=Math.max(1,Math.floor(x-r));u<Math.min(w-1,x+r);u++){
+ const i=v*w+u
+ if(grid.mask[i]&&(u+.5-x)**2+(v+.5-y)**2<=r*r){
+ if(tag[i])throw Error('Port regions overlap. Reduce the radius.')
+ tag[i]=j+1;mask[i]=0;count++
+ }}
+ if(!count)throw Error('Select a colored channel for each port.')
+ return {...a,ids:[]}
+ })
+ for(let i=0;i<mask.length;i++)if(mask[i])for(let d of [-1,1,w,-w])if(tag[i+d]){
+ pp[tag[i+d]-1].ids.push(i);break
+ }
+ return {...grid,mask,ports:pp,tag}
+}
+
+// Approximate inscribed disks. Keep terminal pads with one narrow connection.
+function findPads({mask,w,h,dx}){
+ const d=new Float32Array(mask.length)
+ for(let i=0;i<mask.length;i++)if(mask[i])d[i]=Math.min(d[i-1]+1,d[i-w]+1,d[i-w-1]+1.414,d[i-w+1]+1.414)
+ let max=0
+ for(let i=mask.length-1;i>=0;i--)if(mask[i]){
+ d[i]=Math.min(d[i],d[i+1]+1,d[i+w]+1,d[i+w-1]+1.414,d[i+w+1]+1.414)
+ max=Math.max(max,d[i])
+ }
+ let found=[]
+ for(let i=0;i<d.length;i++)if(d[i]>=Math.max(3,max*.57)){
+ let r=d[i],x=i%w,y=Math.floor(i/w)
+ if([1,-1,w,-w,w+1,w-1,-w-1,1-w].some(j=>d[i+j]>r)||found.some(a=>Math.hypot(a.x/dx-x,a.y/dx-y)<r*2))continue
+ let bits=Array.from({length:64},(_,k)=>{
+ let u=Math.round(x+r*1.4*Math.cos(k*Math.PI/32)),v=Math.round(y+r*1.4*Math.sin(k*Math.PI/32))
+ return u>=0&&u<w&&mask[v*w+u]===1
+ })
+ if(bits.filter(Boolean).length>15||bits.filter((a,k)=>a&&!bits[(k+63)%64]).length!==1)continue
+ let area=0
+ for(let v=Math.max(1,Math.floor(y-r));v<=Math.min(h-2,y+r);v++)for(let u=Math.max(1,Math.floor(x-r));u<=Math.min(w-2,x+r);u++)area+=mask[v*w+u]
+ if(area>3.65*r*r)continue
+ found.push({x:(x+.5)*dx,y:(y+.5)*dx,r:r*dx})
+ if(found.length>30)return []
+ }
+ return found
+}
+const $=id=>document.getElementById(id), val=id=>+$(id).value, fmt=x=>Number(x.toPrecision(4)).toString()
+const cv=$('map'),ctx=cv.getContext('2d'),img=document.createElement('canvas')
+let pads=[],mesh=null,grid,ports=[],outlet=null,mode=0,active=null,result=null,job=null,domain=null,zoom=1,pan=[0,0],transform,drag=null,upper=1,filename='',cursor=null
+const colors=[[23,215,245],[66,122,255],[149,80,214],[245,104,144],[255,179,72]]
+const sourceURL=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}))
+function status(t,w=false){$('status').textContent=t;$('status').className=w?'warn':''}
+function stats(){
+ let a=result
+ $('stats').innerHTML=[['Mixing index',a?.mi,'%'],[titleOf(target())+' at outlet',a&&maxLevel()*a.profile.reduce((s,r)=>s+r[1]*r[2],0)/a.Q,units()],['Residence time',a?.time,'s'],['Peak pressure',a?.peak,'Pa']].map(([s,x,u])=>'<div><small>'+s+'</small><b>'+(a&&x!=null?fmt(x):'—')+' <i>'+u+'</i></b></div>').join('')
+ $('csv').disabled=$('png').disabled=!a
+ $('report').textContent=a?'Total flow '+fmt(a.Q)+' µL/min · Outlet SD '+display(a.sd)+' · '+a.count.toLocaleString()+' cells · Max cell Pe '+fmt(a.pe)+' · Balance error '+a.err.toExponential(2)+' of total flow':'Run the solver to see the outlet concentration profile.'
+ chart()
+}
+function reset(msg='Inputs changed. Run again to update results.'){
+ stopTime();job?.terminate();job=null;result=domain=null;clearFlow();$('run').textContent='Run simulation →';status(msg);stats();texture()
+}
+function setup(c){
+ let d=Math.min(2,devicePixelRatio),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d
+ let k=c.getContext('2d');k.scale(d,d);return [k,w,h]
+}
+function chart(){
+ const [k,W,H]=setup($('chart'))
+ if(!result)return
+ let data=result.profile,y=v=>H-26-v*(H-47),x=i=>43+(W-62)*i/(data.length-1)
+ k.font='11px Segoe UI,Arial';k.fillStyle='#58708c'
+ for(let t of [0,.5,1]){k.fillText(fmt(t*maxLevel()),4,y(t)+4);k.fillStyle='#ebeff7';k.fillRect(42,y(t),W-54,1);k.fillStyle='#58708c'}
+ k.fillText('Outlet samples  ·  1 – '+data.length,43,H-6)
+ k.setLineDash([5,4]);k.strokeStyle='#ff9954';k.beginPath();k.moveTo(43,y(result.mean));k.lineTo(W-18,y(result.mean));k.stroke();k.setLineDash([])
+ k.fillText('Feed average '+display(result.mean),W-185,13)
+ k.beginPath();data.forEach((r,i)=>k.lineTo(x(i),y(r[1])));k.strokeStyle='#2961d9';k.lineWidth=2.4;k.stroke()
+ for(let i=0;i<data.length;i++){k.fillStyle='#2763db';k.beginPath();k.arc(x(i),y(data[i][1]),2.6,0,7);k.fill()}
+}
+function texture(){
+ if(!grid){draw();return}
+ let f=result?$('field').value:'geom',arr=result?.[f],{w,h,mask}=domain||grid
+ img.width=w;img.height=h
+ let k=img.getContext('2d'),im=k.createImageData(w,h)
+ upper=f==='c'?1:0
+ if(arr&&f!=='c')for(let i=0;i<arr.length;i++)if(mask[i])upper=Math.max(upper,arr[i])
+ for(let i=0;i<mask.length;i++)if(mask[i]){
+ let t=arr?Math.max(0,Math.min(4,4*arr[i]/(upper||1))):0,j=Math.min(3,Math.floor(t))
+ for(let b=0;b<3;b++)im.data[4*i+b]=arr?colors[j][b]+(colors[j+1][b]-colors[j][b])*(t-j):[74,163,205][b]
+ im.data[4*i+3]=result?.fresh&&f==="c"?35+220*Math.min(1,Math.max(0,result.fresh[i])):255
+ }
+ k.putImageData(im,0,0)
+ $('low').textContent=arr?'0':'Channel';$('high').textContent=arr?(f==='c'?display(1):fmt(upper)+(f==='p'?' Pa':' mm/s')):''
+ document.querySelector('.ramp').style.display=arr?'block':'none'
+ $('layer').textContent=arr?$('field').selectedOptions[0].text:'Channel geometry'
+ $('probe').textContent=fmt(grid.dx)+' µm / cell';draw()
+}
+function draw(){
+ const [k,W,H]=setup(cv)
+ if(!grid)return
+ const {w,h,dx}=grid
+ let s=Math.min((W-68)/w,(H-64)/h)*zoom,x=(W-w*s)/2+pan[0],y=(H-h*s)/2+pan[1]
+ transform={s,x,y}
+ k.imageSmoothingEnabled=false;k.drawImage(img,x,y,w*s,h*s)
+ function mark(a,title,color){
+ if(!a)return
+ let X=x+a.x/dx*s,Y=y+a.y/dx*s,r=val('radius')/dx*s
+ k.beginPath();k.arc(X,Y,r,0,7);k.strokeStyle=color;k.lineWidth=1.8;k.stroke()
+ if(!title)return
+ let tx=Math.max(21,Math.min(W-21,X+(X>W*.6?1:-1)*(r+23))),ty=Math.max(14,Math.min(H-14,Y))
+ if(X<0||X>W||Y<0||Y>H)return
+ k.fillStyle=color;k.beginPath();k.roundRect(tx-17,ty-10,34,20,6);k.fill()
+ k.fillStyle='#071c37';k.font='bold 11px Segoe UI,Arial';k.textAlign='center';k.fillText(title,tx,ty+4)
+ }
+ ports.forEach((a,i)=>mark(a,'I'+(i+1),fraction(a)>=.5?'#ffbd62':'#77f2ff'))
+ mark(outlet,'OUT','#a9ffd3')
+ if(active!==null&&cursor)mark({...cursor,r:val('radius')},'','#fff')
+ let length=10**Math.floor(Math.log10(90*dx/s))
+ if(length*s/dx<30)length*=3
+ k.fillStyle='#d4e8ff';k.fillRect(14,H-14,length*s/dx,2);k.font='11px Segoe UI';k.textAlign='left';k.fillText(fmt(length)+' µm',14,H-20);paintFlow()
+}
+function renderPorts(){profilePorts()}
+function select(id,scroll=true){
+ active=id;cursor=null
+ document.querySelectorAll('.port button:first-child').forEach((b,i)=>b.classList.toggle('chosen',i===id))
+ $('add').classList.toggle('chosen',id==='add');$('exit').classList.toggle('chosen',id==='out')
+ $('portHelp').textContent=id===null?'Drag to pan · Hover for values · Select a port to move it':'Tap the channel to place '+(id==='out'?'OUT':id==='add'?'a new inlet':'I'+(id+1))+' · Esc cancels'
+ if(scroll&&innerWidth<761)cv.scrollIntoView({block:'center'})
+ draw()
+}
+function point(e){
+ let r=cv.getBoundingClientRect(),{x,y,s}=transform
+ return {x:(e.clientX-r.left-x)*grid.dx/s,y:(e.clientY-r.top-y)*grid.dx/s}
+}
+cv.onpointerdown=e=>{if(grid){cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...pan]}}
+cv.onpointermove=e=>{
+ if(!grid)return
+ let a=point(e),i=Math.floor(a.y/grid.dx)*grid.w+Math.floor(a.x/grid.dx)
+ if(drag){pan=[drag[2]+e.clientX-drag[0],drag[3]+e.clientY-drag[1]];draw();return}
+ if(active!==null){cursor=a;draw()}
+ let f=$('field').value
+ if(result&&domain.mask[i]&&result[f]&&a.x>=0&&a.x<grid.w*grid.dx)$('probe').textContent=f==='c'?display(result.c[i]):fmt(result[f][i])+(f==='p'?' Pa':' mm/s')
+ else $('probe').textContent=fmt(grid.dx)+' µm / cell'
+}
+cv.onpointercancel=()=>drag=null
+cv.onpointerleave=()=>{cursor=null;draw()}
+cv.onpointerup=e=>{
+ if(!drag||!grid)return
+ let dist=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null
+ if(dist>5)return
+ let a=point(e),{w,dx,mask}=grid
+ if(active===null){
+ let near=[...ports,outlet].findIndex(b=>b&&Math.hypot(b.x-a.x,b.y-a.y)<Math.max(b.r,dx*10/transform.s))
+ if(near>=0)select(near===ports.length?'out':near)
+ return
+ }
+ if(a.x<0||a.x>=w*dx||!mask[Math.floor(a.y/dx)*w+Math.floor(a.x/dx)])return status('Tap inside a channel or a terminal pad.',true)
+ let snap=pads.find(b=>Math.hypot(b.x-a.x,b.y-a.y)<b.r*1.15);if(snap)a={x:snap.x,y:snap.y}
+ if(active==='out')outlet={...a,out:true}
+ else if(active==='add')ports.push({...a,q:1,c:ports.length?0:1})
+ else Object.assign(ports[active],a)
+ active=ports.length<2?'add':!outlet?'out':null
+ renderPorts();reset('Port placed. Check flow rates and run the simulation.')
+}
+function fit(){zoom=1;pan=[0,0];draw()}
+function scale(f){let z=Math.min(16,Math.max(1,zoom*f));pan=pan.map(v=>v*z/zoom);zoom=z;draw()}
+$('fit').onclick=fit;$('plus').onclick=()=>scale(1.5);$('minus').onclick=()=>scale(1/1.5)
+$('add').onclick=()=>select('add');$('exit').onclick=()=>select('out')
+$('clear').onclick=()=>{ports=[];outlet=null;active='add';renderPorts();reset('Place the inlets first, then the outlet.')}
+document.onkeydown=e=>{if(e.key==='Escape')select(null)}
+$('field').onchange=texture
+new ResizeObserver(()=>{draw();chart()}).observe(cv)
+function build(fresh=true){
+ $('detect').hidden=true;let old=grid;grid=null;domain=null;result=null
+ if(fresh){ports=[];outlet=null;active='add'}
+ try{
+ if(mesh){
+ let axis=val('plane'),unit=val('unit')
+ $('name').textContent=filename
+ $('dim').textContent=mesh.span.map(n=>fmt(n*unit/1000)).join(' × ')+' mm · '+mesh.a.length/9+' triangles'
+ if(fresh){$('depth').value=fmt(mesh.span[axis]*unit);$('radius').value=fmt(Math.max(...mesh.span)*unit*.021)}
+ if(!($('level').checkValidity()&&val('level')))throw Error('Choose a slice between 1 and 99%.')
+ grid=slice(mesh,axis,val('level')/100,unit,val('res'))
+ }else{
+ grid=example(mode,val('res'));$('name').textContent=mode?'Example · Flow focusing':'Example · Serpentine mixer'
+ $('dim').textContent='10 × 6 mm · Illustrative channel'
+ if(fresh){
+ $('radius').value=500;$('depth').value=60
+ let a=mode?[[0,30],[26,0],[26,60],[100,30]]:[[0,5],[0,21],[100,53]]
+ ports=a.map(([x,y],i)=>({x:x*100+grid.dx,y:y*100+grid.dx,q:1,c:i?0:1}))
+ outlet={...ports.pop(),out:true};active=null
+ }}
+ pads=mesh?findPads(grid):[];$('detect').hidden=pads.length<3;$('detect').textContent='Use '+pads.length+' detected pads ↓';if(fresh&&pads.length>=3)$('radius').value=Math.ceil(Math.max(...pads.map(p=>p.r))*1.17)
+ if(!fresh&&old)for(let a of [...ports,outlet])if(a){a.x+=grid.dx-old.dx;a.y+=grid.dx-old.dx}
+ $('meshOpt').hidden=!mesh;fit();renderPorts();reset(fresh&&mesh?'Select two inlet pads and an outlet in the map.':'Ready to solve.')
+ }catch(e){grid=null;renderPorts();reset();status(e.message,true)}
+}
+$('file').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ e.target.value=''
+ try{
+ if(f.size>24000000)throw Error('STL limit is 24 MB. Simplify the mesh first.')
+ loadMesh(readSTL(await f.arrayBuffer()),f.name)
+ }catch(err){status(err.message+' Previous geometry retained.',true)}
+}
+document.querySelector('.upload').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}}
+function loadMesh(m,name){
+ mesh=m;filename=name;$('unit').value=1000;$('level').value=50;$('plane').value=m.span.indexOf(Math.min(...m.span));$('res').value=1024;build()
+}
+for(let id of ['unit','plane','level'])$(id).onchange=()=>build()
+$('res').onchange=()=>build(false)
+for(let id of ['radius','D','mu','depth'])$(id).oninput=()=>reset()
+function change(m){
+ if(mode!==m){for(let a of ports){delete a.mat;delete a.amount}ports.forEach((a,i)=>a.c=i?0:1);edits={};currentD=''}
+ mode=m;$('pass').classList.toggle('active',!m);$('sol').classList.toggle('active',!!m)
+ $('comp').textContent=m?'Solvent %':'Tracer %'
+ $('modeInfo').textContent=m?'Miscible liquids only. No droplet or precipitation model.':'Passive transport of one tracer in shallow channels.'
+ if(!mesh){build();run()}else{renderPorts();reset()}
+}
+$('pass').onclick=()=>change(0);$('sol').onclick=()=>change(1)
+$('demo').onclick=()=>{mesh=null;$('res').value=512;change(mode)}
+function run(){
+ if(job){reset('Simulation cancelled.');return}
+ try{
+ if(!grid)throw Error('Load a valid geometry first.')
+ for(let el of document.querySelectorAll('input[type=number]'))if(!el.closest('#silkPanel')&&(!el.value||!el.checkValidity())){el.reportValidity();throw Error('Check the numeric inputs.')}
+ if(ports.length<2||!outlet)throw Error('Place at least two inlets and one outlet.')
+ if(!species().length)throw Error('Select at least one component other than water.')
+ if(mode&&species().length>1)throw Error('Use one miscible solvent plus water.')
+ if(!val('D'))throw Error('Provide the component diffusivity in water.')
+ ports.forEach(a=>a.c=fraction(a))
+ select(null,false);reset()
+ let data=boundaries(grid,[...ports,outlet].map(a=>({...a,r:val('radius')})))
+ if(data.mask.reduce((s,a)=>s+a,0)>260000)throw Error('Too many active cells. Use a coarser grid.')
+ let ids=data.ports.at(-1).ids
+ let extent=fn=>{let a=ids.map(fn);return Math.max(...a)-Math.min(...a)}
+ let xx=i=>i%grid.w,yy=i=>Math.floor(i/grid.w)
+ ids.sort(extent(xx)>extent(yy)?(a,b)=>xx(a)-xx(b):(a,b)=>yy(a)-yy(b))
+ let w=job=new Worker(sourceURL);$('run').textContent='Cancel simulation';status('Solving flow and concentration…')
+ function done(){w.terminate();job=null;$('run').textContent='Run simulation →'}
+ w.onerror=()=>{done();reset();status('Worker failed. Reload or reduce resolution.',true)}
+ w.onmessage=e=>{
+ if(ticking===w){stepsPending=false;if(!playing){held=e.data;return}receiveTime(e.data);return}
+ if(w!==job)return
+ if(e.data.first){
+ let {first,...base}=e.data
+ ticking=w;job=null;stepsPending=false;clockTarget=0
+ $('run').textContent='Run simulation →'
+ domain=data;result={...base,c:new Float32Array(data.mask.length),fresh:new Float32Array(data.mask.length),end:Math.ceil(base.time*val('duration')/base.dt)*base.dt}
+ seed();playing=true;$('field').value='c';receiveTime(first);syncFlow()
+ let caution=base.pe>2?' High cell Pe · Check finer grids for artificial mixing.':''
+ if(mode&&ports.some(a=>a.amount>10)&&edits[keyD()]===undefined)caution+=' Dilute D for concentrated feed.'
+ status('Transient · Initial water shown dim · '+fmt(result.end)+' s duration.'+caution,!!caution)
+ return
+ }
+ done()
+ if(e.data.error)return status(e.data.error,true)
+ domain=data;result=e.data;seed();playing=true;syncFlow();$('field').value='c';texture();stats()
+ let warnings=[]
+ if(mode&&ports.some(a=>a.amount>10)&&edits[keyD()]===undefined)warnings.push('Dilute D used for a concentrated feed.')
+ if(result.pe>2)warnings.push('High cell Pe. Compare a finer grid before interpreting mixing.')
+ if(val('depth')>.3*ids.length*grid.dx)warnings.push('Check depth vs. channel width.')
+ status('Solved · '+result.it+' flow iterations · '+result.sweep+' transport sweeps. '+warnings.join(' '),!!warnings.length)
+ }
+ w.postMessage({...data,transient:transient(),initial:mode&&target()==='water'?1:0,depth:val('depth'),mu:val('mu'),D:val('D')})
+ if(innerWidth<761||cv.getBoundingClientRect().bottom<110)cv.parentElement.previousElementSibling.scrollIntoView({block:'start'})
+ }catch(e){status(e.message,true)}
+}
+$('run').onclick=run
+function save(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('csv').onclick=()=>{
+ let {profile,Q,mi,sd,peak,time,pe,err}=result
+ let rows=[['study','time_s','time_step_s'],[transient()?'transient':'steady',result.ts??'',result.dt??''],[],...materialRows(),['mode','flow_uL_min','mixing_percent','outlet_sd','peak_Pa','residence_s','max_cell_Pe','balance_error','depth_um','grid_um','D_m2_s','mu_mPa_s','port_radius_um'],[mode?'solvent':'tracer',Q,mi,sd,peak,time,pe,err,val('depth'),grid.dx,val('D')*1e-10,val('mu'),val('radius')],[],['port','x_from_left_um','y_from_top_um','flow_uL_min','fraction'],...ports.map((a,i)=>['I'+(i+1),a.x-grid.dx,a.y-grid.dx,a.q,a.c]),['OUT',outlet.x-grid.dx,outlet.y-grid.dx,Q,profile.reduce((s,r)=>s+r[1]*r[2],0)/Q],[],['sample','fraction','flow_uL_min'],...profile.map((a,i)=>[i+1,a[1],a[2]]),[],['x_from_left_um','y_from_top_um','fraction','pressure_Pa','speed_mm_s']]
+ if(series.length)rows.splice(rows.length-1,0,['time_s','mixing_percent','feed_arrival_percent','outlet_mean','outlet_sd_physical','balance_error'],...series,[])
+ let chunks=[rows.map(r=>r.join(',')).join('\n')+'\n']
+ for(let i=0;i<domain.mask.length;i++)if(domain.mask[i])chunks.push([(i%grid.w-.5)*grid.dx,(Math.floor(i/grid.w)-.5)*grid.dx,result.c[i],result.p[i],result.speed[i]].join(',')+'\n')
+ save(new Blob([chunks.join('')],{type:'text/csv'}),'QK-mixing.csv')
+}
+$('png').onclick=()=>{
+ let a=document.createElement('canvas');a.width=cv.width;a.height=cv.height+66;let k=a.getContext('2d');k.fillStyle='#081b34';k.fillRect(0,0,a.width,a.height);k.drawImage(cv,0,0);k.drawImage(layer,0,0);k.fillStyle='white';k.font='16px Segoe UI';k.fillText('QK  ·  '+($('field').value==='c'?titleOf(target()):$('layer').textContent)+'   '+$('low').textContent+' – '+$('high').textContent,12,cv.height+24)
+ let grad=k.createLinearGradient(12,0,242,0);colors.forEach((c,i)=>grad.addColorStop(i/4,'rgb('+c.join(',')+')'));k.fillStyle=grad;k.fillRect(12,cv.height+35,230,10);a.toBlob(b=>save(b,'QK-map.png'))
+}
+$('detect').onclick=()=>{
+ let pts=pads.map(({x,y},i)=>({x,y,q:1,c:i?0:1}))
+ outlet={...pts.pop(),out:true};ports=pts;active=null
+ $('radius').value=Math.ceil(Math.max(...pads.map(p=>p.r))*1.17)
+ renderPorts();reset('Suggested ports · Lowest pad is OUT. Verify positions and adjust before solving.')
+}
+const library={
+ water:['Water','H₂O',null,'Carrier'],
+ glucose:['Glucose','C₆H₁₂O₆',6.7,'Sugar'],
+ sucrose:['Sucrose','C₁₂H₂₂O₁₁',5.2,'Sugar'],
+ fluorescein:['Fluorescein','C₂₀H₁₂O₅',5.4,'Dye · estimated D'],
+ urea:['Urea','CH₄N₂O',13.8,'Solute'],
+ kcl:['Potassium chloride','KCl',18.7,'Electrolyte'],
+ glycerol:['Glycerol','C₃H₈O₃',9.4,'Polyol'],
+ ethanol:['Ethanol','C₂H₆O',12.4,'Alcohol'],
+ acetone:['Acetone','C₃H₆O',12.8,'Ketone'],
+ methanol:['Methanol','CH₄O',15,'Alcohol'],
+ custom:['Custom','User input',null,'Measured properties']
+}
+const msource='https://www.cs.montana.edu/webworks/projects/stevesbook/artifacts/tables/Module_004/Table4-1_DiffCoeffH2O.htm',tsource='https://www.pages.mtu.edu/~fmorriso/cm3120/CM3120_HandoutExam3_2021_v2.pdf#page=19'
+const defaultName=()=>mode?'ethanol':'glucose'
+const species=()=>[...new Set(ports.map(a=>a.mat).filter(x=>x&&x!=='water'))]
+const target=()=>$('track').value||defaultName()
+const keyD=()=>target()==='water'?species()[0]||defaultName():target()
+const titleOf=k=>k==='custom'?($('customName').value.replace(/[<>&]/g,'').trim()||'Custom'):library[k][0]
+const units=()=>mode?'% v/v':'mM'
+const maxLevel=()=>mode?100:Math.max(1e-12,...ports.map(a=>a.mat===target()?a.amount:0))
+const display=v=>fmt(maxLevel()*v)+' '+units()
+let edits={},currentD=''
+function fraction(a,k=target()){
+ if(mode&&k==='water')return a.mat==='water'?1:1-a.amount/100
+ return a.mat===k?a.amount/maxLevel():0
+}
+function describe(){
+ let key=keyD(),[name,formula,d,kind]=library[key],manual=edits[key]!==undefined
+ if(currentD!==key){$('D').value=edits[key]??d??'';currentD=key}
+ $('customRow').hidden=!species().includes('custom')
+ $('ref').textContent=key==='custom'?'Use your measured effective D and mixture viscosity.':name+' in water · '+formula+' · '+kind
+ $('refD').textContent=d?'25 °C · Dilute D = '+d+' × 10⁻¹⁰ m²/s'+(manual?' · Edited':''):'No reference value'
+ $('sourceD').hidden=!d;$('sourceD').href=['ethanol','acetone','kcl'].includes(key)?tsource:msource
+ $('restoreD').disabled=!manual||!d
+ $('modeInfo').textContent=mode?'One miscible solvent + water. D is a dilute reference. Replace D and viscosity for concentrated feeds. No emulsion or particle model.':'Independent dilute solutes in water. The map and mixing index describe the selected solute only.'
+ $('comp').textContent=units()
+}
+function summaryMix(){
+ const outletBox=$('mixture');outletBox.replaceChildren()
+ let Q=ports.reduce((s,a)=>s+a.q,0),valid=Q>0&&ports.every(a=>a.q>0&&a.amount>=0&&(!mode||a.amount<=100))
+ let keys=species()
+ if(mode&&keys.length>1){outletBox.textContent='Choose one solvent paired with water. Multiple organic solvents need a multicomponent model.';return}
+ if(!keys.length||!valid||!outlet){outletBox.textContent='Set inlet fluids, flows and an outlet.';return}
+ for(let k of mode?[...keys,'water']:keys){
+ let value=ports.reduce((s,a)=>s+a.q*(k==='water'?100-a.amount:a.mat===k?a.amount:0),0)/Q
+ let line=document.createElement('div'),b=document.createElement('b'),v=document.createElement('span')
+ b.textContent=titleOf(k);v.textContent=fmt(value)+' '+units();line.append(b,v);outletBox.append(line)
+ }
+}
+function choices(){
+ let old=target(),keys=species()
+ if(mode&&keys.length)keys.push('water')
+ $('track').replaceChildren(...keys.map(k=>new Option(titleOf(k),k)))
+ $('track').disabled=!keys.length
+ if(keys.includes(old))$('track').value=old
+ describe();summaryMix()
+}
+function profilePorts(){
+ $('ports').replaceChildren()
+ ports.forEach((a,i)=>{
+ if(!a.mat){a.mat=a.c?defaultName():'water';a.amount=a.c*(mode?100:1)}
+ let box=document.createElement('div');box.className='feed'
+ box.innerHTML='<div class="port"><button>I'+(i+1)+'</button><input type="number" aria-label="Flow '+(i+1)+'" min="0.000001" max="1000000" step="any"><input type="number" aria-label="Concentration '+(i+1)+'" min="0" max="'+(mode?100:100000)+'" step="any"><button aria-label="Remove inlet '+(i+1)+'">×</button></div><select aria-label="Inlet '+(i+1)+' material"></select><small></small>'
+ const [line,s,desc]=box.children,[pick,q,c,remove]=line.children
+ let allowed=mode?['water','ethanol','acetone','methanol','glycerol','custom']:Object.keys(library)
+ for(let k of allowed)s.add(new Option(k==='water'?(mode?'Water · non-solvent':'Water · blank'):library[k][0]+(k==='custom'?'':mode?'':' in water'),k))
+ s.value=a.mat;q.value=a.q;c.value=a.amount;c.disabled=a.mat==='water'
+ let [name,chem,d,type]=library[a.mat]
+ desc.textContent=chem+(d?' · D = '+d+' × 10⁻¹⁰ m²/s in water':a.mat==='water'?' · Carrier at 25 °C':' · Enter D below')
+ s.onchange=()=>{
+ let prev=a.mat;a.mat=s.value;a.amount=a.mat==='water'?0:prev==='water'?(mode?100:1):a.amount
+ if(a.mat==='custom'&&prev!=='custom'){delete edits.custom;currentD=''}
+ renderPorts();if(a.mat!=='water')$('track').value=a.mat
+ describe();reset('Material changed. Verify properties, then run.')
+ }
+ pick.onclick=()=>select(i)
+ q.oninput=c.oninput=()=>{a.q=+q.value;a.amount=+c.value;summaryMix();reset()}
+ remove.onclick=()=>{ports.splice(i,1);active=null;renderPorts();reset()}
+ $('ports').append(box)
+ })
+ $('exit').textContent=outlet?'Move outlet':'Place outlet'
+ choices();select(active,false)
+}
+$('track').onchange=()=>{describe();reset();if(outlet&&ports.length>1&&val('D')>0)run()}
+$('D').oninput=()=>{edits[keyD()]=$('D').value;describe();reset()}
+$('restoreD').onclick=()=>{delete edits[keyD()];currentD='';describe();reset()}
+$('restoreMu').onclick=()=>{$('mu').value=.8903;reset()}
+$('customName').oninput=()=>{choices();reset()}
+function csvSafe(t){return '"'+String(t).replace(/^[\s=+@-]+/,'').replaceAll('"','""')+'"'}
+function materialRows(){
+ return [['outlet_component','unit','map_full_scale','reference_C','D_input'],[csvSafe(titleOf(target())),units(),maxLevel(),keyD()==='custom'||edits[keyD()]!==undefined?'':'25',edits[keyD()]!==undefined?'manual':'dilute reference'],[],['inlet','material','amount','unit','flow_uL_min'],...ports.map((a,i)=>['I'+(i+1),csvSafe(titleOf(a.mat)),a.amount,units(),a.q]),[],['outlet_mass_balance','amount','unit'],...Array.from($('mixture').children,l=>[csvSafe(l.firstChild.textContent),parseFloat(l.lastChild.textContent),units()]),[]]
+}
+
+
+// Steady flow pathlines. Linear reconstruction between opposing face fluxes.
+// Within a cell each component obeys x' = u0 + (u1-u0) x, in grid units.
+function makePaths(grid,result,depth,mu){
+ const {w,h,dx,mask,ports,tag}=grid,p=result.p,dirs=[-1,-w,1,w]
+ const factor=(depth/dx)**2/(12*mu*.001),paths=[],limit=4*(w+h)
+ const advance=(x,u,g,t)=>x+u*(Math.abs(g*t)<1e-7?t:Math.expm1(g*t)/g)
+ function exitTime(x,u,g){
+ if(Math.abs(u)<1e-11)return Infinity
+ const distance=u>0?1-x:-x
+ if((u+g*distance)*u<=0)return Infinity
+ return Math.abs(g*distance/u)<1e-7?distance/u:Math.log1p(g*distance/u)/g
+ }
+ const edge=new Map()
+ ports.forEach((a,j)=>a.ids.forEach(i=>{
+ let d=dirs.findIndex(v=>tag[i+v]===j+1)
+ edge.set(i,[d,a.out?2*p[i]*factor:-a.q*1e9/(60*depth*dx*dx*a.ids.length)])
+ }))
+ function flux(i,d){
+ let j=i+dirs[d]
+ if(mask[j])return (p[i]-p[j])*factor
+ let bc=edge.get(i)
+ return bc&&bc[0]===d?bc[1]:0
+ }
+ const cap=x=>Math.min(1-1e-8,Math.max(1e-8,x))
+ for(const a of ports.filter(a=>!a.out)){
+ let n=Math.min(52,Math.max(14,Math.round(60*a.q/result.Q)))
+ for(let sample=0;sample<n;sample++){
+ let i=a.ids[Math.floor((sample+.5)*a.ids.length/n)],side=edge.get(i)[0],f=.13+.74*((sample*.618034)%1)
+ let x=side===0?0:side===2?1:f,y=side===1?0:side===3?1:f,t=0,pts=[]
+ for(let step=0;step<limit&&mask[i];step++){
+ let l=-flux(i,0),b=-flux(i,1),gx=flux(i,2)-l,gy=flux(i,3)-b
+ let u=l+gx*x,v=b+gy*y,tx=exitTime(x,u,gx),ty=exitTime(y,v,gy),dt=Math.min(tx,ty)
+ if(!Number.isFinite(dt)||dt<0||dt>100*result.time)break
+ let X=i%w,Y=Math.floor(i/w)
+ pts.push([t,X+x,Y+y])
+ if(Math.max(Math.abs(gx),Math.abs(gy))*dt>.08)pts.push([t+dt/2,X+advance(x,u,gx,dt/2),Y+advance(y,v,gy,dt/2)])
+ t+=dt
+ let next=tx<ty?(u>0?2:0):(v>0?3:1)
+ x=tx<ty?(u>0?1:0):cap(advance(x,u,gx,dt))
+ y=tx<ty?cap(advance(y,v,gy,dt)):(v>0?1:0)
+ if(!mask[i+dirs[next]]){
+ pts.push([t,X+x,Y+y])
+ if(t>0&&edge.get(i)?.[1]>0)paths.push({pts,t,q:a.q/n})
+ break
+ }
+ i+=dirs[next]
+ if(tx<ty)x=1-x;else y=1-y
+ }
+ }}
+ return paths
+}
+const layer=$('motion'),pen=layer.getContext('2d')
+let paths=[],beads=[],playing=true,elapsed=0,frame=0,lastFrame=0,onScreen=true
+function seed(){
+ paths=makePaths(domain,result,val('depth'),val('mu'))
+ let weights=[],total=0
+ for(let a of paths){total+=a.t*a.q;weights.push(total)}
+ beads=[]
+ if(!paths.length)return
+ let n=Math.max(65,Math.min(225,Math.round(cv.clientWidth*.23)))
+ for(let i=0;i<n;i++){
+ let path=paths[weights.findIndex(u=>u>total*(i+.5)/n)]
+ beads.push({path,phase:path.t*((.173+i*.61803398875)%1)})
+ }
+}
+function positionAt(path,t){
+ let a=path.pts,lo=0,hi=a.length-1
+ while(hi-lo>1){let m=(lo+hi)>>1;if(a[m][0]<=t)lo=m;else hi=m}
+ let [t0,x,y]=a[lo],[t1,X,Y]=a[hi],u=(t-t0)/(t1-t0||1)
+ return [x+(X-x)*u,y+(Y-y)*u]
+}
+function paintFlow(){
+ let W=cv.clientWidth,H=cv.clientHeight
+ if(layer.width!==cv.width||layer.height!==cv.height){layer.width=cv.width;layer.height=cv.height}
+ if(!W||!H)return
+ pen.setTransform(cv.width/W,0,0,cv.height/H,0,0);pen.clearRect(0,0,W,H)
+ if(!result||!transform){$('timer').textContent=result?'No complete paths':'Waiting for flow';return}
+ let {s,x,y}=transform,rate=val('rate')
+ $('timer').textContent=fmt(result.Q)+' µL/min · '+fmt(elapsed)+' s'
+ if(!rate||!$('dots').checked)return
+ pen.lineCap='round'
+ const size=Math.min(2.3,Math.max(1,s*1.25))
+ for(let {path,phase} of beads){
+ let t=(phase+elapsed)%path.t;if(result.fresh&&t>elapsed)continue;let [bx,by]=positionAt(path,t),[ax,ay]=positionAt(path,Math.max(0,t-Math.min(.055*rate,.008*path.t)))
+ let X=x+bx*s,Y=y+by*s
+ if(X<0||Y<0||X>W||Y>H)continue
+ pen.beginPath();pen.moveTo(x+ax*s,y+ay*s);pen.lineTo(X,Y);pen.strokeStyle='#10284950';pen.lineWidth=size*1.9;pen.stroke()
+ pen.strokeStyle='#ffffffaa';pen.lineWidth=size;pen.stroke()
+ pen.beginPath();pen.arc(X,Y,size,0,Math.PI*2);pen.fillStyle='#ffffff';pen.fill()
+ }
+}
+function animateFlow(now){
+ if(!lastFrame)lastFrame=now
+ if(now-lastFrame>=25){let inc=(now-lastFrame)*val('rate')/1000;lastFrame=now;if(result?.fresh){clockTarget=Math.min(result.end,elapsed+Math.max(result.dt,result.time/25),clockTarget+inc);requestTime()}else{elapsed+=inc;paintFlow()}}
+ frame=requestAnimationFrame(animateFlow)
+}
+function syncFlow(){
+ cancelAnimationFrame(frame);lastFrame=0
+ $('pause').textContent=finished?'Replay':playing?'Ⅱ Pause':'▶ Play'
+ $('pause').disabled=!result||(!result.fresh&&!beads.length)
+ paintFlow()
+ if(playing&&(onScreen||result?.fresh)&&!document.hidden&&(result?.fresh||beads.length)&&val('rate'))frame=requestAnimationFrame(animateFlow)
+}
+function clearFlow(){paths=[];beads=[];elapsed=0;syncFlow()}
+$('pause').onclick=()=>{if(finished){run();return}playing=!playing;if(playing&&held){let packet=held;held=null;receiveTime(packet)}syncFlow()}
+$('rate').onchange=syncFlow
+new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;syncFlow()}).observe(cv)
+document.addEventListener('visibilitychange',syncFlow)
+
+
+let held=null,ticking=null,stepsPending=false,clockTarget=0,series=[],finished=false,lastPlot=-1
+function transient(){return $('study').value==='transient'}
+function stopTime(){
+ held=null;ticking?.terminate();ticking=null;stepsPending=false;series=[];finished=false;lastPlot=-1;clockTarget=0
+ $('history').hidden=true;$('progress').value=0;$('arrival').textContent='';$('progressLine').hidden=true
+}
+function plotHistory(){
+ if(!series.length)return
+ const [k,W,H]=setup($('trend')),end=result.end
+ const x=t=>42+(W-61)*t/end,y=m=>H-26-(H-43)*m/100
+ k.fillStyle='#58708c';k.font='12px Segoe UI'
+ for(let m of [0,50,100]){k.fillText(m+'%',2,y(m)+3);k.fillStyle='#e5ecf7';k.fillRect(42,y(m),W-60,1);k.fillStyle='#58708c'}
+ for(let i=0;i<=4;i++){k.textAlign=i===4?'right':i?'center':'left';k.fillText(fmt(end*i/4)+' s',x(end*i/4),H-6)}
+ for(let j of [2,1]){
+ k.strokeStyle=j===2?'#09877d':'#315aed';k.lineWidth=2.5;k.beginPath()
+ for(let r of series)if(r[j]!==null)k.lineTo(x(r[0]),y(r[j]))
+ k.stroke()
+ }
+}
+function receiveTime(packet){
+ const r=result
+ if(packet.error){reset();status(packet.error,true);return}
+ if(!r?.idx)return
+ const {values,...update}=packet
+ Object.assign(r,update)
+ for(let k=0;k<r.idx.length;k++){let i=r.idx[k];r.c[i]=values[2*k];r.fresh[i]=values[2*k+1]}
+ elapsed=r.ts
+ series.push([elapsed,r.mi,100*r.arrival,r.profile.reduce((s,a)=>s+a[1]*a[2],0)/r.Q*maxLevel(),r.sd*maxLevel(),r.err])
+ $('history').hidden=false;$('progressLine').hidden=false
+ $('progress').value=elapsed/r.end
+ $('arrival').textContent=(r.mi===null?'Waiting for feed at outlet':'Feed at outlet '+fmt(100*r.arrival)+'%')+' · Δt '+fmt(r.dt)+' s · '+r.steps.toLocaleString()+' steps'
+ if(elapsed>=r.end-r.dt*.1){
+ finished=true;playing=false;held=null;ticking?.terminate();ticking=null;syncFlow()
+ $('arrival').textContent='Complete · '+$('arrival').textContent
+ }
+ texture();stats();plotHistory()
+}
+function requestTime(){
+ if(!ticking||stepsPending||!playing||!result?.dt||finished)return
+ let need=Math.floor((clockTarget-elapsed)/result.dt)
+ if(need<1)return
+ let limit=Math.max(1,Math.floor(3400000/result.count))
+ let batch=Math.min(need,limit,Math.round((result.end-elapsed)/result.dt))
+ if(batch<1)return
+ stepsPending=true;ticking.postMessage({steps:batch})
+}
+$('study').onchange=()=>{reset('Study changed. Press Run to start.');$('durationLabel').hidden=!transient()}
+$('duration').onchange=()=>reset('Duration changed. Run to restart.')
+$('dots').onchange=paintFlow
+$('restart').onclick=()=>{if(job)reset();run()}
+new ResizeObserver(plotHistory).observe($('trend').parentElement)
+function silkScreen(){
+ const get=id=>Number($(id).value),sf=get('sfFlow'),oil=get('oilFlow'),ratio=sf/oil
+ const flowPct=100*sf/(sf+oil),w=get('sfWidth')*1e-6,h=get('sfDepth')*1e-6,dh=2*w*h/(w+h)
+ const re=(q,rho,mu)=>q>0&&rho>0&&mu>0&&w>0&&h>0?rho*(q*1e-9/3600/(w*h))*dh/(mu*.001):null
+ const low=re(sf,get('sfRho'),get('sfMuMax')),high=re(sf,get('sfRho'),get('sfMuMin')),reoil=re(oil,get('oilRho'),get('oilMu'))
+ $('silkSummary').innerHTML='<b>Phase-flow screen</b><br>Q<sub>silk</sub>/Q<sub>oil</sub> = '+fmt(ratio)+' · silk share of total flow = '+fmt(flowPct)+'%<br>Silk Re estimate: '+(low===null?'add measured density':fmt(low)+'–'+fmt(high))+' · Oil Re estimate: '+(reoil===null?'add measured density and viscosity':fmt(reoil))
+ let note='Paper-derived setup: 3% w/v aqueous silk fibroin, heavy mineral oil + 6% Span-80; 9.3 M LiBr is a dissolution-stock value and is expected to be removed during dialysis. Preparation temperatures are separate from this flow temperature ('+fmt(get('sfTemp'))+' °C); they are not used by this screen.'
+ if(ratio<.1||ratio>.5)note+=' Current flow ratio is outside the paper’s tested 0.1–0.5 range.'
+ if($('oilType').value==='olive')note+=' Olive oil + 3% Span-80 is an exploratory variant; the paper’s mineral-oil profile cannot be transferred to it without measured properties and validation.'
+ $('silkNote').textContent=note
+}
+$('silkTab').onclick=()=>{document.body.classList.add('silk-only');$('silkPanel').hidden=false;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.id==='silkTab'));silkScreen()}
+$('backToSolver').onclick=()=>{document.body.classList.remove('silk-only');$('silkPanel').hidden=true;$('pass').classList.add('active');$('sol').classList.remove('active');$('silkTab').classList.remove('active')}
+for(const id of ['sfConc','sfLiBr','sfLiBrRho','sfTemp','sfMuMin','sfMuMax','sfRho','oilSpan','oilRho','oilMu','sfFlow','oilFlow','sfWidth','sfDepth'])$(id).oninput=silkScreen
+$('oilType').onchange=()=>{if($('oilType').value==='mineral'){$('oilSpan').value=6;$('oilRho').value=872}else if($('oilType').value==='olive'){$('oilSpan').value=3;$('oilRho').value=''}else{$('oilSpan').value='';$('oilRho').value=''}silkScreen()}
+loadMesh(readSTL(Uint8Array.from(atob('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'),c=>c.charCodeAt(0)).buffer),'OnlyChannel.stl · Private copy')
+$('silkTab').click();silkAssume()
+let silkRAF=0,silkPlaying=false,silkClock=0,silkLast=0,silkDrops=[],silkHistory=[]
+const silkCanvas=$('silkViz'),silkCtx=silkCanvas.getContext('2d'),silkTrend=$('silkTrend'),silkTrendCtx=silkTrend.getContext('2d')
+function silkResize(c,ctx){let d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=Math.max(1,w*d);c.height=Math.max(1,h*d);ctx.setTransform(d,0,0,d,0,0);return [w,h]}
+function silkEstimate(){let qS=Math.max(.01,Number($('sfFlow').value)||100),qO=Math.max(.01,Number($('oilFlow').value)||500),r=qS/qO;return {r,share:qS/(qS+qO),speed:Math.min(2.6,Math.max(.35,Math.sqrt((qS+qO)/600))),radius:Math.max(8,Math.min(24,13+9*r)),spacing:Math.max(42,Math.min(115,50+36/(r+.25)))}}
+function silkDraw(){
+ if(!silkCanvas?.isConnected)return
+ const [w,h]=silkResize(silkCanvas,silkCtx),k=silkCtx,cx=w*.31,cy=h*.57,ch=Math.min(84,h*.27),x0=w*.07,x1=w*.93,top=cy-ch/2
+ k.clearRect(0,0,w,h);k.fillStyle='#081b34';k.fillRect(0,0,w,h)
+ k.strokeStyle='rgba(155,198,238,.12)';k.lineWidth=1;for(let x=18;x<w;x+=24)for(let y=18;y<h;y+=24){k.beginPath();k.arc(x,y,1,0,Math.PI*2);k.stroke()}
+ k.lineCap='round';k.strokeStyle='#2b6fc8';k.lineWidth=ch;k.beginPath();k.moveTo(x0,cy);k.lineTo(x1,cy);k.stroke()
+ k.strokeStyle='#1c547f';k.lineWidth=ch*.96;k.beginPath();k.moveTo(cx,Math.max(28,h*.08));k.lineTo(cx,cy);k.stroke()
+ k.fillStyle='rgba(59,134,219,.28)';k.fillRect(cx+ch*.25,top,w*.60,ch)
+ k.fillStyle='rgba(37,211,203,.28)';k.fillRect(cx-ch*.28,Math.max(28,h*.08),ch*.56,cy-Math.max(28,h*.08))
+ k.font='600 12px Segoe UI,Arial';k.fillStyle='#b7d7f6';k.fillText('OIL + SPAN 80',x0,top-12);k.fillStyle='#a4fff0';k.fillText('SILK FEED',cx+12,Math.max(20,h*.08)+10);k.fillStyle='#b7d7f6';k.fillText('OUTLET',x1-52,top-12)
+ const arrow=(x,y,dx,dy,col)=>{k.strokeStyle=col;k.fillStyle=col;k.lineWidth=2;k.beginPath();k.moveTo(x,y);k.lineTo(x+dx,y+dy);k.stroke();let a=Math.atan2(dy,dx);k.beginPath();k.moveTo(x+dx,y+dy);k.lineTo(x+dx-8*Math.cos(a-.55),y+dy-8*Math.sin(a-.55));k.lineTo(x+dx-8*Math.cos(a+.55),y+dy-8*Math.sin(a+.55));k.closePath();k.fill()}
+ arrow(x0+14,cy,ch*.42,0,'#b9d9ff');arrow(cx,Math.max(28,h*.08)+16,0,Math.max(18,cy-Math.max(28,h*.08)-30),'#83f5e7');arrow(x1-42,cy,26,0,'#b9d9ff')
+ let e=silkEstimate(),R=e.radius,sp=e.spacing
+ for(let x=x0+25;x<cx-10;x+=24){let phase=(silkClock*e.speed*19+x*1.7)%24;k.fillStyle='rgba(192,224,255,.62)';k.beginPath();k.arc(x-phase,cy+Math.sin(x*.06)*ch*.22,2.1,0,Math.PI*2);k.fill()}
+ for(let d of silkDrops){let x=cx+14+d.x;if(x>cx+5&&x<x1-12){let ry=R*.56,rx=R*(.86+.18*Math.sin(d.seed));k.fillStyle='rgba(59,245,220,.2)';k.beginPath();k.ellipse(x,cy,rx+4,ry+4,0,0,Math.PI*2);k.fill();k.fillStyle='#35d9c8';k.strokeStyle='#a5fff4';k.lineWidth=1.4;k.beginPath();k.ellipse(x,cy,rx,ry,0,0,Math.PI*2);k.fill();k.stroke();k.fillStyle='rgba(255,255,255,.42)';k.beginPath();k.arc(x-rx*.25,cy-ry*.28,Math.max(2,rx*.14),0,Math.PI*2);k.fill()}}
+ k.fillStyle='#c5d6eb';k.font='12px Segoe UI,Arial';k.fillText('Animated phase view · schematic, not to scale',16,h-14)
+}
+function silkPlot(){const [w,h]=silkResize(silkTrend,silkTrendCtx),k=silkTrendCtx;k.clearRect(0,0,w,h);k.fillStyle='#62758e';k.font='11px Segoe UI,Arial';for(let v of [0,50,100]){let y=h-24-v/100*(h-40);k.fillText(v+'%',4,y+4);k.strokeStyle='#e8eef7';k.beginPath();k.moveTo(38,y);k.lineTo(w-8,y);k.stroke()}if(silkHistory.length<2)return;let maxT=Math.max(1,silkClock),px=t=>40+(w-50)*t/maxT,py=v=>h-24-v/100*(h-40);k.strokeStyle='#168f93';k.lineWidth=2.5;k.beginPath();silkHistory.forEach((p,i)=>i?k.lineTo(px(p[0]),py(p[1])):k.moveTo(px(p[0]),py(p[1])));k.stroke()}
+function silkFrame(now){if(!silkPlaying)return;let dt=Math.min(.05,(now-silkLast)/1000||0);silkLast=now;silkClock+=dt;let e=silkEstimate(),w=silkCanvas.clientWidth
+ for(let d of silkDrops)d.x+=dt*(78*e.speed);silkDrops=silkDrops.filter(d=>d.x<w*.66)
+ if(!silkDrops.length||silkDrops[silkDrops.length-1].x>e.spacing){silkDrops.push({x:0,seed:Math.random()*6.28})}
+ let outlet=silkDrops.filter(d=>d.x>w*.48),windowSize=8,coverage=Math.min(1,outlet.length/windowSize),balance=Math.exp(-Math.abs(Math.log(Math.max(.025,e.r)/.2))*.13),index=100*coverage*balance
+ $('silkIndex').textContent=Math.round(index)+'%';$('silkFraction').textContent=(100*e.share).toFixed(1)+'%';if(!silkHistory.length||silkClock-silkHistory[silkHistory.length-1][0]>.15){silkHistory.push([silkClock,index]);if(silkHistory.length>500)silkHistory.shift();silkPlot()}
+ silkDraw();silkRAF=requestAnimationFrame(silkFrame)
+}
+function silkStart(){if(silkPlaying){silkPlaying=false;cancelAnimationFrame(silkRAF);$('silkRun').textContent='Resume visualization';return}silkPlaying=true;silkLast=performance.now();$('silkRun').textContent='Pause';silkRAF=requestAnimationFrame(silkFrame)}
+function silkReset(){silkPlaying=false;cancelAnimationFrame(silkRAF);silkClock=0;silkDrops=[];silkHistory=[];$('silkRun').textContent='Run visualization';$('silkIndex').textContent='—';$('silkFraction').textContent='—';silkDraw();silkPlot()}
+$('silkRun').onclick=silkStart;$('silkReset').onclick=silkReset
+for(const id of ['sfFlow','oilFlow'])$(id).addEventListener('input',()=>{if(!silkPlaying){silkReset();silkDraw()}})
+new ResizeObserver(()=>{silkDraw();silkPlot()}).observe(silkCanvas)
+silkDraw();silkPlot()
+// Lattice-Boltzmann screening flow on the uploaded 2D STL slice. Walls use halfway bounce-back.
+let silkLBM=null,silkImage=document.createElement('canvas')
+const lbCx=[0,1,0,-1,0,1,-1,-1,1],lbCy=[0,0,1,0,-1,1,1,-1,-1],lbOpp=[0,3,4,1,2,7,8,5,6],lbWt=[4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36]
+function lbEq(q,r,u,v){let eu=lbCx[q]*u+lbCy[q]*v,uu=u*u+v*v;return lbWt[q]*r*(1+3*eu+4.5*eu*eu-1.5*uu)}
+function lbPorts(scale,w,h,mask){
+ let ps=pads.slice().sort((a,b)=>a.y-b.y).slice(0,3);if(ps.length<3)throw Error('STL slice needs three detected terminal pads. Change slice plane or resolution.')
+ let all=[];for(const p of ps){let x=p.x/grid.dx*scale,y=p.y/grid.dx*scale,r=Math.max(2,p.r/grid.dx*scale),ids=[];for(let yy=Math.max(1,Math.floor(y-r));yy<Math.min(h-1,y+r);yy++)for(let xx=Math.max(1,Math.floor(x-r));xx<Math.min(w-1,x+r);xx++){let i=yy*w+xx;if(mask[i]&&(xx-x)**2+(yy-y)**2<=r*r)ids.push(i)}all.push({x,y,r,ids})}return all
+}
+function makeSilkLBM(){
+ if(!mesh||!grid)throw Error('Open the STL first.')
+ let sc=Math.min(1,145/Math.max(grid.w,grid.h),Math.sqrt(18000/(grid.w*grid.h))),w=Math.max(8,Math.round(grid.w*sc)),h=Math.max(8,Math.round(grid.h*sc)),N=w*h,mask=new Uint8Array(N)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)mask[y*w+x]=grid.mask[Math.min(grid.h-1,Math.floor(y/sc))*grid.w+Math.min(grid.w-1,Math.floor(x/sc))]
+ let pp=lbPorts(sc,w,h,mask),ins=pp.slice(0,2),out=pp[2],silk=ins[Number($('silkInlet').value)||0],oil=ins[1-(Number($('silkInlet').value)||0)]
+ let sx=0,sy=0,n=0;for(let i=0;i<N;i++)if(mask[i]){sx+=i%w;sy+=Math.floor(i/w);n++}sx/=n;sy/=n
+ let orient=p=>{let dx=sx-p.x,dy=sy-p.y,L=Math.hypot(dx,dy)||1;return [dx/L,dy/L]}
+ const qS=Number($('sfFlow').value)||100,qO=Number($('oilFlow').value)||500,qTot=qS+qO
+ let dirsIn=[{...silk,q:qS,v:orient(silk),type:'silk'},{...oil,q:qO,v:orient(oil),type:'oil'}]
+ let rhoS=Number($('sfRho').value)||1000,rhoO=Number($('oilRho').value)||872,muS=(Number($('sfMuMin').value)||16)*.001,muO=(Number($('oilMu').value)||80)*.001,nuEff=(qS/qTot)*muS/rhoS+(qO/qTot)*muO/rhoO,tau=Math.max(.62,Math.min(1.12,.78+.06*Math.log10(Math.max(.05,nuEff/16e-6))))
+ let f=Array.from({length:9},()=>new Float32Array(N)),g=Array.from({length:9},()=>new Float32Array(N)),rho=new Float32Array(N),ux=new Float32Array(N),uy=new Float32Array(N),post=Array.from({length:9},()=>new Float32Array(N)),phase=new Float32Array(N),nextPhase=new Float32Array(N),inletType=new Int8Array(N),inletU=new Float32Array(N),inletV=new Float32Array(N),outMask=new Uint8Array(N),outInner=new Int32Array(N)
+ for(let i=0;i<N;i++)if(mask[i])for(let k=0;k<9;k++)f[k][i]=lbEq(k,1,0,0)
+ for(const p of dirsIn){let speed=.035*p.q/qTot*Math.min(2.5,qTot/600),[dx,dy]=p.v;for(let i of p.ids){inletType[i]=p.type==='silk'?1:2;inletU[i]=dx*speed;inletV[i]=dy*speed}}
+ for(let i of out.ids)outMask[i]=1
+ for(let i of out.ids){let best=-1,bestd=1e9;for(let j of [i-1,i+1,i-w,i+w])if(j>=0&&j<N&&mask[j]&&!outMask[j]){let d=(j%w-sx)**2+(Math.floor(j/w)-sy)**2;if(d<bestd){bestd=d;best=j}}outInner[i]=best<0?i:best}
+ return {w,h,N,mask,pp,silk,oil,out,f,g,rho,ux,uy,post,phase,nextPhase,inletType,inletU,inletV,outMask,outInner,step:0,tau,omega:1/tau,qS,qO}
+}
+function advanceSilkLBM(s,steps=4){
+ const {w,h,N,mask,pp,f,g,rho,ux,uy,post,phase,nextPhase,inletType,inletU,inletV,outMask,outInner}=s,omega=s.omega,duty=s.qS/(s.qS+s.qO),period=32
+ for(let z=0;z<steps;z++,s.step++){
+  for(let i=0;i<N;i++)if(mask[i]){let r=0,mx=0,my=0;for(let k=0;k<9;k++){let a=f[k][i];r+=a;mx+=a*lbCx[k];my+=a*lbCy[k]}if(r<1e-8)r=1;let u=mx/r,v=my/r;if(inletType[i]){u=inletU[i];v=inletV[i]}rho[i]=r;ux[i]=u;uy[i]=v;let uu=u*u+v*v;for(let k=0;k<9;k++){let eu=lbCx[k]*u+lbCy[k]*v,eq=lbWt[k]*r*(1+3*eu+4.5*eu*eu-1.5*uu);post[k][i]=f[k][i]-omega*(f[k][i]-eq)}}
+  for(let k=0;k<9;k++)g[k].fill(0)
+  for(let i=0;i<N;i++)if(mask[i]){let x=i%w,y=Math.floor(i/w);for(let k=0;k<9;k++){let xx=x+lbCx[k],yy=y+lbCy[k],j=yy*w+xx;if(xx>0&&xx<w-1&&yy>0&&yy<h-1&&mask[j])g[k][j]=post[k][i];else g[lbOpp[k]][i]+=post[k][i]}}
+  for(let p of pp.slice(0,2))for(let i of p.ids)for(let k=0;k<9;k++)g[k][i]=lbEq(k,1,inletU[i],inletV[i])
+  for(let i=0;i<N;i++)if(outMask[i]){let j=outInner[i];if(j!==i)for(let k=0;k<9;k++)g[k][i]=g[k][j]}
+  let tmp=f;f=g;g=tmp
+  const on=(s.step%period)/period<duty
+  for(let i=0;i<N;i++)if(mask[i]){if(inletType[i]===1){nextPhase[i]=on?1:0;continue}if(inletType[i]===2){nextPhase[i]=0;continue}let x=i%w,y=Math.floor(i/w),bx=x-ux[i],by=y-uy[i],x0=Math.floor(bx),y0=Math.floor(by),tx=bx-x0,ty=by-y0,sum=0,wt=0;for(let dy=0;dy<=1;dy++)for(let dx=0;dx<=1;dx++){let xx=x0+dx,yy=y0+dy,j=yy*w+xx,ww=(dx?tx:1-tx)*(dy?ty:1-ty);if(xx>0&&xx<w-1&&yy>0&&yy<h-1&&mask[j]){sum+=phase[j]*ww;wt+=ww}}nextPhase[i]=wt?sum/wt:phase[i]}
+  phase.set(nextPhase)
+ }
+ let samples=pp[2].ids.map(i=>phase[i]),mean=samples.reduce((a,b)=>a+b,0)/(samples.length||1),sd=Math.sqrt(samples.reduce((a,b)=>a+(b-mean)**2,0)/(samples.length||1)),ref=Math.sqrt(Math.max(1e-6,mean*(1-mean))),mi=mean<.01?null:100*Math.max(0,1-sd/ref)
+ return {mi,mean}
+}
+function drawSilkLBM(){
+ if(!silkLBM){silkDraw();return}let s=silkLBM,[W,H]=silkResize(silkCanvas,silkCtx),k=silkCtx,w=s.w,h=s.h,scale=Math.min((W-32)/w,(H-40)/h),ox=(W-w*scale)/2,oy=(H-h*scale)/2;silkImage.width=w;silkImage.height=h;let ik=silkImage.getContext('2d'),im=ik.createImageData(w,h)
+ for(let i=0;i<w*h;i++)if(s.mask[i]){let a=Math.max(0,Math.min(1,s.phase[i])),o=4*i;im.data[o]=Math.round(34+20*a);im.data[o+1]=Math.round(88+146*a);im.data[o+2]=Math.round(138+68*a);im.data[o+3]=255}
+ ik.putImageData(im,0,0);k.fillStyle='#081b34';k.fillRect(0,0,W,H);k.imageSmoothingEnabled=false;k.drawImage(silkImage,ox,oy,w*scale,h*scale)
+ const mark=(p,label,color)=>{let x=ox+p.x*scale,y=oy+p.y*scale;k.beginPath();k.arc(x,y,Math.max(4,p.r*scale),0,Math.PI*2);k.strokeStyle=color;k.lineWidth=2;k.stroke();k.fillStyle=color;k.font='600 11px Segoe UI';k.fillText(label,x+5,y-5)}
+ mark(s.silk,'SILK','#8ef4e6');mark(s.oil,'OIL','#9bc7ff');mark(s.pp[2],'OUT','#a9ffd3');k.fillStyle='#c5d6eb';k.font='11px Segoe UI';k.fillText('2D STL slice · computed velocity field with no-slip bounce-back',12,H-10)
+}
+function silkAssume(){ $('sfRho').value=1000;$('sfMuMin').value=16;$('sfMuMax').value=16;$('oilRho').value=872;$('oilMu').value=80;$('sfSigma').value=10;$('sfTheta').value=90;$('sfConc').value=3;$('sfTemp').value=25;$('oilType').value='mineral';$('oilSpan').value=6;$('silkAssumptionNote').textContent='Assumed values active: silk ρ 1000 kg/m³, μ 16 mPa·s; heavy oil ρ 872 kg/m³, μ 80 mPa·s; σ 10 mN/m; θ 90°. Editable. No-slip walls.';silkScreen();silkReset()}
+function silkRunLBM(){
+ if(silkPlaying){silkPlaying=false;cancelAnimationFrame(silkRAF);$('silkRun').textContent='Resume';return}
+ try{if(!mesh)throw Error('Open the STL first.');if(!Number($('sfRho').value)||!Number($('sfMuMin').value)||!Number($('oilRho').value)||!Number($('oilMu').value))throw Error('Enter measured properties or press Use assumed properties.');silkLBM=makeSilkLBM();silkPlaying=true;silkLast=performance.now();$('silkRun').textContent='Pause';$('silkGeometryText').textContent='Loaded STL · '+silkLBM.w+' × '+silkLBM.h+' 2D cells · no-slip walls';silkRAF=requestAnimationFrame(function tick(now){if(!silkPlaying)return;let dt=Math.min(.05,(now-silkLast)/1000||0);silkLast=now;silkClock+=dt;let q=advanceSilkLBM(silkLBM,4);$('silkIndex').textContent=q.mi===null?'Waiting for outlet':Math.round(q.mi)+'%';$('silkFraction').textContent=(100*q.mean).toFixed(1)+'%';if(!silkHistory.length||silkClock-silkHistory.at(-1)[0]>.15){silkHistory.push([silkClock,q.mi||0]);if(silkHistory.length>500)silkHistory.shift();silkPlot()}drawSilkLBM();silkRAF=requestAnimationFrame(tick)})}catch(e){$('silkAssumptionNote').textContent=e.message}
+}
+$('silkLoadStl').onclick=()=>$('file').click();$('silkAssume').onclick=silkAssume;$('silkRun').onclick=silkRunLBM
+$('silkInlet').onchange=()=>{silkReset();silkLBM=null}
+const oldLoadMesh=loadMesh
+loadMesh=(m,name)=>{oldLoadMesh(m,name);$('silkGeometryText').textContent='Loaded '+name+' · '+(pads.length>=3?'3 terminal pads detected':'Need 3 detectable terminal pads')+'; adjust slice in main solver if needed.';silkLBM=null;silkReset()}
+silkReset=()=>{silkPlaying=false;cancelAnimationFrame(silkRAF);silkLBM=null;silkClock=0;silkDrops=[];silkHistory=[];$('silkRun').textContent='Run visualization';$('silkIndex').textContent='—';$('silkFraction').textContent='—';silkDraw();silkPlot()}
+</script></html>
