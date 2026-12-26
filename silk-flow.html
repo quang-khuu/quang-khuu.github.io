@@ -44,7 +44,7 @@ main,.head{max-width:1450px;margin:auto;padding:0 4%}.head,.row,.tabs,.top{displ
 <div class="row"><label>Measured viscosity · mPa·s<input id="oilMu" type="number" min="0.01" max="10000" step="any" placeholder="enter measured value"></label><label>Silk flow · µL/h<input id="sfFlow" type="number" min="0.01" max="10000000" step="any" value="100"></label><label>Oil flow · µL/h<input id="oilFlow" type="number" min="0.01" max="10000000" step="any" value="500"></label></div>
 <div class="row"><label>Channel width · µm<input id="sfWidth" type="number" min="1" max="1000000" step="any" value="500"></label><label>Channel depth · µm<input id="sfDepth" type="number" min="1" max="1000000" step="any" value="100"></label><span></span></div>
 <div id="silkSummary" class="summaryBox"></div><small>Paper starting point: heavy mineral oil + 6% Span-80 and Q<sub>silk</sub>/Q<sub>oil</sub> = 0.2 (100/500 µL·h⁻¹). Olive oil + 3% Span-80 is a user-selected comparison, not established as equivalent. Oil reference: a generic heavy USP grade at 20 °C; confirm the actual grade’s datasheet.</small>
-</div><div class="pad"><h2>Transient flow visualization</h2><p style="margin-top:6px">Run visualization tracks two passive feeds on the STL slice (assumed D = 1e-12 m²/s). The separate LBM preview uses no-slip walls.</p><div class="silkControls"><button id="silkLoadStl" type="button">Open STL</button><span id="silkGeometryText">No STL loaded · schematic view</span></div><div class="row"><label>Silk inlet<select id="silkInlet"><option value="0">Top inlet</option><option value="1">Middle inlet</option></select></label><span></span><span></span></div><div class="silkControls"><button class="primary" id="silkAssume" type="button">Use assumed properties</button><button class="primary" id="silkRun" type="button">Run visualization</button><button id="silkReset" type="button">Reset</button><div><small>Outlet dispersion index · estimate</small><strong id="silkIndex">—</strong></div><div><small>Estimated silk fraction</small><strong id="silkFraction">—</strong></div></div><div class="row"><label>Interfacial tension · mN/m<input id="sfSigma" type="number" min="0.01" max="200" step="any" value="10"></label><label>Wall contact angle · °<input id="sfTheta" type="number" min="0" max="180" step="any" value="90"></label><span></span></div><small id="silkAssumptionNote">No-slip walls are applied by bounce-back. The solver computes a single effective-fluid velocity field; σ and contact angle are placeholders because interface forces are not solved.</small><canvas id="silkViz" aria-label="Transient silk and oil flow screening view"></canvas><canvas id="silkTrend" aria-label="Estimated outlet dispersion index over time"></canvas><small>The phase marker is passively advected; droplet breakup, wetting, and interfacial forces are not solved.</small></div>
+</div><div class="pad"><h2>Transient flow visualization</h2><p style="margin-top:6px">Run visualization uses shallow flow. Experimental LBM uses a fixed lattice flow scaled by inlet ratio, then flux correction and tracer transport. Both estimate mixing only.</p><div class="silkControls"><button id="silkLoadStl" type="button">Open STL</button><span id="silkGeometryText">No STL loaded · schematic view</span></div><div class="row"><label>Silk inlet<select id="silkInlet"><option value="0">Top inlet</option><option value="1">Middle inlet</option></select></label><span></span><span></span></div><div class="silkControls"><button class="primary" id="silkAssume" type="button">Use assumed properties</button><button class="primary" id="silkRun" type="button">Run visualization</button><button id="silkReset" type="button">Reset</button><div><small>Outlet dispersion index · estimate</small><strong id="silkIndex">—</strong></div><div><small>Estimated silk fraction</small><strong id="silkFraction">—</strong></div></div><div class="row"><label>Interfacial tension · mN/m<input id="sfSigma" type="number" min="0.01" max="200" step="any" value="10"></label><label>Wall contact angle · °<input id="sfTheta" type="number" min="0" max="180" step="any" value="90"></label><span></span></div><small id="silkAssumptionNote">No-slip walls are applied by bounce-back. The solver computes a single effective-fluid velocity field; σ and contact angle are placeholders because interface forces are not solved.</small><canvas id="silkViz" aria-label="Transient silk and oil flow screening view"></canvas><canvas id="silkTrend" aria-label="Estimated outlet dispersion index over time"></canvas><small>The phase marker is passively advected; droplet breakup, wetting, and interfacial forces are not solved.</small></div>
 <div class="pad"><h2>What this screen can and cannot say</h2><p id="silkNote" style="margin-top:7px"></p><div class="row"><button id="backToSolver">Open miscible-flow solver</button></div></div>
 </section>
 <div class="layout">
@@ -911,7 +911,7 @@ function drawSilkLBM(view){
  for(let i=0;i<w*h;i++)if(s.mask[i]){let a=Math.max(0,Math.min(1,s.phase[i])),o=4*i;im.data[o]=Math.round(34+20*a);im.data[o+1]=Math.round(88+146*a);im.data[o+2]=Math.round(138+68*a);if(view){let b=s.feed[i]-a;im.data[o]=55+195*b;im.data[o+1]=74+170*a+90*b;im.data[o+2]=98+126*a-45*b}im.data[o+3]=255}
  ik.putImageData(im,0,0);k.fillStyle='#081b34';k.fillRect(0,0,W,H);k.imageSmoothingEnabled=false;k.drawImage(silkImage,ox,oy,w*scale,h*scale)
  const mark=(p,label,color)=>{let x=ox+p.x*scale,y=oy+p.y*scale;k.beginPath();k.arc(x,y,Math.max(4,p.r*scale),0,Math.PI*2);k.strokeStyle=color;k.lineWidth=2;k.stroke();k.fillStyle=color;k.font='600 11px Segoe UI';k.fillText(label,x+5,y-5)}
- mark(view?s.pp[s.si]:s.silk,'SILK','#8ef4e6');mark(view?s.pp[1-s.si]:s.oil,'OIL','#9bc7ff');mark(s.pp[2],'OUT','#a9ffd3');k.fillStyle='#c5d6eb';k.font='11px Segoe UI';k.fillText(view?'STL · depth-averaged tracer estimate':'2D STL slice · computed velocity field with no-slip bounce-back',12,H-10)
+ mark(view?s.pp[s.si]:s.silk,'SILK','#8ef4e6');mark(view?s.pp[1-s.si]:s.oil,'OIL','#9bc7ff');mark(s.pp[2],'OUT','#a9ffd3');k.fillStyle='#c5d6eb';k.font='11px Segoe UI';k.fillText(s.lb?'LBM · passive markers':view?'STL · depth-averaged tracer estimate':'2D STL slice · computed velocity field with no-slip bounce-back',12,H-10)
 }
 function silkAssume(){ $('sfRho').value=1000;$('sfMuMin').value=16;$('sfMuMax').value=16;$('oilRho').value=872;$('oilMu').value=80;$('sfSigma').value=10;$('sfTheta').value=90;$('sfConc').value=3;$('sfTemp').value=25;$('oilType').value='mineral';$('oilSpan').value=6;$('silkAssumptionNote').textContent='Assumed values active: silk ρ 1000 kg/m³, μ 16 mPa·s; heavy oil ρ 872 kg/m³, μ 80 mPa·s; σ 10 mN/m; θ 90°. Editable. No-slip walls.';silkScreen();silkReset()}
 function silkRunLBM(){
@@ -925,12 +925,12 @@ loadMesh=(m,name)=>{oldLoadMesh(m,name);$('silkGeometryText').textContent='Loade
 silkReset=()=>{silkPlaying=false;cancelAnimationFrame(silkRAF);silkLBM=null;silkClock=0;silkDrops=[];silkHistory=[];$('silkRun').textContent='Run visualization';$('silkIndex').textContent='—';$('silkFraction').textContent='—';silkDraw();silkPlot()}
 
 const panel=$('silkViz')
-panel.insertAdjacentHTML('beforebegin','<div style="padding:14px;background:#eff6ff;border-radius:12px;margin:12px 0"><b>Transient tracer estimate · 5 V/Q</b><progress aria-label="Simulation progress" id="sfProgress" style="display:block;width:100%;height:14px;accent-color:#078e98" max="100" value="0"></progress><div id="sfStatus" role="status">Ready</div><small>Outlet shares · Teal = silk · Amber = oil · Dark = initial fluid. Depth-averaged flow, passive markers. Grid diffusion can inflate mixing. No droplet physics.</small><button id="lbAlt">Experimental LBM preview</button></div>')
+panel.insertAdjacentHTML('beforebegin','<div style="padding:14px;background:#eff6ff;border-radius:12px;margin:12px 0"><b>Transient tracer estimate · 5 V/Q</b><progress aria-label="Simulation progress" id="sfProgress" style="display:block;width:100%;height:14px;accent-color:#078e98" max="100" value="0"></progress><div id="sfStatus" role="status">Ready</div><small>Outlet shares · Teal = silk · Amber = oil · Dark = initial fluid. Depth-averaged flow, passive markers. Grid diffusion can inflate mixing. No droplet physics.</small><button id="lbAlt">Experimental LBM velocity view</button></div>')
 $('silkIndex').previousElementSibling.textContent='Mixing index · tracer estimate'
 $('silkFraction').previousElementSibling.textContent='Outlet · Silk / Oil'
 let tracerJob,paused,requestNext
 const resetOriginal=silkReset
-function clearTracer(){
+function clearTracer(){ $('lbAlt').textContent='Experimental LBM preview';$('silkRun').disabled=false;$('sfProgress').previousElementSibling.textContent='Transient tracer estimate · 5 V/Q';
  tracerJob?.terminate();tracerJob=null;paused=false
  $('sfProgress').value=0;$('sfStatus').textContent='Ready'
 }
@@ -976,4 +976,121 @@ function tracerRun(){
 }
 $('silkRun').onclick=tracerRun
 $('silkPanel').addEventListener('input',()=>silkReset())
+
+function lbWorker(){
+onmessage=({data:{mask,w,ports,si,tau}})=>{
+ const cells=[],index=new Int32Array(mask.length).fill(-1)
+ mask.forEach((m,i)=>{if(m){index[i]=cells.length;cells.push(i)}})
+ const n=cells.length, wt=[4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36],opp=[0,3,4,1,2,7,8,5,6],cx=[0,1,0,-1,0,1,-1,-1,1],cy=[0,0,1,0,-1,1,1,-1,-1]
+ const dest=new Int32Array(n*9),src=new Float64Array(n),total=ports[0].q+ports[1].q,Q=.001
+ let f=new Float64Array(n*9),g=f.slice()
+ for(let i=0;i<n;i++)for(let k=0;k<9;k++){
+ let p=cells[i],j=index[p+cx[k]+w*cy[k]]
+ if(k>4&&(!mask[p+cx[k]]||!mask[p+w*cy[k]]))j=-1
+ dest[i*9+k]=j>=0?9*j+k:9*i+opp[k];f[i*9+k]=wt[k]
+ }
+ ports.forEach((p,k)=>p.ids.forEach(id=>src[index[id]]=Q*(k===2?-1:p.q/total)/p.ids.length))
+ let seen=new Set([index[ports[2].ids[0]]])
+ for(let i of seen)for(let k=1;k<=4;k++)seen.add(Math.floor(dest[9*i+k]/9))
+ if(seen.size!==n)throw Error('Disconnected channels at 512 cells.')
+ const ux=new Float64Array(n),uy=ux.slice()
+ for(let t=0;t<6000;t++){
+ for(let i=0;i<n;i++){
+ let j=i*9,r=0,x=0,y=0
+ for(let k=0;k<9;k++){let a=f[j+k];r+=a;x+=a*cx[k];y+=a*cy[k]}
+ x/=r;y/=r
+ if(t>=5000){ux[i]+=x/1000;uy[i]+=y/1000}
+ let b=1-1.5*(x*x+y*y)
+ for(let k=0;k<9;k++){let e=3*(cx[k]*x+cy[k]*y);g[dest[j+k]]=f[j+k]+(wt[k]*r*(b+e+.5*e*e)-f[j+k])/tau+src[i]*wt[k]}
+ }
+ let tmp=f;f=g;g=tmp
+ if(t%200===0)postMessage({pct:t/150})
+ }
+ // Project face velocities onto prescribed port fluxes with a graph Poisson solve.
+ const edge=new Float64Array(n*4),r=src.slice(),p=ux.slice().fill(0),A=p.slice()
+ for(let i=0;i<n;i++)for(let k=1;k<=4;k++){
+ let j=Math.floor(dest[9*i+k]/9)
+ if(j!==i)r[i]-=edge[4*i+k-1]=.5*((ux[i]+ux[j])*cx[k]+(uy[i]+uy[j])*cy[k])
+ }
+ let v=r.slice(),norm=r.reduce((s,x)=>s+x*x,0)
+ for(let t=0;t<3000&&norm>1e-22;t++){
+ let dot=0
+ for(let i=0;i<n;i++){let a=0;for(let k=1;k<=4;k++)a+=v[i]-v[Math.floor(dest[9*i+k]/9)];A[i]=a;dot+=v[i]*a}
+ let alpha=norm/dot,next=0
+ for(let i=0;i<n;i++){p[i]+=alpha*v[i];r[i]-=alpha*A[i];next+=r[i]*r[i]}
+ for(let i=0;i<n;i++)v[i]=r[i]+next/norm*v[i]
+ norm=next
+ }
+ if(!(norm<=1e-22))throw Error('Flux correction did not converge.')
+ let max=0,adj=new Int32Array(4*n),loss=p.slice()
+ for(let i=0;i<n;i++){
+ loss[i]=Math.max(0,-src[i])
+ for(let k=0;k<4;k++){let a=4*i+k,j=adj[a]=Math.floor(dest[9*i+k+1]/9),q=edge[a]+p[i]-p[j];loss[i]+=Math.max(0,q);edge[a]=Math.max(0,-q)}
+ max=Math.max(max,loss[i])
+ }
+ let dt=.85/max,end=Math.ceil(5*n/Q/dt),s=new Float64Array(n),o=s.slice(),ss=s.slice(),oo=s.slice(),a0=s.slice(),b0=s.slice()
+ ports[si].ids.forEach(id=>a0[index[id]]=src[index[id]])
+ ports[1-si].ids.forEach(id=>b0[index[id]]=src[index[id]])
+ if(!(end>0&&end<200000))throw Error('Transport step limit exceeded.')
+ for(let t=1;t<=end;t++){
+ for(let i=0;i<n;i++){
+ let a=a0[i]-loss[i]*s[i],b=b0[i]-loss[i]*o[i]
+ for(let j=i*4;j<i*4+4;j++){a+=edge[j]*s[adj[j]];b+=edge[j]*o[adj[j]]}
+ ss[i]=s[i]+dt*a;oo[i]=o[i]+dt*b
+ }
+ let tmp=s;s=ss;ss=tmp;tmp=o;o=oo;oo=tmp
+ if(t%Math.ceil(end/160)===0||t===end){
+ let phase=new Float32Array(mask.length),feed=phase.slice()
+ cells.forEach((id,i)=>{phase[id]=s[i];feed[id]=s[i]+o[i]})
+ let ids=ports[2].ids,avg=fn=>ids.reduce((sum,id)=>sum+fn(index[id]),0)/ids.length,a=avg(i=>s[i]),b=avg(i=>o[i]),m=ports[si].q/total
+ let mi=a>.01*m&&b>.01*(1-m)?100*Math.max(0,1-Math.sqrt(avg(i=>(s[i]-m)**2)/(m*(1-m)))):null
+ postMessage({phase,feed,a,b,mi,pct:40+60*t/end,t,end},[phase.buffer,feed.buffer])
+ }
+ }
+}
+}
+$('lbAlt').onclick=()=>{
+ if(tracerJob&&$('lbAlt').textContent.includes('LBM ·'))return tracerRun()
+ silkReset()
+ try{
+ if(!mesh||pads.length!==3)throw Error('Load an STL with three terminal pads.')
+ const qs=val('sfFlow'),qo=val('oilFlow'),si=val('silkInlet')
+ if(![qs,qo,val('sfMuMin'),val('sfRho'),val('oilMu'),val('oilRho')].every(x=>x>0))throw Error('Check flow and material properties.')
+ const g=slice(mesh,val('plane'),val('level')/100,val('unit'),512)
+ const pp=pads.slice().sort((a,b)=>a.y-b.y).map((p,i)=>({...p,x:p.x-grid.dx+g.dx,y:p.y-grid.dx+g.dx,r:p.r*1.17,q:i===si?qs:qo,out:i===2}))
+ const d=boundaries(g,pp),url=URL.createObjectURL(new Blob(['('+lbWorker.toString()+')()'],{type:'text/javascript'})),worker=tracerJob=new Worker(url)
+ URL.revokeObjectURL(url)
+ const label=$('sfProgress').previousElementSibling
+ label.textContent='LBM · no-slip flow + flux correction · passive markers · 5 V/Q'
+ $('lbAlt').textContent='LBM · Pause';$('silkRun').disabled=true
+ $('sfStatus').textContent='Starting LBM…'
+ let queue=[],timer
+ function stop(msg){worker.terminate();tracerJob=null;$('lbAlt').textContent='Experimental LBM preview';$('silkRun').disabled=false;if(msg)$('sfStatus').textContent=msg}
+ worker.onerror=e=>stop(e.message)
+ worker.onmessage=e=>{if(tracerJob===worker)queue.push(e.data)}
+ function paint(){
+ if(worker!==tracerJob)return
+ if(!paused&&queue.length){
+ let f=queue.shift(),prefix=Math.floor(f.pct)+'% · '
+ $('sfProgress').value=f.pct
+ $('sfStatus').textContent=prefix+'LBM · solving velocity field'
+ if(f.phase){
+ silkClock=5*f.t/f.end
+ $('sfStatus').textContent=prefix+silkClock.toFixed(2)+' V/Q · '+(f.mi!=null?'Both feeds at outlet':f.a>.01*pp[si].q/(qs+qo)?'Waiting for oil':f.b>.01*pp[1-si].q/(qs+qo)?'Waiting for silk':'Waiting for both feeds')
+ $('silkFraction').textContent=[f.a,f.b].map(x=>(100*x).toFixed(2)+'%').join(' / ')
+ $('silkIndex').textContent=f.mi==null?'Waiting':f.mi.toFixed(2)+'%'
+ if(f.mi!=null)silkHistory.push([silkClock,f.mi])
+ silkPlot()
+ drawSilkLBM({...g,mask:d.mask,phase:f.phase,feed:f.feed,pp:pp.map(p=>({x:p.x/g.dx,y:p.y/g.dx,r:p.r/g.dx})),si,lb:true})
+ if(f.t===f.end)return stop()
+ }}
+ timer=setTimeout(paint,45)
+ }
+ $('lbAlt').onclick=lbToggle
+ function lbToggle(){if(worker!==tracerJob)return launchLB();paused=!paused;$('lbAlt').textContent=paused?'LBM · Resume':'LBM · Pause';if(paused)$('sfStatus').textContent='Playback paused'}
+ worker.postMessage({...d,si,tau:Math.max(.62,Math.min(1.12,.78+.06*Math.log10((qs*val('sfMuMin')/val('sfRho')+qo*val('oilMu')/val('oilRho'))/(qs+qo)/.016)))})
+ paint()
+ }catch(e){$('sfStatus').textContent=e.message}
+}
+const launchLB=$('lbAlt').onclick
 </script></html>
