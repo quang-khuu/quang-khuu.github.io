@@ -237,9 +237,10 @@ if(typeof self!=='undefined')self.onmessage=e=>{
  if(Math.min(...span)<=0)throw Error('The model must have nonzero thickness.')
  return {a,lo,span}
 }
-function slice(mesh,axis,level,unit,res){
+function slice(mesh,axis,level,unit,res,outline=false){
  const {a,lo,span}=mesh, [X,Y]=[[1,2],[0,2],[0,1]][axis],z=lo[axis]+level*span[axis]
  const size=Math.max(span[X],span[Y])/res,w=Math.ceil(span[X]/size)+2,h=Math.ceil(span[Y]/size)+2
+ const segments=[]
  const rows=Array.from({length:h},()=>[]),mask=new Uint8Array(w*h)
  for(let i=0;i<a.length;i+=9){
  let hits=[]
@@ -251,8 +252,32 @@ function slice(mesh,axis,level,unit,res){
  hits.push([1+get(X),1+span[Y]/size-get(Y)])
  }
  if(hits.length!==2)continue
+ if(outline){segments.push(hits);continue}
  let [[x,y],[x2,y2]]=hits
  for(let k=Math.ceil(Math.min(y,y2)-.5);k<Math.max(y,y2)-.5;k++)rows[k].push(x+(k+.5-y)*(x2-x)/(y2-y))
+ }
+
+ if(outline){
+  const key=p=>p.map(v=>v.toFixed(6)).join(',')
+  const links=new Map(),loops=[]
+  for(const pair of segments)for(const vertex of pair){
+   const id=key(vertex)
+   if(!links.has(id))links.set(id,[])
+   links.get(id).push(pair)
+  }
+  for(const pair of segments){
+   if(pair.used)continue
+   const loop=[pair[0]]
+   let edge=pair
+   while(edge){
+    edge.used=true
+    const point=key(edge[0])===key(loop.at(-1))?edge[1]:edge[0]
+    loop.push(point)
+    edge=links.get(key(point)).find(e=>!e.used)
+   }
+   loops.push(loop)
+  }
+  return loops
  }
  rows.forEach((r,y)=>{
  if(r.length%2)throw Error('Open contour. Use a watertight fluid volume or another slice.')
@@ -483,6 +508,9 @@ for(let id of ['unit','plane','level'])$(id).onchange=()=>build()
 $('res').onchange=()=>build(false)
 for(let id of ['radius','D','mu','depth'])$(id).oninput=()=>reset()
 function change(m){
+ document.body.classList.remove('silk-only')
+ $('silkPanel').hidden=true
+ $('silkTab').classList.remove('active')
  if(mode!==m){for(let a of ports){delete a.mat;delete a.amount}ports.forEach((a,i)=>a.c=i?0:1);edits={};currentD=''}
  mode=m;$('pass').classList.toggle('active',!m);$('sol').classList.toggle('active',!!m)
  $('comp').textContent=m?'Solvent %':'Tracer %'
@@ -906,10 +934,52 @@ function advanceSilkLBM(s,steps=4){
  let samples=pp[2].ids.map(i=>phase[i]),mean=samples.reduce((a,b)=>a+b,0)/(samples.length||1),sd=Math.sqrt(samples.reduce((a,b)=>a+(b-mean)**2,0)/(samples.length||1)),ref=Math.sqrt(Math.max(1e-6,mean*(1-mean))),mi=mean<.01?null:100*Math.max(0,1-sd/ref)
  return {mi,mean}
 }
+
+function renderChannel(s,k,W,H,ox,oy,scale){
+ const {shape,cells,nearest}=geometryView
+ const pixels=silkImage.getContext('2d')
+ const image=pixels.createImageData(s.w,s.h)
+ for(const i of cells){
+  const j=nearest[i],a=s.phase[j],b=s.feed[j]-a
+  image.data[4*i]=55+195*b
+  image.data[4*i+1]=74+170*a+90*b
+  image.data[4*i+2]=98+126*a-45*b
+  image.data[4*i+3]=255
+ }
+ pixels.putImageData(image,0,0)
+ k.fillStyle='#081b34'
+ k.fillRect(0,0,W,H)
+ k.save()
+ k.translate(ox,oy)
+ k.scale(scale,scale)
+ k.clip(shape,'evenodd')
+ k.imageSmoothingEnabled=true
+ k.imageSmoothingQuality='high'
+ k.drawImage(silkImage,0,0)
+ k.restore()
+}
+function chipOutline(s,cells){
+ const shape=new Path2D()
+ const nearest=new Int32Array(s.mask.length).fill(-1)
+ const queue=cells.slice()
+ for(const i of cells)nearest[i]=i
+ for(const i of queue){
+  for(const j of [i-1,i+1,i-s.w,i+s.w]){
+   if(nearest[j]===-1){nearest[j]=nearest[i];queue.push(j)}
+  }
+ }
+ const bands=slice(mesh,val('plane'),val('level')/100,val('unit'),Math.max(s.w,s.h)-2,true)
+ for(const loop of bands){
+  shape.moveTo(...loop[0])
+  for(const point of loop)shape.lineTo(...point)
+  shape.closePath()
+ }
+ return {shape,nearest}
+}
 function drawSilkLBM(view){
  if(!view&&!silkLBM){silkDraw();return}let s=view||silkLBM,[W,H]=silkResize(silkCanvas,silkCtx),k=silkCtx,w=s.w,h=s.h,scale=chipZoom*Math.min((W-32)/w,(H-40)/h),ox=W/2-centerX*w*scale,oy=H/2-centerY*h*scale;layout={ox,oy,width:w*scale,height:h*scale};silkImage.width=w;silkImage.height=h;let ik=silkImage.getContext('2d'),im=ik.createImageData(w,h)
- for(let i=0;i<w*h;i++)if(s.mask[i]){let a=Math.max(0,Math.min(1,s.phase[i])),o=4*i;im.data[o]=Math.round(34+20*a);im.data[o+1]=Math.round(88+146*a);im.data[o+2]=Math.round(138+68*a);if(view){let b=s.feed[i]-a;im.data[o]=55+195*b;im.data[o+1]=74+170*a+90*b;im.data[o+2]=98+126*a-45*b}im.data[o+3]=255}
- ik.putImageData(im,0,0);k.fillStyle='#081b34';k.fillRect(0,0,W,H);k.imageSmoothingEnabled=false;k.drawImage(silkImage,ox,oy,w*scale,h*scale)
+ for(let i=0;i<w*h;i++)if(!view&&s.mask[i]){let a=Math.max(0,Math.min(1,s.phase[i])),o=4*i;im.data[o]=Math.round(34+20*a);im.data[o+1]=Math.round(88+146*a);im.data[o+2]=Math.round(138+68*a);if(view){let b=s.feed[i]-a;im.data[o]=55+195*b;im.data[o+1]=74+170*a+90*b;im.data[o+2]=98+126*a-45*b}im.data[o+3]=255}
+ if(view)renderChannel(s,k,W,H,ox,oy,scale);else {ik.putImageData(im,0,0);k.fillStyle='#081b34';k.fillRect(0,0,W,H);k.imageSmoothingEnabled=false;k.drawImage(silkImage,ox,oy,w*scale,h*scale)}
  const mark=(p,label,color)=>{let x=ox+p.x*scale,y=oy+p.y*scale;k.beginPath();k.arc(x,y,Math.max(4,p.r*scale),0,Math.PI*2);k.strokeStyle=color;k.lineWidth=2;k.stroke();k.fillStyle=color;k.font='600 11px Segoe UI';k.fillText(label,x+5,y-5)}
  mark(view?s.pp[s.si]:s.silk,'SILK','#8ef4e6');mark(view?s.pp[1-s.si]:s.oil,'OIL','#9bc7ff');mark(s.pp[2],'OUT','#a9ffd3');k.fillStyle='#c5d6eb';k.font='11px Segoe UI';k.fillText(s.lb?'LBM · passive markers':view?'STL · depth-averaged tracer estimate':'2D STL slice · computed velocity field with no-slip bounce-back',12,H-10)
 }
@@ -1164,7 +1234,7 @@ function captureChip(s){
  if(!geometryView){
   const cells=[]
   s.mask.forEach((v,i)=>{if(v)cells.push(i)})
-  geometryView={w:s.w,h:s.h,mask:s.mask,pp:s.pp,si:s.si,lb:s.lb,cells}
+  geometryView={...chipOutline(s,cells),w:s.w,h:s.h,mask:s.mask,pp:s.pp,si:s.si,lb:s.lb,cells}
  }
  const {cells}=geometryView
  const pixels=new Uint8Array(cells.length*2)
@@ -1232,7 +1302,7 @@ $('junction').onclick=()=>{
  focusChip(6,x/s.w,y/s.h)
 }
 let grabChip
-panel.style.touchAction='manipulation'
+panel.style.touchAction='none'
 panel.onpointerdown=e=>{
  if(!chipView)return
  panel.setPointerCapture(e.pointerId)
