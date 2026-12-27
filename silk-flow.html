@@ -1106,7 +1106,7 @@ function tracerRun(){
  }catch(e){fail(e.message)}
 }
 $('silkRun').onclick=tracerRun
-$('silkPanel').addEventListener('input',()=>silkReset())
+$('silkPanel').addEventListener('input',e=>{if(!e.target.closest('#review'))silkReset()})
 
 function lbWorker(){
 onmessage=({data:{mask,w,ports,si,tau}})=>{
